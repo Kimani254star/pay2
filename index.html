@@ -1,0 +1,3780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACACI PAY — Corporate Internet Banking & Payment Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, button, input, select, textarea, h1, h2, h3, h4, p, div, span, li, a, table, th, td {
+      font-family: 'Cambria', Georgia, serif !important;
+    }
+
+    html.a11y-large-text body {
+      font-size: 112%;
+    }
+    html.a11y-high-contrast .bg-\[\#F2F2F2\] {
+      background-color: #FFFFFF !important;
+    }
+    html.a11y-high-contrast .bg-\[\#E6E6E6\] {
+      background-color: #DCDCDC !important;
+    }
+    html.a11y-links a,
+    html.a11y-links button.menu-link-item {
+      text-decoration: underline !important;
+    }
+
+    /* Decorative 3D Translucent Blue Orbs for Login Screen */
+    .orb-3d {
+      background: radial-gradient(circle at 30% 28%, rgba(120, 180, 255, 0.85) 0%, rgba(18, 92, 214, 0.92) 48%, rgba(4, 38, 112, 0.98) 100%);
+      box-shadow: inset -10px -12px 24px rgba(2, 22, 72, 0.65), inset 8px 8px 20px rgba(185, 218, 255, 0.45), 0 20px 45px rgba(3, 28, 90, 0.38);
+    }
+    .orb-wireframe {
+      background-image:
+        radial-gradient(circle at 30% 28%, rgba(135, 192, 255, 0.82) 0%, rgba(14, 84, 204, 0.94) 55%, rgba(4, 36, 108, 0.98) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .orb-wireframe::before {
+      content: '';
+      position: absolute;
+      inset: -15%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      transform: rotate(-22deg) scaleY(0.55);
+    }
+    .orb-wireframe::after {
+      content: '';
+      position: absolute;
+      inset: -15%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      transform: rotate(38deg) scaleX(0.52);
+    }
+  </style>
+</head>
+<body class="bg-[#D9D9D9] text-[#1A1A1A] font-serif antialiased selection:bg-[#0052CC] selection:text-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- SPLIT-SCREEN AUTHENTICATION GATE (SHOWN ON LOAD & LOGOUT)             -->
+  <!-- ===================================================================== -->
+  <section
+    id="auth-gate"
+    class="fixed inset-0 z-50 overflow-y-auto bg-gradient-to-br from-[#1659C7] via-[#0B46AD] to-[#063285] flex items-center justify-center p-4 sm:p-6"
+  >
+    <!-- Ambient Background Translucent Orbs -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="orb-3d w-72 h-72 rounded-full opacity-35 -top-20 -left-16 absolute"></div>
+      <div class="orb-3d w-96 h-96 rounded-full opacity-30 -bottom-28 -right-20 absolute"></div>
+      <div class="orb-3d w-40 h-40 rounded-full opacity-25 top-16 right-1/4 absolute"></div>
+    </div>
+
+    <!-- Centered Split-Screen Card -->
+    <div class="relative z-10 w-full max-w-[960px] bg-white rounded-[22px] shadow-[0_28px_70px_rgba(3,24,78,0.48)] overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[560px]">
+
+      <!-- LEFT BLUE PANEL WITH ORGANIC CONVEX CURVE -->
+      <div class="relative md:col-span-6 bg-gradient-to-br from-[#0E57D5] via-[#0745B5] to-[#04318A] text-white p-8 sm:p-10 md:p-12 flex flex-col justify-between overflow-hidden">
+        <!-- Convex White Sweep Edge on Desktop -->
+        <svg
+          class="hidden md:block absolute top-0 -right-[1px] h-full w-24 text-white pointer-events-none z-10"
+          viewBox="0 0 100 600"
+          preserveAspectRatio="none"
+          fill="currentColor"
+        >
+          <path d="M22,0 C82,165 82,435 22,600 L100,600 L100,0 Z" />
+        </svg>
+
+        <!-- Decorative 3D Wireframe Spheres on Left Panel -->
+        <div class="orb-3d orb-wireframe w-52 h-52 rounded-full absolute -bottom-16 -left-14 opacity-90 pointer-events-none"></div>
+        <div class="orb-3d orb-wireframe w-44 h-44 rounded-full absolute bottom-10 right-6 md:right-10 opacity-95 pointer-events-none z-20"></div>
+
+        <!-- Brand Mark Top-Left -->
+        <div class="relative z-20 flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-white/95 shadow-md flex items-center justify-center">
+            <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#0052CC] to-[#66A3FF]"></div>
+          </div>
+          <span class="text-lg font-bold tracking-wide text-white">ACACI PAY</span>
+        </div>
+
+        <!-- Hero Welcome Copy -->
+        <div class="relative z-20 my-10 md:my-0 md:pr-10">
+          <h1 class="text-3xl sm:text-[34px] font-extrabold tracking-tight leading-tight uppercase text-white">
+            WELCOME BACK
+          </h1>
+          <p class="mt-2 text-xs sm:text-[13px] font-bold tracking-[0.08em] uppercase text-blue-100">
+            YOUR TEAM'S PAYMENTS, IN ONE PLACE
+          </p>
+          <p class="mt-4 text-xs sm:text-sm leading-relaxed text-blue-100/90 max-w-xs">
+            Accounts, beneficiaries, and approvals stay where you left them. Sign in to manage your corporate payments.
+          </p>
+        </div>
+
+        <!-- Bottom Spacer for Orb Balance -->
+        <div class="relative z-20 h-14 md:h-20"></div>
+      </div>
+
+      <!-- RIGHT WHITE AUTHENTICATION FORM PANEL -->
+      <div class="relative md:col-span-6 bg-white p-7 sm:p-10 md:px-11 md:py-10 flex flex-col justify-center">
+        <!-- Decorative Corner Orb Accent -->
+        <div class="orb-3d w-20 h-20 rounded-full absolute -bottom-8 -right-8 opacity-90 pointer-events-none"></div>
+
+        <!-- 1. SIGN IN VIEW -->
+        <div id="auth-view-signin" class="w-full max-w-sm mx-auto space-y-5 relative z-10">
+          <div>
+            <h2 class="text-2xl sm:text-[28px] font-bold text-[#141824]">Sign in</h2>
+            <p class="text-xs sm:text-[13px] text-gray-500 mt-1">Use your work email to access ACACI PAY</p>
+          </div>
+
+          <form onsubmit="handleSignInSubmit(event)" class="space-y-3.5">
+            <!-- Work Email Input -->
+            <div class="bg-[#F0F2F6] focus-within:bg-[#E8ECF4] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3 transition-all">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="login-email" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Work email</label>
+                <input
+                  id="login-email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="Enter your work email"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Password Input with SHOW/HIDE -->
+            <div class="bg-[#F0F2F6] focus-within:bg-[#E8ECF4] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3 transition-all">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="login-password" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Password</label>
+                <input
+                  id="login-password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                id="btn-toggle-login-pw"
+                onclick="togglePasswordVisibility('login-password', 'btn-toggle-login-pw')"
+                class="text-[11px] font-bold tracking-wider text-gray-500 hover:text-[#0052CC] uppercase cursor-pointer px-1"
+              >
+                SHOW
+              </button>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between text-xs pt-0.5">
+              <label class="inline-flex items-center gap-2 text-gray-600 font-medium cursor-pointer select-none">
+                <input id="login-remember" type="checkbox" checked class="w-4 h-4 rounded accent-[#0052CC] cursor-pointer" />
+                <span>Remember me</span>
+              </label>
+              <button
+                type="button"
+                onclick="switchAuthView('forgot')"
+                class="text-[#0052CC] hover:underline font-bold cursor-pointer"
+              >
+                Forgot password?
+              </button>
+            </div>
+
+            <!-- Inline Auth Status Message -->
+            <div id="auth-signin-msg" class="hidden text-xs font-semibold px-3 py-2 rounded"></div>
+
+            <!-- Primary Sign In Button -->
+            <button
+              type="submit"
+              class="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0043A8] active:bg-[#00368A] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
+            >
+              Sign in
+            </button>
+          </form>
+
+          <!-- OR Divider -->
+          <div class="relative flex items-center justify-center py-0.5">
+            <div class="border-t border-gray-200 w-full"></div>
+            <span class="bg-white px-3 text-[11px] font-bold text-gray-400 uppercase tracking-wider">OR</span>
+            <div class="border-t border-gray-200 w-full"></div>
+          </div>
+
+          <!-- Outlined Passkey Button -->
+          <button
+            type="button"
+            onclick="handlePasskeySignIn()"
+            class="w-full py-2.5 px-4 rounded-lg border border-gray-400 hover:border-[#0052CC] hover:bg-[#EBF3FF]/50 text-gray-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8" cy="15" r="4" />
+              <path d="M11 12l9-9" />
+              <path d="M17 6l3 3" />
+            </svg>
+            <span>Sign in with a passkey</span>
+          </button>
+
+          <!-- Sign Up Switcher -->
+          <p class="text-center text-xs text-gray-500 pt-1">
+            Don't have an account?
+            <button
+              type="button"
+              onclick="switchAuthView('signup')"
+              class="text-[#0052CC] font-bold hover:underline cursor-pointer ml-1"
+            >
+              Sign up
+            </button>
+          </p>
+        </div>
+
+        <!-- 2. CREATE ACCOUNT (SIGN UP) VIEW -->
+        <div id="auth-view-signup" class="hidden w-full max-w-sm mx-auto space-y-4 relative z-10">
+          <div>
+            <h2 class="text-2xl font-bold text-[#141824]">Create account</h2>
+            <p class="text-xs text-gray-500 mt-1">Register your corporate operator profile for ACACI PAY</p>
+          </div>
+
+          <form onsubmit="handleSignUpSubmit(event)" class="space-y-3">
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="signup-name" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Full Name / Company</label>
+                <input
+                  id="signup-name"
+                  type="text"
+                  required
+                  placeholder="Enter your name or organization"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="signup-email" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Work email</label>
+                <input
+                  id="signup-email"
+                  type="email"
+                  required
+                  placeholder="Enter your work email"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="signup-password" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Password</label>
+                <input
+                  id="signup-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Create a secure password"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                id="btn-toggle-signup-pw"
+                onclick="togglePasswordVisibility('signup-password', 'btn-toggle-signup-pw')"
+                class="text-[11px] font-bold tracking-wider text-gray-500 hover:text-[#0052CC] uppercase cursor-pointer px-1"
+              >
+                SHOW
+              </button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs text-gray-600 font-medium cursor-pointer select-none pt-0.5">
+              <input id="signup-passkey" type="checkbox" checked class="w-4 h-4 rounded accent-[#0052CC] cursor-pointer" />
+              <span>Enable device passkey for one-click sign in</span>
+            </label>
+
+            <div id="auth-signup-msg" class="hidden text-xs font-semibold px-3 py-2 rounded"></div>
+
+            <button
+              type="submit"
+              class="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0043A8] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
+            >
+              Create account & Sign in
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-gray-500 pt-1">
+            Already have an account?
+            <button
+              type="button"
+              onclick="switchAuthView('signin')"
+              class="text-[#0052CC] font-bold hover:underline cursor-pointer ml-1"
+            >
+              Sign in
+            </button>
+          </p>
+        </div>
+
+        <!-- 3. FORGOT PASSWORD VIEW -->
+        <div id="auth-view-forgot" class="hidden w-full max-w-sm mx-auto space-y-4 relative z-10">
+          <div>
+            <h2 class="text-2xl font-bold text-[#141824]">Reset password</h2>
+            <p class="text-xs text-gray-500 mt-1">Enter your registered work email to update your password.</p>
+          </div>
+
+          <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3.5">
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="forgot-email" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Work email</label>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  required
+                  placeholder="Enter your registered work email"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="forgot-new-password" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">New Password</label>
+                <input
+                  id="forgot-new-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Enter new password"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div id="auth-forgot-msg" class="hidden text-xs font-semibold px-3 py-2 rounded"></div>
+
+            <button
+              type="submit"
+              class="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0043A8] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
+            >
+              Update password
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-gray-500 pt-1">
+            <button
+              type="button"
+              onclick="switchAuthView('signin')"
+              class="text-[#0052CC] font-bold hover:underline cursor-pointer"
+            >
+              ← Back to Sign in
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN ACACI PAY PORTAL SHELL (HIDDEN UNTIL AUTHENTICATED)              -->
+  <!-- ===================================================================== -->
+  <div id="portal-shell" class="hidden flex-1 flex flex-col">
+
+  <!-- TOP NAVIGATION HEADER (#0052CC Corporate Blue) -->
+  <header class="bg-[#0052CC] border-b border-[#003E99] h-14 flex items-center justify-between sticky top-0 z-40 shadow-sm text-white">
+    <!-- Left Control Cluster -->
+    <div class="flex items-center h-full">
+      <!-- White Close / Sign Out Button -->
+      <button
+        id="btn-close-menu"
+        onclick="handleTopCloseClick()"
+        title="Sign Out / Return to Login Screen"
+        class="bg-white hover:bg-gray-50 active:bg-gray-100 h-full w-14 flex items-center justify-center border-r border-[#003E99] transition-colors cursor-pointer focus:outline-none"
+      >
+        <svg class="w-5 h-5 text-[#D90036]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <!-- Home Button -->
+      <button
+        id="btn-home"
+        onclick="returnToMegaMenu()"
+        title="ACACI PAY Payments Home"
+        class="hover:bg-[#0041A3] active:bg-[#003380] h-full px-4 flex items-center justify-center border-r border-[#003E99] transition-colors cursor-pointer focus:outline-none"
+      >
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3l-9 8h2v9h6v-6h2v6h6v-9h2l-9-8z" />
+        </svg>
+      </button>
+
+      <!-- Quick Links Dropdown -->
+      <div class="relative h-full flex items-center border-r border-[#003E99]">
+        <button
+          id="btn-quick-links"
+          onclick="toggleDropdown('quick-links-menu')"
+          class="hover:bg-[#0041A3] h-full px-4 flex items-center gap-1.5 text-sm font-bold text-white transition-colors cursor-pointer focus:outline-none"
+        >
+          <span>Quick links</span>
+          <svg class="w-3.5 h-3.5 text-white/90" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+        <div
+          id="quick-links-menu"
+          class="hidden absolute left-0 top-full mt-0.5 w-60 bg-white border border-gray-300 shadow-lg py-1.5 z-50 text-gray-900 rounded"
+        >
+          <div class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gray-400 border-b border-gray-100">ACACI PAY Shortcuts</div>
+          <button onclick="openWorkflow('Single Payment Request'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-800 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
+            <span>New Single Payment</span>
+            <span class="text-[10px] px-1.5 py-0.5 bg-[#EBF3FF] text-[#0052CC] font-bold rounded">RTGS/EFT</span>
+          </button>
+          <button onclick="openWorkflow('Mobile Payment'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-800 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
+            <span>Instant Mobile Payment</span>
+            <span class="text-[10px] px-1.5 py-0.5 bg-[#EBF3FF] text-[#0052CC] font-bold rounded">MOBILE</span>
+          </button>
+          <button onclick="openWorkflow('Authorization Dashboard'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-800 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
+            <span>Pending Approvals</span>
+            <span id="ql-pending-badge" class="text-[10px] px-1.5 py-0.5 bg-[#0052CC] text-white font-bold rounded">0</span>
+          </button>
+          <button onclick="openWorkflow('Transaction Query'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-800 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
+            <span>Transaction Statement</span>
+            <span class="text-[10px] text-gray-500">Audit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Button & Expandable Search Bar -->
+      <div class="relative h-full flex items-center border-r border-[#003E99]">
+        <button
+          id="btn-search"
+          onclick="toggleSearchBar()"
+          title="Search Payment Functions"
+          class="hover:bg-[#0041A3] h-full px-4 flex items-center justify-center transition-colors cursor-pointer focus:outline-none"
+        >
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+        </button>
+        <div
+          id="search-popover"
+          class="hidden absolute left-0 top-full mt-1 w-72 sm:w-80 bg-white border border-gray-300 shadow-xl p-3 z-50 text-gray-900 rounded"
+        >
+          <label for="menu-search-input" class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Search Payments Menu</label>
+          <input
+            id="menu-search-input"
+            type="text"
+            oninput="filterMenuItems(this.value)"
+            placeholder="e.g. Mobile, Bulk, Tax, Beneficiary..."
+            class="w-full px-3 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:border-[#0052CC]"
+          />
+          <div id="search-results-list" class="mt-2 max-h-48 overflow-y-auto divide-y divide-gray-100 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Accessibility Menu Button -->
+      <div class="relative h-full flex items-center border-r border-[#003E99]">
+        <button
+          id="btn-accessibility"
+          onclick="toggleDropdown('accessibility-menu')"
+          class="hover:bg-[#0041A3] h-full px-3.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white transition-colors cursor-pointer focus:outline-none whitespace-nowrap"
+        >
+          <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="4.5" r="2" />
+            <path d="M6 8h12v2h-4.5v10h-2v-6h-1v6h-2V10H6V8z" />
+          </svg>
+          <span>Accessibility Menu</span>
+        </button>
+        <div
+          id="accessibility-menu"
+          class="hidden absolute left-0 top-full mt-0.5 w-64 bg-white border border-gray-300 shadow-xl p-3 z-50 space-y-2.5 text-gray-900 rounded"
+        >
+          <div class="text-xs font-bold text-gray-800 border-b border-gray-100 pb-1.5">Display & Accessibility</div>
+          <label class="flex items-center justify-between text-xs text-gray-700 cursor-pointer">
+            <span>Large Text Size</span>
+            <input type="checkbox" id="a11y-large-text" onchange="toggleAccessibility('largeText', this.checked)" class="rounded accent-[#0052CC]" />
+          </label>
+          <label class="flex items-center justify-between text-xs text-gray-700 cursor-pointer">
+            <span>High Contrast Mode</span>
+            <input type="checkbox" id="a11y-high-contrast" onchange="toggleAccessibility('highContrast', this.checked)" class="rounded accent-[#0052CC]" />
+          </label>
+          <label class="flex items-center justify-between text-xs text-gray-700 cursor-pointer">
+            <span>Underline Menu Links</span>
+            <input type="checkbox" id="a11y-underline" onchange="toggleAccessibility('underlineLinks', this.checked)" class="rounded accent-[#0052CC]" />
+          </label>
+          <button onclick="resetAccessibility()" class="w-full mt-1 py-1.5 text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 rounded cursor-pointer">
+            Reset Display Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Control Cluster: Notification Bell & Operator Profile -->
+    <div class="flex items-center h-full">
+      <!-- Notification Bell with Badge -->
+      <div class="relative h-full flex items-center">
+        <button
+          id="btn-notifications"
+          onclick="toggleDropdown('notifications-menu')"
+          title="Notifications & Alerts"
+          class="hover:bg-[#0041A3] h-full px-4 flex items-center justify-center relative transition-colors cursor-pointer focus:outline-none"
+        >
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 00-5.5-6.83V3.5a1.5 1.5 0 00-3 0v.67A7 7 0 005 11v5l-2 2v1h18v-1l-2-2z" />
+          </svg>
+          <span
+            id="notif-badge"
+            class="absolute top-2 right-2.5 bg-[#D90036] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none shadow-sm border border-white"
+          >0</span>
+        </button>
+        <div
+          id="notifications-menu"
+          class="hidden absolute right-0 top-full mt-0.5 w-80 bg-white border border-gray-300 shadow-xl z-50 text-gray-900 rounded"
+        >
+          <div class="px-3.5 py-2 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-gray-800">ACACI PAY Alerts</span>
+            <button onclick="clearNotifications()" class="text-[11px] text-[#0052CC] hover:underline font-semibold cursor-pointer">Clear all</button>
+          </div>
+          <div id="notifications-list" class="max-h-60 overflow-y-auto divide-y divide-gray-100 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- User Profile Avatar & Active Operator Name -->
+      <div class="relative h-full flex items-center bg-[#003E99] hover:bg-[#00327A] px-3 sm:px-4 border-l border-[#002B6B] transition-colors">
+        <button
+          id="btn-user-profile"
+          onclick="toggleDropdown('user-profile-menu')"
+          class="flex items-center gap-2.5 h-full cursor-pointer focus:outline-none"
+        >
+          <div class="w-8 h-8 rounded bg-white/95 flex items-center justify-center overflow-hidden shrink-0">
+            <svg class="w-7 h-7 text-[#0052CC] mt-1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
+            </svg>
+          </div>
+          <span id="header-user-name" class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase whitespace-nowrap">OPERATOR</span>
+          <svg class="w-4 h-4 text-white/90 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <div
+          id="user-profile-menu"
+          class="hidden absolute right-0 top-full mt-0.5 w-64 bg-white border border-gray-300 shadow-xl py-2 z-50 text-xs text-gray-900 rounded"
+        >
+          <div class="px-4 py-2 border-b border-gray-100">
+            <div id="dropdown-user-fullname" class="font-bold text-gray-900 uppercase">OPERATOR</div>
+            <div id="dropdown-user-email" class="text-[11px] text-gray-500 mt-0.5 truncate"></div>
+            <div class="text-[11px] text-[#0052CC] font-semibold mt-0.5">ACACI PAY • Maker / Checker</div>
+          </div>
+          <button onclick="openWorkflow('Authorization Dashboard'); closeAllDropdowns();" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
+            <span>Pending Authorizations</span>
+            <span id="profile-pending-count" class="font-bold text-[#0052CC]">0</span>
+          </button>
+          <button onclick="openWorkflow('Transaction Query'); closeAllDropdowns();" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-[#EBF3FF] cursor-pointer">
+            <span>Activity & Audit Log</span>
+          </button>
+          <div class="border-t border-gray-100 mt-1 pt-1">
+            <button onclick="logoutUser(); closeAllDropdowns();" class="w-full text-left px-4 py-2 text-[#D90036] hover:bg-red-50 font-bold cursor-pointer">
+              Sign out of ACACI PAY
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECONDARY TAB STRIP ("ACACI PAY" / "i24/7" Tab + Bold Divider) -->
+  <div class="bg-white">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-0">
+      <div class="flex items-center">
+        <button
+          onclick="returnToMegaMenu()"
+          class="bg-[#0052CC] text-white font-bold text-sm px-6 py-2.5 tracking-wide cursor-pointer focus:outline-none"
+        >
+          ACACI PAY • i24/7
+        </button>
+        <span id="breadcrumb-trail" class="ml-4 text-xs font-semibold text-gray-600 hidden sm:inline">
+          Payments
+        </span>
+      </div>
+
+      <!-- Live Wallet Balance Pill & Mobile Drawer Toggle -->
+      <div class="flex items-center gap-2.5 pr-3 sm:pr-5 py-1">
+        <span id="cloud-sync-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-gray-100 border border-gray-200 text-[10px] font-bold text-gray-600">
+          <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+          <span id="cloud-sync-label">Local Live Mode</span>
+        </span>
+
+        <button
+          type="button"
+          onclick="openWorkflow('Account Alias Name')"
+          title="View Corporate Accounts & Wallet Ledger"
+          class="flex items-center gap-2 px-3 py-1.5 rounded bg-[#EBF3FF] hover:bg-[#DCEBFF] border border-[#0052CC]/25 text-left transition-colors cursor-pointer"
+        >
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Wallet Balance</span>
+          <span id="wallet-balance-amount" class="text-xs sm:text-sm font-bold text-gray-900">KES 0.00</span>
+          <span id="wallet-account-count" class="text-[10px] font-semibold text-gray-600 hidden sm:inline">(0 Accts)</span>
+        </button>
+
+        <!-- Mobile Sidebar Drawer Toggle -->
+        <button
+          onclick="toggleMobileSidebar()"
+          class="md:hidden px-2.5 py-1 text-xs font-bold border border-gray-300 rounded bg-gray-50 text-gray-800 cursor-pointer"
+        >
+          Sections
+        </button>
+      </div>
+    </div>
+    <!-- Signature Bold Divider Line -->
+    <div class="h-[3px] bg-[#0A0A0A] w-full"></div>
+  </div>
+
+  <!-- MAIN WORKSPACE CONTAINER: LEFT SIDEBAR + RIGHT CONTENT CANVAS -->
+  <div class="flex-1 flex flex-col md:flex-row relative">
+
+    <!-- LEFT NAVIGATION SIDEBAR (#E6E6E6) -->
+    <aside
+      id="left-sidebar"
+      class="hidden md:flex md:flex-col w-full md:w-52 lg:w-56 bg-[#E6E6E6] border-r border-gray-300 shrink-0 select-none"
+    >
+      <nav class="py-2 flex flex-col" aria-label="Primary Banking Sections">
+        <button
+          data-nav="Setup"
+          onclick="selectSidebarSection('Setup')"
+          class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Setup</span>
+        </button>
+
+        <button
+          data-nav="Account Services"
+          onclick="selectSidebarSection('Account Services')"
+          class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Account Services</span>
+        </button>
+
+        <!-- Active Default Item: Payments (#0052CC Corporate Blue with White Circle Arrow) -->
+        <button
+          data-nav="Payments"
+          onclick="selectSidebarSection('Payments')"
+          class="sidebar-item active w-full text-left px-5 py-3 text-sm font-bold bg-[#0052CC] text-white flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Payments</span>
+          <span class="nav-arrow w-5 h-5 rounded-full bg-white text-[#0052CC] flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          data-nav="Reports"
+          onclick="selectSidebarSection('Reports')"
+          class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Reports</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- RIGHT CONTENT AREA (#F2F2F2 Light Neutral Canvas) -->
+    <main class="flex-1 bg-[#F2F2F2] p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-7.5rem)] overflow-x-hidden">
+
+      <!-- VIEW 1: PAYMENTS 4-COLUMN MEGA MENU (DEFAULT LANDING VIEW) -->
+      <div id="payments-mega-menu" class="max-w-6xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-8">
+
+          <!-- COLUMN 1: MASTERS & AUTHORIZATION -->
+          <div class="space-y-8">
+            <!-- Masters -->
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7.5" cy="15.5" r="4.5" />
+                  <path d="M10.8 12.2L20 3" />
+                  <path d="M16.5 6.5l2.5 2.5" />
+                  <path d="M14 9l2.5 2.5" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Masters</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li><button onclick="openWorkflow('Account Alias Name')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Account Alias Name</button></li>
+                <li><button onclick="openWorkflow('Beneficiary')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Beneficiary</button></li>
+                <li><button onclick="openWorkflow('Beneficiary Upload')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Beneficiary Upload</button></li>
+                <li><button onclick="openWorkflow('Bank Details')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bank Details</button></li>
+              </ul>
+            </section>
+
+            <!-- Authorization -->
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Authorization</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li>
+                  <button onclick="openWorkflow('Authorization Dashboard')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors inline-flex items-center gap-2 cursor-pointer">
+                    <span>Dashboard</span>
+                    <span id="menu-pending-pill" class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0052CC] text-white">0</span>
+                  </button>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- COLUMN 2: INSTANT PAYMENT -->
+          <div class="space-y-8">
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20" />
+                  <path d="M6 15h4" stroke-width="2.2" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Instant Payment</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li><button onclick="openWorkflow('Mobile Payment')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Mobile Payment</button></li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- COLUMN 3: TRANSACTIONS -->
+          <div class="space-y-8">
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20" />
+                  <path d="M6 15h4" stroke-width="2.2" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Transactions</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li><button onclick="openWorkflow('Own Account Transfer')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Own Account Transfer</button></li>
+                <li><button onclick="openWorkflow('Single Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Single Payment Request</button></li>
+                <li><button onclick="openWorkflow('Bulk Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bulk Payment Request</button></li>
+                <li><button onclick="openWorkflow('Cancel Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Cancel Payment Request</button></li>
+                <li><button onclick="openWorkflow('Send to Bank')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Send to Bank</button></li>
+                <li><button onclick="openWorkflow('SI Management')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">SI Management</button></li>
+                <li><button onclick="openWorkflow('Template Management')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Template Management</button></li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- COLUMN 4: PROCESS & UTILITY PAYMENTS -->
+          <div class="space-y-8">
+            <!-- Process -->
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 19H4.815a1.83 1.83 0 01-1.57-.881 1.785 1.785 0 01-.004-1.784L7.196 9.5" />
+                  <path d="M11 19h8.203a1.83 1.83 0 001.556-.89 1.784 1.784 0 000-1.775l-1.226-2.12" />
+                  <path d="M14 16l3 3 3-3" />
+                  <path d="M8.293 13.5L12 7.1l3.707 6.4" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Process</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li><button onclick="openWorkflow('Transaction Query')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Transaction Query</button></li>
+                <li><button onclick="openWorkflow('Query Builder')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Query Builder</button></li>
+              </ul>
+            </section>
+
+            <!-- Utility Payments -->
+            <section>
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
+                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M7 9h2m3 0h5M7 13h2m3 0h5M7 17h2m3 0h5" stroke-linecap="round" />
+                </svg>
+                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Utility Payments</h2>
+              </div>
+              <ul class="mt-3 space-y-2.5">
+                <li><button onclick="openWorkflow('Bill Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bill Payment Request</button></li>
+                <li><button onclick="openWorkflow('Bill Payment History')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bill Payment History</button></li>
+                <li><button onclick="openWorkflow('Tax Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Tax Payment Request</button></li>
+                <li><button onclick="openWorkflow('Credit Card Payment')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Credit Card Payment</button></li>
+              </ul>
+            </section>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW 2: ACTIVE WORKSPACE / FORM / TABLE VIEW -->
+      <div id="workflow-workspace" class="hidden max-w-6xl">
+        <div class="bg-white border border-gray-300 shadow-sm rounded">
+          <!-- Workspace Header Bar -->
+          <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button
+                onclick="returnToMegaMenu()"
+                class="px-2.5 py-1 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 flex items-center gap-1 cursor-pointer rounded"
+              >
+                <span>← Back to Payments</span>
+              </button>
+              <h1 id="workspace-title" class="text-base sm:text-lg font-bold text-gray-900">Workflow</h1>
+            </div>
+            <div id="workspace-meta" class="text-xs text-gray-500 font-medium"></div>
+          </div>
+
+          <!-- Dynamic Workspace Body -->
+          <div id="workspace-content" class="p-5 sm:p-6"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  </div><!-- /#portal-shell -->
+
+  <!-- TRANSACTION RECEIPT / ADVICE MODAL -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white border border-gray-300 shadow-2xl max-w-lg w-full rounded overflow-hidden">
+      <div class="bg-[#0052CC] text-white px-5 py-3 flex items-center justify-between">
+        <span class="font-bold text-sm">ACACI PAY — Electronic Payment Advice</span>
+        <button onclick="closeReceiptModal()" class="text-white hover:text-gray-200 font-bold text-lg leading-none cursor-pointer">×</button>
+      </div>
+      <div id="receipt-body" class="p-5 text-xs space-y-2.5 text-gray-800"></div>
+      <div class="px-5 py-3 bg-gray-50 border-t border-gray-200 flex justify-end gap-2">
+        <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 cursor-pointer rounded">Print Advice</button>
+        <button onclick="closeReceiptModal()" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LIVE CLOUD DATABASE SYNC ENGINE (FIRESTORE + MULTI-TAB SYNC)          -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const cloudBridge = {
+      db: null,
+      uid: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'acaci-pay-live',
+      isApplyingRemote: false,
+      unsubscribe: null,
+
+      setStatus(label, connected) {
+        const lbl = document.getElementById('cloud-sync-label');
+        const dot = document.getElementById('cloud-sync-dot');
+        if (lbl) lbl.textContent = label;
+        if (dot) {
+          dot.className = connected
+            ? 'w-2 h-2 rounded-full bg-[#0052CC]'
+            : 'w-2 h-2 rounded-full bg-gray-400';
+        }
+      },
+
+      getUserDocRef() {
+        const sessionEmail = window.getActiveSession?.()?.email || 'guest';
+        const safeUserKey = encodeURIComponent(sessionEmail.toLowerCase());
+        return doc(this.db, 'artifacts', this.appId, 'users', safeUserKey, 'acaci_pay_vault', 'live_state');
+      },
+
+      async connectForSession(email) {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          this.setStatus('Local Live Mode', false);
+          return;
+        }
+        try {
+          if (!this.db) {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            this.db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+            this.uid = auth.currentUser?.uid || 'anonymous';
+          }
+
+          if (!email) {
+            this.setStatus('Cloud Ready', true);
+            return;
+          }
+
+          if (this.unsubscribe) {
+            this.unsubscribe();
+            this.unsubscribe = null;
+          }
+
+          const ref = this.getUserDocRef();
+          this.setStatus('Cloud Synced', true);
+
+          this.unsubscribe = onSnapshot(
+            ref,
+            (snap) => {
+              if (!snap.exists()) {
+                if (window.hasMeaningfulLiveData?.()) {
+                  this.pushState(window.getLiveStateSnapshot?.());
+                }
+                return;
+              }
+              const remoteData = snap.data()?.payload;
+              if (!remoteData) return;
+              const serializedRemote = JSON.stringify(remoteData);
+              const serializedLocal = JSON.stringify(window.getLiveStateSnapshot?.() || {});
+              if (serializedRemote !== serializedLocal) {
+                this.isApplyingRemote = true;
+                window.applyRemoteLiveState?.(remoteData);
+                this.isApplyingRemote = false;
+              }
+              this.setStatus('Cloud Synced', true);
+            },
+            () => {
+              this.setStatus('Local Live Mode', false);
+            }
+          );
+        } catch (err) {
+          this.setStatus('Local Live Mode', false);
+        }
+      },
+
+      async pushState(snapshot) {
+        if (!this.db || this.isApplyingRemote || !snapshot) return;
+        const email = window.getActiveSession?.()?.email;
+        if (!email) return;
+        try {
+          await setDoc(
+            this.getUserDocRef(),
+            {
+              payload: JSON.parse(JSON.stringify(snapshot)),
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
+          this.setStatus('Cloud Synced', true);
+        } catch (err) {
+          this.setStatus('Local Live Mode', false);
+        }
+      }
+    };
+
+    window.acaciCloud = cloudBridge;
+    window.addEventListener('DOMContentLoaded', () => {
+      const sess = window.getActiveSession?.();
+      cloudBridge.connectForSession(sess?.email || '');
+    });
+  </script>
+
+  <script>
+    // =======================================================================
+    // AUTHENTICATION, REGISTRATION & SESSION MANAGEMENT (ACACI PAY)
+    // =======================================================================
+    const AUTH_USERS_KEY = 'acaci_pay_users_v1';
+    const AUTH_SESSION_KEY = 'acaci_pay_session_v1';
+
+    function getRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(AUTH_USERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      try {
+        localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getActiveSession() {
+      try {
+        const localSess = localStorage.getItem(AUTH_SESSION_KEY);
+        if (localSess) return JSON.parse(localSess);
+        const sess = sessionStorage.getItem(AUTH_SESSION_KEY);
+        return sess ? JSON.parse(sess) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function setActiveSession(user, remember) {
+      const payload = JSON.stringify({ name: user.name, email: user.email, signedInAt: Date.now() });
+      try {
+        if (remember) {
+          localStorage.setItem(AUTH_SESSION_KEY, payload);
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        } else {
+          sessionStorage.setItem(AUTH_SESSION_KEY, payload);
+          localStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function clearActiveSession() {
+      try {
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function switchAuthView(view) {
+      ['signin', 'signup', 'forgot'].forEach(v => {
+        const el = document.getElementById(`auth-view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+        const msg = document.getElementById(`auth-${v}-msg`);
+        if (msg) msg.classList.add('hidden');
+      });
+    }
+
+    function showAuthFeedback(view, message, isError = true) {
+      const box = document.getElementById(`auth-${view}-msg`);
+      if (!box) return;
+      box.textContent = message;
+      box.className = `text-xs font-semibold px-3 py-2 rounded ${
+        isError
+          ? 'bg-red-50 text-[#D90036] border border-red-200'
+          : 'bg-blue-50 text-[#0052CC] border border-blue-200'
+      }`;
+      box.classList.remove('hidden');
+    }
+
+    function togglePasswordVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!input || !btn) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'HIDE' : 'SHOW';
+    }
+
+    function handleTopCloseClick() {
+      logoutUser();
+    }
+
+    // =======================================================================
+    // STATE & PERSISTENCE (ZERO PRE-POPULATED DEMO DATA)
+    // =======================================================================
+    const STORAGE_KEY = 'acaci_pay_state_v1';
+
+    const defaultState = {
+      activeSection: 'Payments',
+      activeWorkflow: null,
+      accounts: [],
+      beneficiaries: [],
+      pendingApprovals: [],
+      transactions: [],
+      standingInstructions: [],
+      templates: [],
+      billHistory: [],
+      bankDetails: [],
+      bulkRows: [],
+      notifications: [],
+      ledgerEntries: [],
+      authOtpCode: null,
+      cardProfile: {
+        holderName: '',
+        cardNumber: '',
+        expiry: '12/29',
+        cvv: '',
+        locked: false,
+        spendingLimit: 0,
+        linkedAccount: ''
+      }
+    };
+
+    function createFreshCardProfile(holderName = 'ACACI OPERATOR') {
+      const randDigits = () => String(Math.floor(1000 + Math.random() * 9000));
+      const p1 = randDigits();
+      const p2 = randDigits();
+      const p3 = randDigits();
+      const p4 = randDigits();
+      const cvv = String(Math.floor(100 + Math.random() * 900));
+      return {
+        holderName: (holderName || 'ACACI OPERATOR').toUpperCase(),
+        cardNumber: `${p1} ${p2} ${p3} ${p4}`,
+        expiry: '12/29',
+        cvv,
+        locked: false,
+        spendingLimit: 0,
+        linkedAccount: ''
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const sessionName = getActiveSession()?.name || 'ACACI OPERATOR';
+          const mergedCard = {
+            ...createFreshCardProfile(sessionName),
+            ...(parsed.cardProfile || {})
+          };
+          if (!mergedCard.cardNumber) {
+            const generated = createFreshCardProfile(sessionName);
+            mergedCard.cardNumber = generated.cardNumber;
+            mergedCard.cvv = generated.cvv;
+          }
+          return {
+            ...defaultState,
+            ...parsed,
+            accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
+            beneficiaries: Array.isArray(parsed.beneficiaries) ? parsed.beneficiaries : [],
+            pendingApprovals: Array.isArray(parsed.pendingApprovals) ? parsed.pendingApprovals : [],
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            standingInstructions: Array.isArray(parsed.standingInstructions) ? parsed.standingInstructions : [],
+            templates: Array.isArray(parsed.templates) ? parsed.templates : [],
+            billHistory: Array.isArray(parsed.billHistory) ? parsed.billHistory : [],
+            bankDetails: Array.isArray(parsed.bankDetails) ? parsed.bankDetails : [],
+            bulkRows: Array.isArray(parsed.bulkRows) ? parsed.bulkRows : [],
+            notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+            ledgerEntries: Array.isArray(parsed.ledgerEntries) ? parsed.ledgerEntries : [],
+            authOtpCode: parsed.authOtpCode || null,
+            cardProfile: mergedCard
+          };
+        }
+      } catch (e) {
+        // Fallback to clean empty state
+      }
+      const fresh = JSON.parse(JSON.stringify(defaultState));
+      fresh.cardProfile = createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR');
+      return fresh;
+    }
+
+    function getLiveStateSnapshot() {
+      return {
+        accounts: state.accounts,
+        beneficiaries: state.beneficiaries,
+        pendingApprovals: state.pendingApprovals,
+        transactions: state.transactions,
+        standingInstructions: state.standingInstructions,
+        templates: state.templates,
+        billHistory: state.billHistory,
+        bankDetails: state.bankDetails,
+        bulkRows: state.bulkRows,
+        notifications: state.notifications,
+        ledgerEntries: state.ledgerEntries,
+        authOtpCode: state.authOtpCode,
+        cardProfile: state.cardProfile
+      };
+    }
+
+    function hasMeaningfulLiveData() {
+      return (
+        state.accounts.length > 0 ||
+        state.beneficiaries.length > 0 ||
+        state.pendingApprovals.length > 0 ||
+        state.transactions.length > 0 ||
+        state.ledgerEntries.length > 0
+      );
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+      if (window.acaciCloud && typeof window.acaciCloud.pushState === 'function') {
+        window.acaciCloud.pushState(getLiveStateSnapshot());
+      }
+    }
+
+    function applyRemoteLiveState(remoteData) {
+      if (!remoteData || typeof remoteData !== 'object') return;
+      state = {
+        ...state,
+        ...remoteData,
+        accounts: Array.isArray(remoteData.accounts) ? remoteData.accounts : state.accounts,
+        beneficiaries: Array.isArray(remoteData.beneficiaries) ? remoteData.beneficiaries : state.beneficiaries,
+        pendingApprovals: Array.isArray(remoteData.pendingApprovals) ? remoteData.pendingApprovals : state.pendingApprovals,
+        transactions: Array.isArray(remoteData.transactions) ? remoteData.transactions : state.transactions,
+        standingInstructions: Array.isArray(remoteData.standingInstructions) ? remoteData.standingInstructions : state.standingInstructions,
+        templates: Array.isArray(remoteData.templates) ? remoteData.templates : state.templates,
+        billHistory: Array.isArray(remoteData.billHistory) ? remoteData.billHistory : state.billHistory,
+        bankDetails: Array.isArray(remoteData.bankDetails) ? remoteData.bankDetails : state.bankDetails,
+        bulkRows: Array.isArray(remoteData.bulkRows) ? remoteData.bulkRows : state.bulkRows,
+        notifications: Array.isArray(remoteData.notifications) ? remoteData.notifications : state.notifications,
+        ledgerEntries: Array.isArray(remoteData.ledgerEntries) ? remoteData.ledgerEntries : state.ledgerEntries,
+        cardProfile: remoteData.cardProfile ? { ...state.cardProfile, ...remoteData.cardProfile } : state.cardProfile
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage issues
+      }
+      syncCounters();
+      if (state.activeWorkflow) {
+        openWorkflow(state.activeWorkflow);
+      }
+    }
+
+    // Cross-tab instant synchronization
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          applyRemoteLiveState(JSON.parse(e.newValue));
+        } catch (err) {
+          // Ignore malformed event
+        }
+      }
+    });
+
+    // =======================================================================
+    // UI HELPERS & NAVIGATION
+    // =======================================================================
+    function formatCurrency(amount, currency = 'KES') {
+      const num = Number(amount) || 0;
+      return `${currency} ${num.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function generateRef(prefix = 'AC') {
+      const rand = Math.floor(100000 + Math.random() * 900000);
+      return `${prefix}${Date.now().toString().slice(-4)}${rand}`;
+    }
+
+    function getFormattedNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColor = type === 'error' ? 'border-[#D90036]' : type === 'success' ? 'border-[#0052CC]' : 'border-gray-700';
+      const badgeText = type === 'error' ? 'Error' : type === 'success' ? 'Success' : 'Info';
+      const badgeColor = type === 'error' ? 'text-[#D90036]' : 'text-[#0052CC]';
+
+      toast.className = `bg-white border-l-4 ${borderColor} border border-gray-300 shadow-lg px-4 py-3 text-xs text-gray-900 flex items-start justify-between gap-3 rounded`;
+      toast.innerHTML = `
+        <div>
+          <div class="font-bold ${badgeColor} uppercase text-[10px] tracking-wider">${badgeText}</div>
+          <div class="mt-0.5 font-medium">${message}</div>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-700 font-bold cursor-pointer">×</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4200);
+    }
+
+    function addNotification(text) {
+      state.notifications.unshift({
+        id: 'N' + Date.now() + Math.floor(Math.random() * 100),
+        text,
+        time: 'Just now',
+        unread: true
+      });
+      syncCounters();
+    }
+
+    function syncCounters() {
+      const pendingCount = state.pendingApprovals.length;
+      const unreadCount = state.notifications.filter(n => n.unread).length;
+      const totalBalance = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+
+      const walletAmtEl = document.getElementById('wallet-balance-amount');
+      if (walletAmtEl) walletAmtEl.textContent = formatCurrency(totalBalance);
+
+      const walletAcctEl = document.getElementById('wallet-account-count');
+      if (walletAcctEl) walletAcctEl.textContent = `(${state.accounts.length} ${state.accounts.length === 1 ? 'Acct' : 'Accts'})`;
+
+      const badge = document.getElementById('notif-badge');
+      if (badge) badge.textContent = String(unreadCount);
+
+      const qlBadge = document.getElementById('ql-pending-badge');
+      if (qlBadge) qlBadge.textContent = String(pendingCount);
+
+      const menuPill = document.getElementById('menu-pending-pill');
+      if (menuPill) menuPill.textContent = String(pendingCount);
+
+      const profCount = document.getElementById('profile-pending-count');
+      if (profCount) profCount.textContent = String(pendingCount);
+
+      renderNotificationsList();
+    }
+
+    function renderNotificationsList() {
+      const list = document.getElementById('notifications-list');
+      if (!list) return;
+      if (!state.notifications.length) {
+        list.innerHTML = `<div class="p-4 text-center text-gray-400 text-xs">No notifications yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.notifications.map(n => `
+        <div class="p-3 ${n.unread ? 'bg-[#EBF3FF]/50' : 'bg-white'} hover:bg-gray-50">
+          <div class="text-gray-800 font-medium">${n.text}</div>
+          <div class="text-[10px] text-gray-400 mt-1">${n.time}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearNotifications() {
+      state.notifications = [];
+      saveState();
+      syncCounters();
+    }
+
+    function closeAllDropdowns(exceptId = null) {
+      ['quick-links-menu', 'accessibility-menu', 'notifications-menu', 'user-profile-menu'].forEach(id => {
+        if (id !== exceptId) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      const isHidden = target.classList.contains('hidden');
+      closeAllDropdowns(id);
+      if (isHidden) {
+        target.classList.remove('hidden');
+        if (id === 'notifications-menu') {
+          state.notifications.forEach(n => (n.unread = false));
+          saveState();
+          syncCounters();
+        }
+      } else {
+        target.classList.add('hidden');
+      }
+    }
+
+    function toggleSearchBar() {
+      const pop = document.getElementById('search-popover');
+      closeAllDropdowns();
+      pop.classList.toggle('hidden');
+      if (!pop.classList.contains('hidden')) {
+        const input = document.getElementById('menu-search-input');
+        input.value = '';
+        input.focus();
+        filterMenuItems('');
+      }
+    }
+
+    const ALL_MENU_ITEMS = [
+      { name: 'Account Alias Name', group: 'Masters' },
+      { name: 'Beneficiary', group: 'Masters' },
+      { name: 'Beneficiary Upload', group: 'Masters' },
+      { name: 'Bank Details', group: 'Masters' },
+      { name: 'Dashboard', group: 'Authorization', workflow: 'Authorization Dashboard' },
+      { name: 'Mobile Payment', group: 'Instant Payment' },
+      { name: 'Own Account Transfer', group: 'Transactions' },
+      { name: 'Single Payment Request', group: 'Transactions' },
+      { name: 'Bulk Payment Request', group: 'Transactions' },
+      { name: 'Cancel Payment Request', group: 'Transactions' },
+      { name: 'Send to Bank', group: 'Transactions' },
+      { name: 'SI Management', group: 'Transactions' },
+      { name: 'Template Management', group: 'Transactions' },
+      { name: 'Transaction Query', group: 'Process' },
+      { name: 'Query Builder', group: 'Process' },
+      { name: 'Bill Payment Request', group: 'Utility Payments' },
+      { name: 'Bill Payment History', group: 'Utility Payments' },
+      { name: 'Tax Payment Request', group: 'Utility Payments' },
+      { name: 'Credit Card Payment', group: 'Utility Payments' }
+    ];
+
+    function filterMenuItems(query) {
+      const q = query.trim().toLowerCase();
+      const list = document.getElementById('search-results-list');
+      const matches = ALL_MENU_ITEMS.filter(item =>
+        item.name.toLowerCase().includes(q) || item.group.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        list.innerHTML = `<div class="py-3 text-center text-gray-400">No matching payment menu item</div>`;
+        return;
+      }
+      list.innerHTML = matches.map(item => {
+        const wf = item.workflow || item.name;
+        return `
+          <button
+            onclick="openWorkflow('${wf}'); document.getElementById('search-popover').classList.add('hidden');"
+            class="w-full text-left py-2 px-2 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer"
+          >
+            <span class="font-medium text-gray-800">${item.name}</span>
+            <span class="text-[10px] text-gray-500">${item.group}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleAccessibility(mode, enabled) {
+      const root = document.documentElement;
+      if (mode === 'largeText') root.classList.toggle('a11y-large-text', enabled);
+      if (mode === 'highContrast') root.classList.toggle('a11y-high-contrast', enabled);
+      if (mode === 'underlineLinks') root.classList.toggle('a11y-links', enabled);
+    }
+
+    function resetAccessibility() {
+      document.documentElement.classList.remove('a11y-large-text', 'a11y-high-contrast', 'a11y-links');
+      ['a11y-large-text', 'a11y-high-contrast', 'a11y-underline'].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = false;
+      });
+      showToast('Accessibility settings reset.', 'info');
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('left-sidebar');
+      sb.classList.toggle('hidden');
+    }
+
+    function selectSidebarSection(sectionName) {
+      state.activeSection = sectionName;
+      document.querySelectorAll('.sidebar-item').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === sectionName;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('bg-[#0052CC]', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('text-gray-800', !isActive);
+        btn.classList.toggle('font-medium', !isActive);
+
+        const existingArrow = btn.querySelector('.nav-arrow');
+        if (isActive && !existingArrow) {
+          const span = document.createElement('span');
+          span.className = 'nav-arrow w-5 h-5 rounded-full bg-white text-[#0052CC] flex items-center justify-center';
+          span.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" /></svg>`;
+          btn.appendChild(span);
+        } else if (!isActive && existingArrow) {
+          existingArrow.remove();
+        }
+      });
+
+      if (sectionName === 'Payments') {
+        returnToMegaMenu();
+      } else {
+        showSectionOverview(sectionName);
+      }
+
+      if (window.innerWidth < 768) {
+        document.getElementById('left-sidebar').classList.add('hidden');
+      }
+    }
+
+    function returnToMegaMenu() {
+      state.activeWorkflow = null;
+      document.getElementById('workflow-workspace').classList.add('hidden');
+      document.getElementById('payments-mega-menu').classList.remove('hidden');
+      document.getElementById('breadcrumb-trail').textContent = state.activeSection;
+    }
+
+    function showSectionOverview(sectionName) {
+      document.getElementById('payments-mega-menu').classList.add('hidden');
+      document.getElementById('workflow-workspace').classList.remove('hidden');
+      document.getElementById('workspace-title').textContent = `${sectionName} — ACACI PAY`;
+      document.getElementById('workspace-meta').textContent = `Section: ${sectionName}`;
+      document.getElementById('breadcrumb-trail').textContent = `${sectionName} / Overview`;
+
+      const container = document.getElementById('workspace-content');
+      if (sectionName === 'Setup') {
+        container.innerHTML = renderSetupView();
+      } else if (sectionName === 'Account Services') {
+        container.innerHTML = renderAccountsView();
+      } else if (sectionName === 'Reports') {
+        container.innerHTML = renderReportsView();
+      }
+    }
+
+    // Open Specific Workflow from Mega-Menu
+    function openWorkflow(title) {
+      state.activeWorkflow = title;
+      document.getElementById('payments-mega-menu').classList.add('hidden');
+      document.getElementById('workflow-workspace').classList.remove('hidden');
+      document.getElementById('workspace-title').textContent = title;
+      document.getElementById('breadcrumb-trail').textContent = `Payments / ${title}`;
+
+      const totalBalance = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+      document.getElementById('workspace-meta').textContent = `Total Corporate Balance: ${formatCurrency(totalBalance)}`;
+
+      const c = document.getElementById('workspace-content');
+      switch (title) {
+        case 'Account Alias Name':
+          c.innerHTML = renderAccountsView();
+          break;
+        case 'Beneficiary':
+          c.innerHTML = renderBeneficiariesView();
+          break;
+        case 'Beneficiary Upload':
+          c.innerHTML = renderBeneficiaryUploadView();
+          break;
+        case 'Bank Details':
+          c.innerHTML = renderBankDetailsView();
+          break;
+        case 'Authorization Dashboard':
+          c.innerHTML = renderAuthorizationDashboard();
+          break;
+        case 'Mobile Payment':
+          c.innerHTML = renderMobilePaymentForm();
+          break;
+        case 'Own Account Transfer':
+          c.innerHTML = renderOwnAccountTransferForm();
+          break;
+        case 'Single Payment Request':
+          c.innerHTML = renderSinglePaymentForm();
+          break;
+        case 'Bulk Payment Request':
+          c.innerHTML = renderBulkPaymentForm();
+          break;
+        case 'Cancel Payment Request':
+          c.innerHTML = renderCancelPaymentView();
+          break;
+        case 'Send to Bank':
+          c.innerHTML = renderSendToBankView();
+          break;
+        case 'SI Management':
+          c.innerHTML = renderSIManagementView();
+          break;
+        case 'Template Management':
+          c.innerHTML = renderTemplatesView();
+          break;
+        case 'Transaction Query':
+          c.innerHTML = renderTransactionQueryView();
+          break;
+        case 'Query Builder':
+          c.innerHTML = renderQueryBuilderView();
+          break;
+        case 'Bill Payment Request':
+          c.innerHTML = renderBillPaymentForm();
+          break;
+        case 'Bill Payment History':
+          c.innerHTML = renderBillHistoryView();
+          break;
+        case 'Tax Payment Request':
+          c.innerHTML = renderTaxPaymentForm();
+          break;
+        case 'Credit Card Payment':
+          c.innerHTML = renderCreditCardPaymentForm();
+          break;
+        default:
+          c.innerHTML = `<p class="text-sm text-gray-700">Selected module: <strong>${title}</strong>.</p>`;
+      }
+    }
+
+    function accountOptionsHtml(selectedNumber = '') {
+      const usableAccounts = state.accounts.filter(a => a.status !== 'Frozen');
+      if (!usableAccounts.length) {
+        return `<option value="">-- No active accounts available (Add or unfreeze an account) --</option>`;
+      }
+      return usableAccounts.map(a =>
+        `<option value="${a.number}" ${a.number === selectedNumber ? 'selected' : ''}>${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}</option>`
+      ).join('');
+    }
+
+    // =======================================================================
+    // REAL BANKING LEDGER, LIMIT & STATUS ENGINE
+    // =======================================================================
+    function getTodayDatePrefix() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function getAccountDailyDebited(accountNumber) {
+      const todayPrefix = getTodayDatePrefix();
+      return state.ledgerEntries
+        .filter(e => e.accountNumber === accountNumber && e.entryType === 'DEBIT' && (e.date || '').startsWith(todayPrefix))
+        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+    }
+
+    function validateAccountForDebit(accountNumber, amount) {
+      const acc = state.accounts.find(a => a.number === accountNumber);
+      if (!acc) {
+        return { ok: false, message: 'Please add and select a valid corporate account first.' };
+      }
+      if ((acc.status || 'Active') === 'Frozen') {
+        return { ok: false, message: `Account ${acc.alias} (${acc.number}) is currently FROZEN.` };
+      }
+      const amt = Number(amount);
+      if (isNaN(amt) || amt <= 0) {
+        return { ok: false, message: 'Enter a valid payment amount greater than zero.' };
+      }
+      if ((Number(acc.balance) || 0) < amt) {
+        return { ok: false, message: `Insufficient funds in ${acc.alias}. Available: ${formatCurrency(acc.balance, acc.currency || 'KES')}.` };
+      }
+      const dailyLimit = Number(acc.dailyLimit);
+      if (dailyLimit > 0) {
+        const spentToday = getAccountDailyDebited(acc.number);
+        if (spentToday + amt > dailyLimit) {
+          const remaining = Math.max(0, dailyLimit - spentToday);
+          return {
+            ok: false,
+            message: `Daily limit exceeded on ${acc.alias}. Limit: ${formatCurrency(dailyLimit)}, Used today: ${formatCurrency(spentToday)}, Remaining: ${formatCurrency(remaining)}.`
+          };
+        }
+      }
+      return { ok: true, account: acc };
+    }
+
+    function postLedgerEntry({ accountNumber, entryType, amount, ref, narration }) {
+      const acc = state.accounts.find(a => a.number === accountNumber);
+      if (!acc) return null;
+      const cleanAmt = Number(Number(amount).toFixed(2));
+      const newBalance = entryType === 'DEBIT'
+        ? Number((Number(acc.balance) - cleanAmt).toFixed(2))
+        : Number((Number(acc.balance) + cleanAmt).toFixed(2));
+
+      acc.balance = newBalance;
+
+      const entry = {
+        id: 'LDG' + Date.now() + Math.floor(Math.random() * 1000),
+        ref,
+        date: getFormattedNow(),
+        accountNumber: acc.number,
+        accountAlias: acc.alias,
+        entryType,
+        amount: cleanAmt,
+        balanceAfter: newBalance,
+        narration: narration || ref
+      };
+      state.ledgerEntries.unshift(entry);
+      return entry;
+    }
+
+    // =======================================================================
+    // WORKFLOW RENDERERS
+    // =======================================================================
+    function renderAccountsView() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">ACACI PAY Wallet & Corporate Accounts</h2>
+              <p class="text-xs text-gray-500">Top up funds, withdraw to mobile/bank, set daily debit limits, freeze accounts, and inspect live ledger postings.</p>
+            </div>
+            <div class="px-3.5 py-2 rounded bg-[#EBF3FF] border border-[#0052CC]/25 text-right">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Total Pay-App Wallet Balance</div>
+              <div class="text-base font-bold text-gray-900">${formatCurrency(state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0))}</div>
+            </div>
+          </div>
+
+          <!-- Instant Pay-App Wallet Actions: Top Up / Deposit & Withdraw / Cash Out -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <form onsubmit="topUpWalletAccount(event)" class="p-4 bg-white border border-gray-200 rounded space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Instant Wallet Top-Up / Deposit</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Credit Ledger</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Target Account *</label>
+                  <select id="topup-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                    ${accountOptionsHtml()}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Funding Source *</label>
+                  <select id="topup-source" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                    <option value="M-Pesa Deposit">M-Pesa Deposit</option>
+                    <option value="Bank Inward Transfer">Bank Inward Transfer</option>
+                    <option value="Card Top-Up">Corporate Card Top-Up</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Amount (KES) *</label>
+                  <input id="topup-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                </div>
+              </div>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                + Deposit to Wallet
+              </button>
+            </form>
+
+            <form onsubmit="withdrawFromWalletAccount(event)" class="p-4 bg-white border border-gray-200 rounded space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Instant Wallet Cash-Out / Withdraw</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-700">Debit Ledger</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Source Account *</label>
+                  <select id="wd-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                    ${accountOptionsHtml()}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Destination / Phone / Acct *</label>
+                  <input id="wd-dest" type="text" required placeholder="e.g. 2547... or Bank Acct" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Amount (KES) *</label>
+                  <input id="wd-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                </div>
+              </div>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
+                Withdraw Funds
+              </button>
+            </form>
+          </div>
+
+          <form onsubmit="addCorporateAccount(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Alias *</label>
+              <input id="acc-alias" type="text" required placeholder="e.g. Operating Account" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Number *</label>
+              <input id="acc-number" type="text" required placeholder="e.g. 011092837461" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Opening Balance (KES) *</label>
+              <input id="acc-balance" type="number" step="0.01" min="0" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Daily Debit Limit (0=None)</label>
+              <input id="acc-limit" type="number" step="0.01" min="0" value="0" placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Type</label>
+              <select id="acc-type" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="Current Account">Current Account</option>
+                <option value="Call / Collection">Call / Collection</option>
+                <option value="Disbursement Account">Disbursement Account</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+                + Add Account
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Account Alias</th>
+                  <th class="py-2.5 px-3 border-b">Account Number</th>
+                  <th class="py-2.5 px-3 border-b">Status</th>
+                  <th class="py-2.5 px-3 border-b text-right">Daily Limit</th>
+                  <th class="py-2.5 px-3 border-b text-right">Available Balance</th>
+                  <th class="py-2.5 px-3 border-b text-center">Banking Controls</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.accounts.length ? state.accounts.map((a, idx) => {
+                  const status = a.status || 'Active';
+                  const isFrozen = status === 'Frozen';
+                  const limitLabel = Number(a.dailyLimit) > 0 ? formatCurrency(a.dailyLimit, a.currency || 'KES') : 'Unlimited';
+                  return `
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2.5 px-3 font-bold text-gray-900">
+                        <div>${a.alias}</div>
+                        <div class="text-[10px] text-gray-500 font-normal">${a.type}</div>
+                      </td>
+                      <td class="py-2.5 px-3 font-mono">${a.number}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isFrozen ? 'bg-red-50 text-[#D90036] border border-red-200' : 'bg-[#EBF3FF] text-[#0052CC]'}">${status}</span>
+                      </td>
+                      <td class="py-2.5 px-3 text-right font-medium">${limitLabel}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(a.balance, a.currency || 'KES')}</td>
+                      <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+                        <button onclick="toggleAccountFreeze(${idx})" class="px-2 py-1 text-[11px] font-bold border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 rounded cursor-pointer">
+                          ${isFrozen ? 'Unfreeze' : 'Freeze'}
+                        </button>
+                        <button onclick="deleteCorporateAccount(${idx})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">Remove</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No corporate accounts added yet. Use the form above to register an account.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h3 class="text-sm font-bold text-gray-900">Real-Time Account Ledger Postings</h3>
+            <div class="overflow-x-auto border border-gray-200 rounded">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                  <tr>
+                    <th class="py-2 px-3 border-b">Date</th>
+                    <th class="py-2 px-3 border-b">Ref #</th>
+                    <th class="py-2 px-3 border-b">Account</th>
+                    <th class="py-2 px-3 border-b">Entry</th>
+                    <th class="py-2 px-3 border-b">Narration</th>
+                    <th class="py-2 px-3 border-b text-right">Amount</th>
+                    <th class="py-2 px-3 border-b text-right">Running Balance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  ${state.ledgerEntries.length ? state.ledgerEntries.map(l => `
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 whitespace-nowrap">${l.date}</td>
+                      <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${l.ref}</td>
+                      <td class="py-2 px-3 font-mono">${l.accountNumber}</td>
+                      <td class="py-2 px-3">
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded ${l.entryType === 'CREDIT' ? 'bg-blue-50 text-[#0052CC]' : 'bg-gray-100 text-gray-800'}">${l.entryType}</span>
+                      </td>
+                      <td class="py-2 px-3">${l.narration}</td>
+                      <td class="py-2 px-3 text-right font-bold">${formatCurrency(l.amount)}</td>
+                      <td class="py-2 px-3 text-right font-mono font-bold text-gray-900">${formatCurrency(l.balanceAfter)}</td>
+                    </tr>
+                  `).join('') : `
+                    <tr><td colspan="7" class="py-5 text-center text-gray-400">No ledger postings recorded yet.</td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCorporateAccount(e) {
+      e.preventDefault();
+      const alias = document.getElementById('acc-alias').value.trim();
+      const number = document.getElementById('acc-number').value.trim();
+      const balance = parseFloat(document.getElementById('acc-balance').value) || 0;
+      const dailyLimit = parseFloat(document.getElementById('acc-limit').value) || 0;
+      const type = document.getElementById('acc-type').value;
+
+      if (state.accounts.some(a => a.number === number)) {
+        showToast('An account with that account number already exists.', 'error');
+        return;
+      }
+
+      const newAcc = { alias, number, balance: 0, currency: 'KES', type, status: 'Active', dailyLimit };
+      state.accounts.push(newAcc);
+      if (balance > 0) {
+        postLedgerEntry({
+          accountNumber: number,
+          entryType: 'CREDIT',
+          amount: balance,
+          ref: generateRef('OPN'),
+          narration: `Opening Balance — ${alias}`
+        });
+      }
+      addNotification(`Account "${alias}" (${number}) opened with ${formatCurrency(balance)}.`);
+      saveState();
+      syncCounters();
+      showToast(`Account "${alias}" opened.`, 'success');
+      openWorkflow('Account Alias Name');
+    }
+
+    function topUpWalletAccount(e) {
+      e.preventDefault();
+      const accNum = document.getElementById('topup-account').value;
+      const source = document.getElementById('topup-source').value;
+      const amount = parseFloat(document.getElementById('topup-amount').value);
+
+      const acc = state.accounts.find(a => a.number === accNum);
+      if (!acc) {
+        showToast('Please select a valid account to top up.', 'error');
+        return;
+      }
+      if ((acc.status || 'Active') === 'Frozen') {
+        showToast(`Account ${acc.alias} is FROZEN. Unfreeze it first to top up.`, 'error');
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Enter a valid deposit amount greater than zero.', 'error');
+        return;
+      }
+
+      const ref = generateRef('TOP');
+      const nowStr = getFormattedNow();
+      postLedgerEntry({
+        accountNumber: accNum,
+        entryType: 'CREDIT',
+        amount,
+        ref,
+        narration: `${source} into ${acc.alias}`
+      });
+
+      state.transactions.unshift({
+        ref,
+        date: nowStr,
+        type: 'Wallet Top-Up',
+        channel: source,
+        sourceAccount: source,
+        beneficiary: `${acc.alias} (${acc.number})`,
+        beneficiaryAcc: acc.number,
+        amount,
+        currency: acc.currency || 'KES',
+        narration: `${source} credit`,
+        maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+        status: 'Authorized & Settled'
+      });
+
+      addNotification(`Wallet topped up with ${formatCurrency(amount)} via ${source} (${ref}).`);
+      saveState();
+      syncCounters();
+      showToast(`Deposited ${formatCurrency(amount)} into ${acc.alias}.`, 'success');
+      openWorkflow('Account Alias Name');
+    }
+
+    function withdrawFromWalletAccount(e) {
+      e.preventDefault();
+      const accNum = document.getElementById('wd-account').value;
+      const dest = document.getElementById('wd-dest').value.trim();
+      const amount = parseFloat(document.getElementById('wd-amount').value);
+
+      const check = validateAccountForDebit(accNum, amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+
+      const ref = generateRef('WDR');
+      const nowStr = getFormattedNow();
+      postLedgerEntry({
+        accountNumber: accNum,
+        entryType: 'DEBIT',
+        amount,
+        ref,
+        narration: `Wallet Cash-Out to ${dest}`
+      });
+
+      state.transactions.unshift({
+        ref,
+        date: nowStr,
+        type: 'Wallet Withdrawal',
+        channel: 'Instant Cash-Out',
+        sourceAccount: accNum,
+        beneficiary: dest,
+        beneficiaryAcc: dest,
+        amount,
+        currency: check.account.currency || 'KES',
+        narration: `Cash-out to ${dest}`,
+        maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+        status: 'Authorized & Settled'
+      });
+
+      addNotification(`Withdrew ${formatCurrency(amount)} from ${check.account.alias} to ${dest} (${ref}).`);
+      saveState();
+      syncCounters();
+      showToast(`Withdrew ${formatCurrency(amount)} to ${dest}.`, 'success');
+      openWorkflow('Account Alias Name');
+    }
+
+    function toggleAccountFreeze(idx) {
+      const acc = state.accounts[idx];
+      if (!acc) return;
+      acc.status = (acc.status || 'Active') === 'Frozen' ? 'Active' : 'Frozen';
+      addNotification(`Account ${acc.alias} (${acc.number}) status changed to ${acc.status}.`);
+      saveState();
+      syncCounters();
+      showToast(`Account ${acc.alias} is now ${acc.status}.`, 'info');
+      openWorkflow('Account Alias Name');
+    }
+
+    function deleteCorporateAccount(idx) {
+      const removed = state.accounts.splice(idx, 1)[0];
+      if (removed) {
+        addNotification(`Account "${removed.alias}" removed.`);
+        saveState();
+        syncCounters();
+        showToast(`Account "${removed.alias}" removed.`, 'info');
+        openWorkflow('Account Alias Name');
+      }
+    }
+
+    function renderBeneficiariesView() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Beneficiary Master Registry</h2>
+            <p class="text-xs text-gray-500">Add and manage approved payment beneficiaries.</p>
+          </div>
+
+          <form onsubmit="addBeneficiary(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Beneficiary Name *</label>
+              <input id="ben-name" type="text" required placeholder="Payee / Vendor Name" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Bank / Mobile Network *</label>
+              <input id="ben-bank" type="text" required placeholder="e.g. KCB / M-Pesa" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account / Phone *</label>
+              <input id="ben-acc" type="text" required placeholder="Account or 2547..." class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Channel</label>
+              <select id="ben-channel" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="EFT">EFT</option>
+                <option value="RTGS">RTGS</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Internal">Internal Transfer</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+                + Add Beneficiary
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">ID</th>
+                  <th class="py-2.5 px-3 border-b">Name</th>
+                  <th class="py-2.5 px-3 border-b">Bank / Network</th>
+                  <th class="py-2.5 px-3 border-b">Account / Number</th>
+                  <th class="py-2.5 px-3 border-b">Channel</th>
+                  <th class="py-2.5 px-3 border-b text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.beneficiaries.length ? state.beneficiaries.map((b, i) => `
+                  <tr class="hover:bg-gray-50">
+                    <td class="py-2.5 px-3 font-mono">${b.id}</td>
+                    <td class="py-2.5 px-3 font-bold text-gray-900">${b.name}</td>
+                    <td class="py-2.5 px-3">${b.bank}</td>
+                    <td class="py-2.5 px-3 font-mono">${b.account}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">${b.channel}</span></td>
+                    <td class="py-2.5 px-3 text-center">
+                      <button onclick="deleteBeneficiary(${i})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">Delete</button>
+                    </td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No beneficiaries registered yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBeneficiary(e) {
+      e.preventDefault();
+      const name = document.getElementById('ben-name').value.trim();
+      const bank = document.getElementById('ben-bank').value.trim();
+      const account = document.getElementById('ben-acc').value.trim();
+      const channel = document.getElementById('ben-channel').value;
+      const id = 'BEN' + String(state.beneficiaries.length + 1).padStart(3, '0');
+
+      state.beneficiaries.push({ id, name, bank, account, channel });
+      addNotification(`New beneficiary "${name}" (${id}) added.`);
+      saveState();
+      syncCounters();
+      showToast(`Beneficiary "${name}" added.`, 'success');
+      openWorkflow('Beneficiary');
+    }
+
+    function deleteBeneficiary(idx) {
+      const removed = state.beneficiaries.splice(idx, 1)[0];
+      if (removed) {
+        saveState();
+        showToast(`Beneficiary "${removed.name}" removed.`, 'info');
+        openWorkflow('Beneficiary');
+      }
+    }
+
+    function renderBeneficiaryUploadView() {
+      return `
+        <div class="space-y-4 max-w-2xl">
+          <h2 class="text-base font-bold text-gray-900">Bulk Beneficiary CSV Upload</h2>
+          <p class="text-xs text-gray-600">Paste comma-separated lines in the format: <code class="bg-gray-100 px-1.5 py-0.5 rounded">Beneficiary Name, Bank/Network, Account/Phone, Channel</code></p>
+          <textarea id="ben-csv-input" rows="5" placeholder="Acme Supplies Ltd, Equity Bank, 05501928374, EFT" class="w-full p-3 text-xs font-mono border border-gray-300 bg-white rounded"></textarea>
+          <div class="flex gap-2">
+            <button onclick="processBeneficiaryCsv()" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+              Import Beneficiaries
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function processBeneficiaryCsv() {
+      const raw = document.getElementById('ben-csv-input').value.trim();
+      if (!raw) {
+        showToast('Please paste at least one CSV line to import.', 'error');
+        return;
+      }
+      let added = 0;
+      raw.split('\n').forEach(line => {
+        const parts = line.split(',').map(s => s.trim());
+        if (parts.length >= 3 && parts[0] && parts[2]) {
+          const id = 'BEN' + String(state.beneficiaries.length + 1).padStart(3, '0');
+          state.beneficiaries.push({
+            id,
+            name: parts[0],
+            bank: parts[1] || 'Bank Transfer',
+            account: parts[2],
+            channel: parts[3] || 'EFT'
+          });
+          added++;
+        }
+      });
+      if (!added) {
+        showToast('No valid rows found. Use Name, Bank, Account, Channel.', 'error');
+        return;
+      }
+      addNotification(`Imported ${added} beneficiaries via CSV upload.`);
+      saveState();
+      syncCounters();
+      showToast(`${added} beneficiaries imported.`, 'success');
+      openWorkflow('Beneficiary');
+    }
+
+    function renderBankDetailsView() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Clearing & Bank Directory</h2>
+            <p class="text-xs text-gray-500">Add and manage bank clearing codes and settlement channels.</p>
+          </div>
+          <form onsubmit="addBankEntry(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <input id="bd-code" type="text" required placeholder="Bank Code (e.g. 01)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="bd-name" type="text" required placeholder="Bank Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="bd-swift" type="text" required placeholder="SWIFT / BIC Code" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <button type="submit" class="py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Add Bank</button>
+          </form>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Bank Code</th>
+                  <th class="py-2.5 px-3 border-b">Bank Name</th>
+                  <th class="py-2.5 px-3 border-b">SWIFT / BIC</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.bankDetails.length ? state.bankDetails.map(b => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold">${b.code}</td>
+                    <td class="py-2.5 px-3">${b.name}</td>
+                    <td class="py-2.5 px-3 font-mono">${b.swift}</td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="3" class="py-6 text-center text-gray-400">No bank clearing entries added yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBankEntry(e) {
+      e.preventDefault();
+      const code = document.getElementById('bd-code').value.trim();
+      const name = document.getElementById('bd-name').value.trim();
+      const swift = document.getElementById('bd-swift').value.trim().toUpperCase();
+      state.bankDetails.push({ code, name, swift });
+      saveState();
+      showToast(`Bank "${name}" added.`, 'success');
+      openWorkflow('Bank Details');
+    }
+
+    function renderAuthorizationDashboard() {
+      const activeOtp = state.authOtpCode || generateAuthorizationOtp();
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-gray-50 border border-gray-200 rounded">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Payment Authorization Queue (Maker-Checker & OTP)</h2>
+              <p class="text-xs text-gray-500">Enter the authorization token below to approve pending items and post real-time ledger debits.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-gray-700">Token: <span class="font-mono px-2 py-0.5 bg-[#EBF3FF] text-[#0052CC] rounded">${activeOtp}</span></span>
+              <input id="checker-otp-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-32 px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+              <button type="button" onclick="refreshAuthorizationOtp()" class="px-2.5 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 rounded cursor-pointer">New OTP</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
+                  <th class="py-2.5 px-3 border-b">Date</th>
+                  <th class="py-2.5 px-3 border-b">Type</th>
+                  <th class="py-2.5 px-3 border-b">Source Account</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary / Details</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b">Maker</th>
+                  <th class="py-2.5 px-3 border-b text-center">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.pendingApprovals.length ? state.pendingApprovals.map((item, idx) => `
+                  <tr class="hover:bg-gray-50">
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${item.ref}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${item.date}</td>
+                    <td class="py-2.5 px-3 font-medium">${item.type}</td>
+                    <td class="py-2.5 px-3 font-mono">${item.sourceAccount}</td>
+                    <td class="py-2.5 px-3">
+                      <div class="font-semibold text-gray-900">${item.beneficiary}</div>
+                      <div class="text-[11px] text-gray-500">${item.narration || ''}</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap">${formatCurrency(item.amount, item.currency)}</td>
+                    <td class="py-2.5 px-3">${item.maker}</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1.5">
+                      <button onclick="decideApproval(${idx}, 'approve')" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">Approve</button>
+                      <button onclick="decideApproval(${idx}, 'reject')" class="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-red-50 text-[#D90036] border border-[#D90036] cursor-pointer rounded">Reject</button>
+                    </td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="8" class="py-8 text-center text-gray-400">No pending items awaiting authorization.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function generateAuthorizationOtp() {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      state.authOtpCode = code;
+      saveState();
+      return code;
+    }
+
+    function refreshAuthorizationOtp() {
+      generateAuthorizationOtp();
+      showToast('Fresh 6-digit authorization OTP generated.', 'info');
+      openWorkflow('Authorization Dashboard');
+    }
+
+    function decideApproval(idx, action) {
+      const item = state.pendingApprovals[idx];
+      if (!item) return;
+
+      const txRecord = state.transactions.find(t => t.ref === item.ref);
+
+      if (action === 'approve') {
+        const enteredOtp = (document.getElementById('checker-otp-input')?.value || '').trim();
+        const expectedOtp = state.authOtpCode || generateAuthorizationOtp();
+        if (enteredOtp !== expectedOtp) {
+          showToast(`Invalid authorization OTP. Enter token ${expectedOtp} to approve.`, 'error');
+          return;
+        }
+
+        const check = validateAccountForDebit(item.sourceAccount, item.amount);
+        if (!check.ok) {
+          showToast(`Cannot approve ${item.ref}: ${check.message}`, 'error');
+          return;
+        }
+
+        postLedgerEntry({
+          accountNumber: item.sourceAccount,
+          entryType: 'DEBIT',
+          amount: item.amount,
+          ref: item.ref,
+          narration: `${item.type} — ${item.beneficiary} (${item.narration || ''})`
+        });
+
+        item.status = 'Authorized & Settled';
+        if (txRecord) txRecord.status = 'Authorized & Settled';
+
+        const billRec = state.billHistory.find(b => b.ref === item.ref);
+        if (billRec) billRec.status = 'Paid';
+
+        state.pendingApprovals.splice(idx, 1);
+        generateAuthorizationOtp();
+        addNotification(`Payment ${item.ref} (${formatCurrency(item.amount)}) approved and posted to ledger.`);
+        showToast(`Payment ${item.ref} approved and settled.`, 'success');
+      } else {
+        item.status = 'Rejected';
+        if (txRecord) txRecord.status = 'Rejected';
+
+        const billRec = state.billHistory.find(b => b.ref === item.ref);
+        if (billRec) billRec.status = 'Rejected';
+
+        state.pendingApprovals.splice(idx, 1);
+        addNotification(`Payment ${item.ref} was rejected.`);
+        showToast(`Payment ${item.ref} rejected.`, 'info');
+      }
+
+      saveState();
+      syncCounters();
+      openWorkflow('Authorization Dashboard');
+    }
+
+    function renderSinglePaymentForm() {
+      const benOptions = state.beneficiaries.length
+        ? state.beneficiaries.map(b => `<option value="${b.id}">${b.name} — ${b.bank} (${b.account})</option>`).join('')
+        : `<option value="">-- No beneficiaries saved yet (Optional) --</option>`;
+
+      return `
+        <form onsubmit="submitSinglePayment(event)" class="max-w-2xl space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Single Payment Request (RTGS / EFT / Internal)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+              <select id="sp-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Channel *</label>
+              <select id="sp-channel" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                <option value="RTGS">RTGS (High Value / Same Day)</option>
+                <option value="EFT">EFT (Electronic Funds Transfer)</option>
+                <option value="Internal">Internal Account Transfer</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Beneficiary</label>
+            <select id="sp-ben" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+              ${benOptions}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
+              <input id="sp-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Reference / Narration *</label>
+              <input id="sp-narration" type="text" required placeholder="e.g. Invoice #INV-1042" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-3">
+            <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+              Submit for Authorization
+            </button>
+            <button type="button" onclick="returnToMegaMenu()" class="px-4 py-2 text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 cursor-pointer rounded">
+              Cancel
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    // Form Handlers
+    function submitSinglePayment(e) {
+      e.preventDefault();
+      {
+        const sourceAcc = document.getElementById('sp-source').value;
+        const benId = document.getElementById('sp-ben').value;
+        const channel = document.getElementById('sp-channel').value;
+        const amount = parseFloat(document.getElementById('sp-amount').value);
+        const narration = document.getElementById('sp-narration').value.trim();
+
+        const check = validateAccountForDebit(sourceAcc, amount);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ben = state.beneficiaries.find(b => b.id === benId);
+        const ref = generateRef('SP');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Single Payment Request',
+          channel,
+          sourceAccount: sourceAcc,
+          beneficiary: ben ? ben.name : 'Corporate Payee',
+          beneficiaryAcc: ben ? ben.account : '',
+          amount,
+          currency: 'KES',
+          narration,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        addNotification(`Single payment ${ref} (${formatCurrency(amount)}) queued for authorization.`);
+        saveState();
+        syncCounters();
+        showToast(`Payment ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderMobilePaymentForm() {
+      return `
+        <form onsubmit="submitMobilePayment(event)" class="max-w-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-gray-900">Instant Mobile Payment</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 bg-[#EBF3FF] text-[#0052CC] rounded">Instant Settlement</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+              <select id="mp-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Rail *</label>
+              <select id="mp-channel" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                <option value="M-Pesa B2C">M-Pesa Business to Consumer (B2C)</option>
+                <option value="M-Pesa Paybill">M-Pesa Paybill</option>
+                <option value="M-Pesa Buy Goods">M-Pesa Buy Goods Till</option>
+                <option value="Airtel Money">Airtel Money Enterprise</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Recipient / Business Name *</label>
+              <input id="mp-recipient" type="text" required placeholder="Recipient Name or Business" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number / Paybill / Till *</label>
+              <input id="mp-phone" type="text" required placeholder="e.g. 2547XXXXXXXX or 522522" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
+              <input id="mp-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Account Reference / Narration *</label>
+              <input id="mp-ref" type="text" required placeholder="e.g. Field Allowance / Ref" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center gap-3">
+            <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+              Initiate Mobile Payment
+            </button>
+            <button type="button" onclick="returnToMegaMenu()" class="px-4 py-2 text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 cursor-pointer rounded">
+              Cancel
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function submitMobilePayment(e) {
+      e.preventDefault();
+      {
+        const sourceAccount = document.getElementById('mp-source').value;
+        const channel = document.getElementById('mp-channel').value;
+        const beneficiary = document.getElementById('mp-recipient').value.trim();
+        const beneficiaryAcc = document.getElementById('mp-phone').value.trim();
+        const amount = parseFloat(document.getElementById('mp-amount').value);
+        const narration = document.getElementById('mp-ref').value.trim();
+
+        const check = validateAccountForDebit(sourceAccount, amount);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ref = generateRef('MP');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Mobile Payment',
+          channel,
+          sourceAccount,
+          beneficiary,
+          beneficiaryAcc,
+          amount,
+          currency: 'KES',
+          narration,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        addNotification(`Mobile payment ${ref} (${channel}) for ${formatCurrency(amount)} queued.`);
+        saveState();
+        syncCounters();
+        showToast(`Mobile payment ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderOwnAccountTransferForm() {
+      return `
+        <form onsubmit="submitOwnTransfer(event)" class="max-w-2xl space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Own Account Transfer (Instant Internal Book)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">From Account *</label>
+              <select id="oat-from" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">To Account *</label>
+              <select id="oat-to" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
+              <input id="oat-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Remarks *</label>
+              <input id="oat-remarks" type="text" required placeholder="e.g. Treasury Sweep" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+            Transfer Now
+          </button>
+        </form>
+      `;
+    }
+
+    function submitOwnTransfer(e) {
+      e.preventDefault();
+      const fromNum = document.getElementById('oat-from').value;
+      const toNum = document.getElementById('oat-to').value;
+      const amount = parseFloat(document.getElementById('oat-amount').value);
+      const narration = document.getElementById('oat-remarks').value.trim();
+
+      if (!fromNum || !toNum) {
+        showToast('Please add and select both source and destination accounts.', 'error');
+        return;
+      }
+      if (fromNum === toNum) {
+        showToast('Source and destination accounts must be different.', 'error');
+        return;
+      }
+      const toAcc = state.accounts.find(a => a.number === toNum);
+      if (!toAcc || (toAcc.status || 'Active') === 'Frozen') {
+        showToast('Destination account is missing or frozen.', 'error');
+        return;
+      }
+      const check = validateAccountForDebit(fromNum, amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+
+      const ref = generateRef('OAT');
+      const nowStr = getFormattedNow();
+
+      postLedgerEntry({
+        accountNumber: fromNum,
+        entryType: 'DEBIT',
+        amount,
+        ref,
+        narration: `Transfer to ${toAcc.alias} (${toNum}) — ${narration}`
+      });
+      postLedgerEntry({
+        accountNumber: toNum,
+        entryType: 'CREDIT',
+        amount,
+        ref,
+        narration: `Transfer from ${check.account.alias} (${fromNum}) — ${narration}`
+      });
+
+      state.transactions.unshift({
+        ref,
+        date: nowStr,
+        type: 'Own Account Transfer',
+        channel: 'Internal Book',
+        sourceAccount: fromNum,
+        beneficiary: toAcc.alias,
+        beneficiaryAcc: toNum,
+        amount,
+        currency: 'KES',
+        narration,
+        maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+        status: 'Authorized & Settled'
+      });
+
+      addNotification(`Own account transfer ${ref} (${formatCurrency(amount)}) posted to both ledgers.`);
+      saveState();
+      syncCounters();
+      showToast(`Transfer ${ref} completed.`, 'success');
+      openWorkflow('Transaction Query');
+    }
+
+    function renderBulkPaymentForm() {
+      const total = state.bulkRows.reduce((s, r) => s + Number(r.amount || 0), 0);
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Bulk Payment Request</h2>
+              <p class="text-xs text-gray-500">Add beneficiary payment items and submit the batch for authorization.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-gray-500">Batch Total (${state.bulkRows.length} items)</div>
+              <div class="text-base font-bold text-[#0052CC]">${formatCurrency(total)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 bg-gray-50 border border-gray-200 rounded">
+            <input id="bp-row-name" type="text" placeholder="Beneficiary Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="bp-row-acc" type="text" placeholder="Account / Mobile #" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="bp-row-amt" type="number" step="0.01" min="1" placeholder="Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <button type="button" onclick="addBulkRow()" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Add Item</button>
+          </div>
+
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2 px-3 border-b">#</th>
+                  <th class="py-2 px-3 border-b">Beneficiary</th>
+                  <th class="py-2 px-3 border-b">Account / Number</th>
+                  <th class="py-2 px-3 border-b text-right">Amount</th>
+                  <th class="py-2 px-3 border-b text-center">Remove</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.bulkRows.length ? state.bulkRows.map((r, i) => `
+                  <tr>
+                    <td class="py-2 px-3">${i + 1}</td>
+                    <td class="py-2 px-3 font-semibold">${r.name}</td>
+                    <td class="py-2 px-3 font-mono">${r.account}</td>
+                    <td class="py-2 px-3 text-right font-bold">${formatCurrency(r.amount)}</td>
+                    <td class="py-2 px-3 text-center"><button onclick="removeBulkRow(${i})" class="text-[#D90036] font-bold cursor-pointer">×</button></td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="5" class="py-5 text-center text-gray-400">No items in bulk batch yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+
+          <form onsubmit="submitBulkPayment(event)" class="flex flex-wrap items-end gap-4 pt-2">
+            <div class="w-full sm:w-72">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+              <select id="bp-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div class="w-full sm:w-64">
+              <label class="block text-xs font-bold text-gray-700 mb-1">Batch Title *</label>
+              <input id="bp-batch-name" type="text" required placeholder="e.g. Monthly Payroll / Batch" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+              Submit Bulk Batch
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function addBulkRow() {
+      const name = document.getElementById('bp-row-name').value.trim();
+      const account = document.getElementById('bp-row-acc').value.trim();
+      const amount = parseFloat(document.getElementById('bp-row-amt').value);
+      if (!name || !account || isNaN(amount) || amount <= 0) {
+        showToast('Enter valid beneficiary name, account, and positive amount.', 'error');
+        return;
+      }
+      state.bulkRows.push({ name, account, amount });
+      saveState();
+      openWorkflow('Bulk Payment Request');
+    }
+
+    function removeBulkRow(idx) {
+      state.bulkRows.splice(idx, 1);
+      saveState();
+      openWorkflow('Bulk Payment Request');
+    }
+
+    function submitBulkPayment(e) {
+      e.preventDefault();
+      {
+        const sourceAccount = document.getElementById('bp-source').value;
+        const batchName = document.getElementById('bp-batch-name').value.trim();
+        if (!state.bulkRows.length) {
+          showToast('Please add at least one beneficiary row to the bulk batch.', 'error');
+          return;
+        }
+        const total = state.bulkRows.reduce((s, r) => s + r.amount, 0);
+        const check = validateAccountForDebit(sourceAccount, total);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ref = generateRef('BLK');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Bulk Payment Request',
+          channel: `EFT Batch (${state.bulkRows.length} Items)`,
+          sourceAccount,
+          beneficiary: batchName,
+          beneficiaryAcc: `MULTI-${state.bulkRows.length}`,
+          amount: total,
+          currency: 'KES',
+          narration: `Bulk Disbursement (${state.bulkRows.length} beneficiaries)`,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        state.bulkRows = [];
+        addNotification(`Bulk batch ${ref} (${formatCurrency(total)}) submitted for checker approval.`);
+        saveState();
+        syncCounters();
+        showToast(`Bulk batch ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderCancelPaymentView() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Cancel Pending Payment Request</h2>
+          <p class="text-xs text-gray-500">Only unapproved items in the Pending Authorization queue can be cancelled.</p>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
+                  <th class="py-2.5 px-3 border-b">Type</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.pendingApprovals.length ? state.pendingApprovals.map((p, i) => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold">${p.ref}</td>
+                    <td class="py-2.5 px-3">${p.type}</td>
+                    <td class="py-2.5 px-3">${p.beneficiary}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(p.amount)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                      <button onclick="cancelPendingItem(${i})" class="px-2.5 py-1 text-[11px] font-bold bg-[#D90036] hover:bg-red-700 text-white cursor-pointer rounded">Cancel Request</button>
+                    </td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No cancellable pending payment requests.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function cancelPendingItem(idx) {
+      const item = state.pendingApprovals.splice(idx, 1)[0];
+      if (item) {
+        const tx = state.transactions.find(t => t.ref === item.ref);
+        if (tx) tx.status = 'Cancelled by Maker';
+        addNotification(`Pending payment request ${item.ref} was cancelled.`);
+        saveState();
+        syncCounters();
+        showToast(`Request ${item.ref} cancelled.`, 'info');
+        openWorkflow('Cancel Payment Request');
+      }
+    }
+
+    function renderSendToBankView() {
+      const ready = state.transactions.filter(t => t.status === 'Authorized & Settled');
+      return `
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Send to Bank — Clearing Dispatch Log</h2>
+          <p class="text-xs text-gray-500">Authorized payments dispatched to clearing rails.</p>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
+                  <th class="py-2.5 px-3 border-b">Channel</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b">Dispatch Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${ready.length ? ready.map(t => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
+                    <td class="py-2.5 px-3">${t.channel}</td>
+                    <td class="py-2.5 px-3">${t.beneficiary}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount)}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">Dispatched</span></td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No authorized payments dispatched yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSIManagementView() {
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Standing Instructions (SI) Management</h2>
+              <p class="text-xs text-gray-500">Schedule recurring debit instructions and execute due standing instructions against your account.</p>
+            </div>
+          </div>
+          <form onsubmit="addStandingInstruction(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <select id="si-source" required class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+              ${accountOptionsHtml()}
+            </select>
+            <input id="si-ben" type="text" required placeholder="Beneficiary / Landlord" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="si-amt" type="number" step="0.01" min="1" required placeholder="Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <select id="si-freq" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+              <option value="Monthly">Monthly</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Quarterly">Quarterly</option>
+            </select>
+            <button type="submit" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Create SI</button>
+          </form>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">SI ID</th>
+                  <th class="py-2.5 px-3 border-b">Debit Account</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary</th>
+                  <th class="py-2.5 px-3 border-b">Frequency</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b text-center">Run Now</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.standingInstructions.length ? state.standingInstructions.map((s, idx) => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold">${s.id}</td>
+                    <td class="py-2.5 px-3 font-mono">${s.sourceAccount || '-'}</td>
+                    <td class="py-2.5 px-3">${s.beneficiary}</td>
+                    <td class="py-2.5 px-3">${s.frequency}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(s.amount)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                      <button onclick="executeStandingInstruction(${idx})" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">Execute SI</button>
+                    </td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No standing instructions configured yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addStandingInstruction(e) {
+      e.preventDefault();
+      const sourceAccount = document.getElementById('si-source').value;
+      const beneficiary = document.getElementById('si-ben').value.trim();
+      const amount = parseFloat(document.getElementById('si-amt').value);
+      const frequency = document.getElementById('si-freq').value;
+      if (!sourceAccount) {
+        showToast('Please add and select an active debit account.', 'error');
+        return;
+      }
+      const id = 'SI' + String(state.standingInstructions.length + 1).padStart(3, '0');
+      state.standingInstructions.push({ id, sourceAccount, beneficiary, amount, frequency, status: 'Active' });
+      addNotification(`Standing instruction ${id} created for ${beneficiary}.`);
+      saveState();
+      syncCounters();
+      showToast(`Standing instruction ${id} created.`, 'success');
+      openWorkflow('SI Management');
+    }
+
+    function executeStandingInstruction(idx) {
+      const si = state.standingInstructions[idx];
+      if (!si) return;
+      const check = validateAccountForDebit(si.sourceAccount, si.amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+      const ref = generateRef('SI');
+      const nowStr = getFormattedNow();
+      postLedgerEntry({
+        accountNumber: si.sourceAccount,
+        entryType: 'DEBIT',
+        amount: si.amount,
+        ref,
+        narration: `Standing Instruction ${si.id} — ${si.beneficiary}`
+      });
+      state.transactions.unshift({
+        ref,
+        date: nowStr,
+        type: 'Standing Instruction',
+        channel: `${si.frequency} SI`,
+        sourceAccount: si.sourceAccount,
+        beneficiary: si.beneficiary,
+        beneficiaryAcc: si.id,
+        amount: si.amount,
+        currency: 'KES',
+        narration: `Automated SI ${si.id}`,
+        maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+        status: 'Authorized & Settled'
+      });
+      si.lastRun = nowStr;
+      addNotification(`Standing instruction ${si.id} (${ref}) executed for ${formatCurrency(si.amount)}.`);
+      saveState();
+      syncCounters();
+      showToast(`Standing instruction ${si.id} settled (${ref}).`, 'success');
+      openWorkflow('SI Management');
+    }
+
+    function renderTemplatesView() {
+      return `
+        <div class="space-y-5">
+          <h2 class="text-base font-bold text-gray-900">Payment Template Management</h2>
+          <form onsubmit="addPaymentTemplate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <input id="tpl-name" type="text" required placeholder="Template Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="tpl-ben" type="text" required placeholder="Default Payee" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="tpl-amt" type="number" step="0.01" min="1" required placeholder="Default Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <button type="submit" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Save Template</button>
+          </form>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Template</th>
+                  <th class="py-2.5 px-3 border-b">Payee</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.templates.length ? state.templates.map(t => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold">${t.name}</td>
+                    <td class="py-2.5 px-3">${t.beneficiary}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount)}</td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="3" class="py-6 text-center text-gray-400">No payment templates saved yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addPaymentTemplate(e) {
+      e.preventDefault();
+      const name = document.getElementById('tpl-name').value.trim();
+      const beneficiary = document.getElementById('tpl-ben').value.trim();
+      const amount = parseFloat(document.getElementById('tpl-amt').value);
+      state.templates.push({ name, beneficiary, amount });
+      saveState();
+      showToast(`Template "${name}" saved.`, 'success');
+      openWorkflow('Template Management');
+    }
+
+    function renderTransactionQueryView(filteredList = null) {
+      const rows = filteredList || state.transactions;
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Transaction Query & Audit Trail</h2>
+              <p class="text-xs text-gray-500">Search transactions, inspect electronic payment advices, or export CSV.</p>
+            </div>
+            <button onclick="exportTransactionsCsv()" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 cursor-pointer rounded">
+              Export CSV
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-gray-50 border border-gray-200 rounded">
+            <input id="tq-search" type="text" oninput="applyTransactionFilter()" placeholder="Filter by Ref #, Beneficiary, Narration..." class="px-3 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <select id="tq-status" onchange="applyTransactionFilter()" class="px-3 py-1.5 text-xs border border-gray-300 bg-white rounded">
+              <option value="">All Statuses</option>
+              <option value="Authorized & Settled">Authorized & Settled</option>
+              <option value="Pending Authorization">Pending Authorization</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled by Maker">Cancelled by Maker</option>
+            </select>
+            <button onclick="document.getElementById('tq-search').value=''; document.getElementById('tq-status').value=''; applyTransactionFilter();" class="px-3 py-1.5 text-xs font-bold bg-gray-200 hover:bg-gray-300 text-gray-800 cursor-pointer rounded">
+              Reset Filter
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
+                  <th class="py-2.5 px-3 border-b">Date</th>
+                  <th class="py-2.5 px-3 border-b">Type / Channel</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b">Status</th>
+                  <th class="py-2.5 px-3 border-b text-center">Advice</th>
+                </tr>
+              </thead>
+              <tbody id="tq-tbody" class="divide-y divide-gray-200">
+                ${renderTransactionRowsHtml(rows)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransactionRowsHtml(rows) {
+      if (!rows.length) {
+        return `<tr><td colspan="7" class="py-8 text-center text-gray-400">No transactions recorded yet.</td></tr>`;
+      }
+      return rows.map(t => {
+        const statusStyle = t.status === 'Authorized & Settled'
+          ? 'bg-[#EBF3FF] text-[#0052CC]'
+          : t.status === 'Pending Authorization'
+          ? 'bg-blue-50 text-blue-800 border border-blue-200'
+          : 'bg-red-50 text-[#D90036]';
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${t.date}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold">${t.type}</div>
+              <div class="text-[11px] text-gray-500">${t.channel}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="font-medium">${t.beneficiary}</div>
+              <div class="text-[11px] text-gray-500">${t.narration || ''}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap">${formatCurrency(t.amount, t.currency)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 text-[10px] font-bold rounded ${statusStyle}">${t.status}</span></td>
+            <td class="py-2.5 px-3 text-center">
+              <button onclick="openReceiptModal('${t.ref}')" class="px-2 py-1 text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 cursor-pointer rounded">View</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function applyTransactionFilter() {
+      const q = (document.getElementById('tq-search')?.value || '').trim().toLowerCase();
+      const st = document.getElementById('tq-status')?.value || '';
+      const filtered = state.transactions.filter(t => {
+        const matchesStatus = !st || t.status === st;
+        const matchesQuery = !q ||
+          t.ref.toLowerCase().includes(q) ||
+          t.beneficiary.toLowerCase().includes(q) ||
+          (t.narration || '').toLowerCase().includes(q) ||
+          t.type.toLowerCase().includes(q);
+        return matchesStatus && matchesQuery;
+      });
+      const tbody = document.getElementById('tq-tbody');
+      if (tbody) tbody.innerHTML = renderTransactionRowsHtml(filtered);
+    }
+
+    function exportTransactionsCsv() {
+      if (!state.transactions.length) {
+        showToast('No transactions available to export.', 'info');
+        return;
+      }
+      const headers = ['Reference', 'Date', 'Type', 'Channel', 'Source Account', 'Beneficiary', 'Amount', 'Currency', 'Status', 'Narration'];
+      const lines = [headers.join(',')];
+      state.transactions.forEach(t => {
+        lines.push([
+          t.ref, t.date, t.type, t.channel, t.sourceAccount,
+          `"${(t.beneficiary || '').replace(/"/g, '""')}"`,
+          t.amount, t.currency, `"${t.status}"`, `"${(t.narration || '').replace(/"/g, '""')}"`
+        ].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `acaci_pay_transactions_${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Transaction CSV exported.', 'success');
+    }
+
+    function openReceiptModal(ref) {
+      const tx = state.transactions.find(t => t.ref === ref);
+      if (!tx) return;
+      document.getElementById('receipt-body').innerHTML = `
+        <div class="flex justify-between border-b pb-2">
+          <span class="text-gray-500">Transaction Reference:</span>
+          <span class="font-mono font-bold text-[#0052CC]">${tx.ref}</span>
+        </div>
+        <div class="flex justify-between"><span class="text-gray-500">Date & Time:</span><span>${tx.date}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Payment Type:</span><span class="font-semibold">${tx.type} (${tx.channel})</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Debit Account:</span><span class="font-mono">${tx.sourceAccount}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Beneficiary:</span><span class="font-semibold">${tx.beneficiary} ${tx.beneficiaryAcc ? `(${tx.beneficiaryAcc})` : ''}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Amount:</span><span class="font-bold text-sm text-gray-900">${formatCurrency(tx.amount, tx.currency)}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Initiated By:</span><span>${tx.maker}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Status:</span><span class="font-bold">${tx.status}</span></div>
+        <div class="pt-2 border-t"><span class="text-gray-500 block mb-1">Narration / Reference:</span><div class="p-2 bg-gray-50 border rounded">${tx.narration || '-'}</div></div>
+      `;
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    function renderQueryBuilderView() {
+      return `
+        <div class="space-y-4 max-w-3xl">
+          <h2 class="text-base font-bold text-gray-900">Custom Payment Query Builder</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Minimum Amount (KES)</label>
+              <input id="qb-min" type="number" step="0.01" placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">Payment Type</label>
+              <select id="qb-type" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="">All Types</option>
+                <option value="Single Payment Request">Single Payment Request</option>
+                <option value="Mobile Payment">Mobile Payment</option>
+                <option value="Bulk Payment Request">Bulk Payment Request</option>
+                <option value="Bill Payment Request">Bill Payment Request</option>
+                <option value="Tax Payment Request">Tax Payment Request</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="runQueryBuilder()" class="w-full py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">Run Query</button>
+            </div>
+          </div>
+          <div id="qb-results" class="text-xs text-gray-500">Set filter criteria and click Run Query.</div>
+        </div>
+      `;
+    }
+
+    function runQueryBuilder() {
+      const minVal = parseFloat(document.getElementById('qb-min').value) || 0;
+      const typeVal = document.getElementById('qb-type').value;
+      const res = state.transactions.filter(t => t.amount >= minVal && (!typeVal || t.type === typeVal));
+      document.getElementById('qb-results').innerHTML = `
+        <div class="mb-2 font-bold text-gray-800">Matching Records: ${res.length}</div>
+        <div class="overflow-x-auto border border-gray-200 rounded">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+              <tr><th class="py-2 px-3 border-b">Ref #</th><th class="py-2 px-3 border-b">Type</th><th class="py-2 px-3 border-b">Beneficiary</th><th class="py-2 px-3 border-b text-right">Amount</th><th class="py-2 px-3 border-b">Status</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">${renderTransactionRowsHtml(res)}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderBillPaymentForm() {
+      return `
+        <form onsubmit="submitBillPayment(event)" class="max-w-2xl space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Utility Bill Payment Request</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+              <select id="bill-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Biller Name *</label>
+              <input id="bill-biller" type="text" required placeholder="e.g. Utility / Internet / Service Provider" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Biller Account / Meter / Reference *</label>
+              <input id="bill-acc" type="text" required placeholder="Enter biller account reference" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
+              <input id="bill-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Narration</label>
+            <input id="bill-narration" type="text" placeholder="Optional billing note" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+          </div>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+            Submit Bill Payment
+          </button>
+        </form>
+      `;
+    }
+
+    function submitBillPayment(e) {
+      e.preventDefault();
+      {
+        const sourceAccount = document.getElementById('bill-source').value;
+        const beneficiary = document.getElementById('bill-biller').value.trim();
+        const beneficiaryAcc = document.getElementById('bill-acc').value.trim();
+        const amount = parseFloat(document.getElementById('bill-amount').value);
+        const narration = document.getElementById('bill-narration').value.trim() || `Bill payment - ${beneficiary}`;
+
+        const check = validateAccountForDebit(sourceAccount, amount);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ref = generateRef('BILL');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Bill Payment Request',
+          channel: 'Utility Direct',
+          sourceAccount,
+          beneficiary,
+          beneficiaryAcc,
+          amount,
+          currency: 'KES',
+          narration,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        state.billHistory.unshift({
+          ref,
+          date: nowStr,
+          biller: beneficiary,
+          accountRef: beneficiaryAcc,
+          amount,
+          status: 'Pending Authorization'
+        });
+        addNotification(`Bill payment ${ref} to ${beneficiary} (${formatCurrency(amount)}) queued.`);
+        saveState();
+        syncCounters();
+        showToast(`Bill payment ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderBillHistoryView() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Bill Payment History</h2>
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
+                  <th class="py-2.5 px-3 border-b">Date</th>
+                  <th class="py-2.5 px-3 border-b">Biller</th>
+                  <th class="py-2.5 px-3 border-b">Account Ref</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.billHistory.length ? state.billHistory.map(b => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${b.ref}</td>
+                    <td class="py-2.5 px-3">${b.date}</td>
+                    <td class="py-2.5 px-3 font-semibold">${b.biller}</td>
+                    <td class="py-2.5 px-3 font-mono">${b.accountRef}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(b.amount)}</td>
+                    <td class="py-2.5 px-3">${b.status}</td>
+                  </tr>
+                `).join('') : `
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No bill payment history yet.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTaxPaymentForm() {
+      return `
+        <form onsubmit="submitTaxPayment(event)" class="max-w-2xl space-y-4">
+          <h2 class="text-base font-bold text-gray-900">Tax Payment Request (PRN Slip Settlement)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+              <select id="tax-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                ${accountOptionsHtml()}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Registration Number (PRN) *</label>
+              <input id="tax-prn" type="text" required placeholder="Enter Tax PRN Number" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Taxpayer PIN *</label>
+              <input id="tax-pin" type="text" required placeholder="Enter Taxpayer PIN" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Tax Obligation / Head *</label>
+              <input id="tax-head" type="text" required placeholder="e.g. PAYE / VAT / Withholding" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Tax Amount (KES) *</label>
+              <input id="tax-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+            Submit Tax Payment
+          </button>
+        </form>
+      `;
+    }
+
+    function submitTaxPayment(e) {
+      e.preventDefault();
+      {
+        const sourceAccount = document.getElementById('tax-source').value;
+        const beneficiary = document.getElementById('tax-head').value.trim();
+        const beneficiaryAcc = document.getElementById('tax-prn').value.trim();
+        const pin = document.getElementById('tax-pin').value.trim();
+        const amount = parseFloat(document.getElementById('tax-amount').value);
+        const narration = `Tax PRN ${beneficiaryAcc} (PIN: ${pin})`;
+
+        const check = validateAccountForDebit(sourceAccount, amount);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ref = generateRef('TAX');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Tax Payment Request',
+          channel: 'Tax Portal',
+          sourceAccount,
+          beneficiary,
+          beneficiaryAcc,
+          amount,
+          currency: 'KES',
+          narration,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        addNotification(`Tax payment ${ref} (PRN ${beneficiaryAcc}) for ${formatCurrency(amount)} queued.`);
+        saveState();
+        syncCounters();
+        showToast(`Tax payment ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderCreditCardPaymentForm() {
+      const card = state.cardProfile || createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR');
+      const maskedNumber = card.cardNumber.replace(/\d{4} \d{4} \d{4}/, '•••• •••• ••••');
+      return `
+        <div class="space-y-6 max-w-4xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Virtual ACACI PAY Debit / Credit Card -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-[#0052CC] via-[#003F9E] to-[#002663] text-white rounded-xl p-5 shadow-md space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold tracking-widest uppercase">ACACI PAY CARD</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${card.locked ? 'bg-[#D90036] text-white' : 'bg-white/20 text-white'}">
+                  ${card.locked ? 'CARD LOCKED' : 'ACTIVE'}
+                </span>
+              </div>
+              <div class="font-mono text-base sm:text-lg tracking-wider">${maskedNumber}</div>
+              <div class="flex items-end justify-between text-xs">
+                <div>
+                  <div class="text-[10px] uppercase text-blue-200">Cardholder</div>
+                  <div class="font-bold tracking-wide">${card.holderName}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] uppercase text-blue-200">Exp / CVV</div>
+                  <div class="font-mono font-bold">${card.expiry} • ${card.cvv}</div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-white/15 flex items-center justify-between text-[11px]">
+                <span>Card Limit: <strong>${Number(card.spendingLimit) > 0 ? formatCurrency(card.spendingLimit) : 'Unlimited'}</strong></span>
+                <button type="button" onclick="toggleCardLock()" class="px-2.5 py-1 rounded bg-white text-[#0052CC] font-bold cursor-pointer">
+                  ${card.locked ? 'Unlock Card' : 'Lock Card'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Controls & Settlement Form -->
+            <div class="lg:col-span-7 space-y-4">
+              <form onsubmit="updateCardControls(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-gray-800">Card Controls & Limit</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Cardholder Name</label>
+                    <input id="card-ctrl-holder" type="text" value="${card.holderName}" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Max Per-Settlement Limit (0=None)</label>
+                    <input id="card-ctrl-limit" type="number" step="0.01" min="0" value="${Number(card.spendingLimit) || 0}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                </div>
+                <button type="submit" class="px-3.5 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
+                  Save Card Settings
+                </button>
+              </form>
+
+              <form onsubmit="submitCardPayment(event)" class="p-4 bg-white border border-gray-200 rounded space-y-3">
+                <h2 class="text-sm font-bold text-gray-900">Settle Card / Fund Card Balance</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
+                    <select id="cc-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                      ${accountOptionsHtml()}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Card Number / Last 4 Digits *</label>
+                    <input id="cc-number" type="text" value="${card.cardNumber}" required placeholder="XXXX-XXXX-XXXX-0000" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Cardholder Name *</label>
+                    <input id="cc-holder" type="text" value="${card.holderName}" required placeholder="Cardholder Name" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Settlement Amount (KES) *</label>
+                    <input id="cc-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                </div>
+                <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+                  Submit Card Payment
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCardLock() {
+      if (!state.cardProfile) {
+        state.cardProfile = createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR');
+      }
+      state.cardProfile.locked = !state.cardProfile.locked;
+      addNotification(`ACACI PAY Card ${state.cardProfile.locked ? 'locked' : 'unlocked'}.`);
+      saveState();
+      showToast(`Card ${state.cardProfile.locked ? 'locked' : 'unlocked'}.`, 'info');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function updateCardControls(e) {
+      e.preventDefault();
+      const holderName = document.getElementById('card-ctrl-holder').value.trim().toUpperCase();
+      const spendingLimit = parseFloat(document.getElementById('card-ctrl-limit').value) || 0;
+      if (!state.cardProfile) {
+        state.cardProfile = createFreshCardProfile(holderName);
+      }
+      state.cardProfile.holderName = holderName;
+      state.cardProfile.spendingLimit = spendingLimit;
+      addNotification(`ACACI PAY Card settings updated for ${holderName}.`);
+      saveState();
+      showToast('Card settings saved.', 'success');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function submitCardPayment(e) {
+      e.preventDefault();
+      {
+        const card = state.cardProfile;
+        if (card?.locked) {
+          showToast('Your ACACI PAY Card is currently LOCKED. Unlock it before submitting a card settlement.', 'error');
+          return;
+        }
+        const sourceAccount = document.getElementById('cc-source').value;
+        const beneficiary = document.getElementById('cc-holder').value.trim();
+        const beneficiaryAcc = document.getElementById('cc-number').value.trim();
+        const amount = parseFloat(document.getElementById('cc-amount').value);
+
+        if (card && Number(card.spendingLimit) > 0 && amount > Number(card.spendingLimit)) {
+          showToast(`Amount exceeds card limit of ${formatCurrency(card.spendingLimit)}.`, 'error');
+          return;
+        }
+
+        const narration = `Corporate Card Settlement ${beneficiaryAcc}`;
+
+        const check = validateAccountForDebit(sourceAccount, amount);
+        if (!check.ok) {
+          showToast(check.message, 'error');
+          return;
+        }
+
+        const ref = generateRef('CC');
+        const nowStr = getFormattedNow();
+        if (!state.authOtpCode) generateAuthorizationOtp();
+        const tx = {
+          ref,
+          date: nowStr,
+          type: 'Credit Card Payment',
+          channel: 'Card Settlement',
+          sourceAccount,
+          beneficiary: `Corporate Card (${beneficiary})`,
+          beneficiaryAcc,
+          amount,
+          currency: 'KES',
+          narration,
+          maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+          status: 'Pending Authorization'
+        };
+
+        state.pendingApprovals.unshift(tx);
+        state.transactions.unshift(tx);
+        addNotification(`Card settlement ${ref} for ${formatCurrency(amount)} queued.`);
+        saveState();
+        syncCounters();
+        showToast(`Card payment ${ref} submitted for authorization.`, 'success');
+        openWorkflow('Authorization Dashboard');
+      }
+    }
+
+    function renderSetupView() {
+      const currentUser = getActiveSession();
+      return `
+        <div class="max-w-3xl space-y-4">
+          <h2 class="text-lg font-bold text-gray-900">ACACI PAY Corporate Setup & Governance</h2>
+          <div class="p-4 border border-gray-200 rounded bg-gray-50 space-y-2 text-xs">
+            <p><strong>Platform:</strong> ACACI PAY Corporate Internet Banking</p>
+            <p><strong>Active Operator:</strong> ${(currentUser?.name || 'OPERATOR').toUpperCase()} (${currentUser?.email || ''})</p>
+            <p><strong>Configured Accounts:</strong> ${state.accounts.length}</p>
+            <p><strong>Registered Beneficiaries:</strong> ${state.beneficiaries.length}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openWorkflow('Account Alias Name')" class="px-4 py-2 rounded bg-[#0052CC] text-white text-xs font-bold cursor-pointer">
+              Manage Corporate Accounts
+            </button>
+            <button onclick="openWorkflow('Beneficiary')" class="px-4 py-2 rounded border border-gray-300 bg-white text-gray-800 text-xs font-bold cursor-pointer">
+              Manage Beneficiaries
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReportsView() {
+      const settledTotal = state.transactions
+        .filter(t => t.status === 'Authorized & Settled')
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const pendingTotal = state.pendingApprovals.reduce((s, t) => s + Number(t.amount || 0), 0);
+
+      return `
+        <div class="space-y-4">
+          <h2 class="text-base font-bold text-gray-900">ACACI PAY Payment Summary Report</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-xs text-gray-500">Settled Volume</div>
+              <div class="text-lg font-bold text-[#0052CC] mt-1">${formatCurrency(settledTotal)}</div>
+            </div>
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-xs text-gray-500">Pending Authorization</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${formatCurrency(pendingTotal)}</div>
+            </div>
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-xs text-gray-500">Total Transactions</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${state.transactions.length}</div>
+            </div>
+          </div>
+          <button onclick="exportTransactionsCsv()" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+            Download Full Statement (CSV)
+          </button>
+        </div>
+      `;
+    }
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+      const isDropdownTrigger = e.target.closest('#btn-quick-links, #btn-accessibility, #btn-notifications, #btn-user-profile, #quick-links-menu, #accessibility-menu, #notifications-menu, #user-profile-menu');
+      if (!isDropdownTrigger) {
+        closeAllDropdowns();
+      }
+      const isSearchTrigger = e.target.closest('#btn-search, #search-popover');
+      if (!isSearchTrigger) {
+        const sp = document.getElementById('search-popover');
+        if (sp) sp.classList.add('hidden');
+      }
+    });
+
+    function enterAuthenticatedPortal(user) {
+      const displayName = (user.name || user.email.split('@')[0] || 'OPERATOR').toUpperCase();
+      document.getElementById('header-user-name').textContent = displayName;
+      document.getElementById('dropdown-user-fullname').textContent = displayName;
+      document.getElementById('dropdown-user-email').textContent = user.email || '';
+
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('portal-shell').classList.remove('hidden');
+      if (!state.cardProfile?.cardNumber) {
+        state.cardProfile = createFreshCardProfile(displayName);
+      } else if (!state.cardProfile.holderName) {
+        state.cardProfile.holderName = displayName;
+      }
+      if (window.acaciCloud && typeof window.acaciCloud.connectForSession === 'function') {
+        window.acaciCloud.connectForSession(user.email || '');
+      }
+      saveState();
+      syncCounters();
+    }
+
+    function handleSignInSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('login-remember').checked;
+
+      const users = getRegisteredUsers();
+      if (users.length === 0) {
+        showAuthFeedback('signin', 'No account found yet. Click "Sign up" below to create your ACACI PAY account.');
+        return;
+      }
+
+      const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!matched) {
+        showAuthFeedback('signin', 'Invalid work email or password. Please verify your credentials or click "Sign up".');
+        return;
+      }
+
+      setActiveSession(matched, remember);
+      enterAuthenticatedPortal(matched);
+      showToast(`Signed in to ACACI PAY as ${matched.name}.`, 'success');
+    }
+
+    function handleSignUpSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const passkeyEnabled = document.getElementById('signup-passkey').checked;
+
+      const users = getRegisteredUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showAuthFeedback('signup', 'An account with this work email already exists. Please sign in.');
+        return;
+      }
+
+      const newUser = { name, email, password, passkeyEnabled };
+      users.push(newUser);
+      saveRegisteredUsers(users);
+      setActiveSession(newUser, true);
+
+      enterAuthenticatedPortal(newUser);
+      showToast(`Welcome to ACACI PAY, ${name}.`, 'success');
+    }
+
+    function handlePasskeySignIn() {
+      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+      const users = getRegisteredUsers();
+
+      if (users.length === 0) {
+        showAuthFeedback('signin', 'No passkey enrolled on this device yet. Create an account first via "Sign up".');
+        return;
+      }
+
+      const targetUser = emailInput
+        ? users.find(u => u.email.toLowerCase() === emailInput && u.passkeyEnabled)
+        : users.find(u => u.passkeyEnabled);
+
+      if (!targetUser) {
+        showAuthFeedback('signin', 'No matching passkey found for that email. Sign in with password or register a passkey.');
+        return;
+      }
+
+      showAuthFeedback('signin', 'Verifying device passkey...', false);
+      setTimeout(() => {
+        setActiveSession(targetUser, true);
+        enterAuthenticatedPortal(targetUser);
+        showToast(`Authenticated via passkey (${targetUser.email}).`, 'success');
+      }, 450);
+    }
+
+    function handleForgotPasswordSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      const newPassword = document.getElementById('forgot-new-password').value;
+      const users = getRegisteredUsers();
+      const idx = users.findIndex(u => u.email.toLowerCase() === email);
+
+      if (idx === -1) {
+        showAuthFeedback('forgot', 'No account found with that work email. Click "Sign up" to register.');
+        return;
+      }
+
+      users[idx].password = newPassword;
+      saveRegisteredUsers(users);
+      showAuthFeedback('forgot', 'Password updated. Returning to Sign in...', false);
+      setTimeout(() => {
+        switchAuthView('signin');
+        document.getElementById('login-email').value = email;
+      }, 800);
+    }
+
+    function logoutUser() {
+      clearActiveSession();
+      document.getElementById('login-password').value = '';
+      switchAuthView('signin');
+      document.getElementById('portal-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      showToast('You have been signed out of ACACI PAY.', 'info');
+    }
+
+    // Initialize Portal & Check Active Session
+    window.addEventListener('DOMContentLoaded', () => {
+      syncCounters();
+      const existingSession = getActiveSession();
+      if (existingSession && existingSession.email) {
+        enterAuthenticatedPortal(existingSession);
+      } else {
+        document.getElementById('auth-gate').classList.remove('hidden');
+        document.getElementById('portal-shell').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
