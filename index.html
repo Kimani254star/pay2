@@ -6,8 +6,112 @@
   <title>ACACI PAY — Corporate Internet Banking & Payment Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --acaci-font: 'Cambria', Georgia, serif;
+      --acaci-primary: #0052CC;
+      --acaci-primary-dark: #003E99;
+      --acaci-primary-hover: #0041A3;
+      --acaci-primary-soft: #EBF3FF;
+    }
+
     body, button, input, select, textarea, h1, h2, h3, h4, p, div, span, li, a, table, th, td {
-      font-family: 'Cambria', Georgia, serif !important;
+      font-family: var(--acaci-font) !important;
+    }
+
+    /* Dynamic Theme Overrides */
+    html[data-theme="ocean"] {
+      --acaci-primary: #0052CC;
+      --acaci-primary-dark: #003E99;
+      --acaci-primary-hover: #0041A3;
+      --acaci-primary-soft: #EBF3FF;
+    }
+    html[data-theme="emerald"] {
+      --acaci-primary: #047857;
+      --acaci-primary-dark: #065F46;
+      --acaci-primary-hover: #064E3B;
+      --acaci-primary-soft: #ECFDF5;
+    }
+    html[data-theme="slate"] {
+      --acaci-primary: #1E293B;
+      --acaci-primary-dark: #0F172A;
+      --acaci-primary-hover: #334155;
+      --acaci-primary-soft: #F1F5F9;
+    }
+    html[data-theme="dark"] {
+      --acaci-primary: #2563EB;
+      --acaci-primary-dark: #1D4ED8;
+      --acaci-primary-hover: #1E40AF;
+      --acaci-primary-soft: #1E293B;
+    }
+
+    html[data-theme]:not([data-theme="ocean"]) .bg-\[\#0052CC\] {
+      background-color: var(--acaci-primary) !important;
+    }
+    html[data-theme]:not([data-theme="ocean"]) .hover\:bg-\[\#0041A3\]:hover,
+    html[data-theme]:not([data-theme="ocean"]) .hover\:bg-\[\#0043A8\]:hover {
+      background-color: var(--acaci-primary-hover) !important;
+    }
+    html[data-theme]:not([data-theme="ocean"]) .bg-\[\#003E99\],
+    html[data-theme]:not([data-theme="ocean"]) .border-\[\#003E99\] {
+      background-color: var(--acaci-primary-dark) !important;
+      border-color: var(--acaci-primary-dark) !important;
+    }
+    html[data-theme]:not([data-theme="ocean"]) .bg-\[\#EBF3FF\] {
+      background-color: var(--acaci-primary-soft) !important;
+    }
+    html[data-theme]:not([data-theme="ocean"]) .text-\[\#0052CC\] {
+      color: var(--acaci-primary) !important;
+    }
+
+    /* Dark Mode Surface Adjustments */
+    html[data-theme="dark"] body {
+      background-color: #0B1120 !important;
+      color: #F1F5F9 !important;
+    }
+    html[data-theme="dark"] main.bg-\[\#F2F2F2\] {
+      background-color: #0F172A !important;
+    }
+    html[data-theme="dark"] aside#left-sidebar {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] aside#left-sidebar .sidebar-item:not(.active) {
+      color: #E2E8F0 !important;
+    }
+    html[data-theme="dark"] aside#left-sidebar .sidebar-item:not(.active):hover {
+      background-color: #334155 !important;
+    }
+    html[data-theme="dark"] #portal-shell .bg-white,
+    html[data-theme="dark"] #receipt-modal .bg-white {
+      background-color: #1E293B !important;
+      color: #F1F5F9 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] #portal-shell .bg-gray-50,
+    html[data-theme="dark"] #portal-shell .bg-gray-100 {
+      background-color: #0F172A !important;
+      color: #E2E8F0 !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] #portal-shell .text-gray-900,
+    html[data-theme="dark"] #portal-shell .text-gray-800,
+    html[data-theme="dark"] #portal-shell .text-gray-700,
+    html[data-theme="dark"] #portal-shell .menu-link-item,
+    html[data-theme="dark"] #portal-shell h1,
+    html[data-theme="dark"] #portal-shell h2,
+    html[data-theme="dark"] #portal-shell h3 {
+      color: #F8FAFC !important;
+    }
+    html[data-theme="dark"] #portal-shell .text-gray-500,
+    html[data-theme="dark"] #portal-shell .text-gray-600 {
+      color: #94A3B8 !important;
+    }
+    html[data-theme="dark"] #portal-shell input,
+    html[data-theme="dark"] #portal-shell select,
+    html[data-theme="dark"] #portal-shell textarea {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: #475569 !important;
     }
 
     html.a11y-large-text body {
@@ -660,6 +764,14 @@
     >
       <nav class="py-2 flex flex-col" aria-label="Primary Banking Sections">
         <button
+          data-nav="Dashboard"
+          onclick="selectSidebarSection('Dashboard')"
+          class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Dashboard</span>
+        </button>
+
+        <button
           data-nav="Setup"
           onclick="selectSidebarSection('Setup')"
           class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
@@ -695,6 +807,14 @@
           class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
         >
           <span>Reports</span>
+        </button>
+
+        <button
+          data-nav="Settings"
+          onclick="selectSidebarSection('Settings')"
+          class="sidebar-item w-full text-left px-5 py-3 text-sm font-medium text-gray-800 hover:bg-gray-300/60 flex items-center justify-between transition-colors cursor-pointer"
+        >
+          <span>Settings</span>
         </button>
       </nav>
     </aside>
@@ -1106,6 +1226,11 @@
       notifications: [],
       ledgerEntries: [],
       authOtpCode: null,
+      preferences: {
+        fontFamily: "'Cambria', Georgia, serif",
+        theme: 'ocean'
+      },
+      supportTickets: [],
       cardProfile: {
         holderName: '',
         cardNumber: '',
@@ -1167,6 +1292,11 @@
             notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
             ledgerEntries: Array.isArray(parsed.ledgerEntries) ? parsed.ledgerEntries : [],
             authOtpCode: parsed.authOtpCode || null,
+            preferences: {
+              ...defaultState.preferences,
+              ...(parsed.preferences || {})
+            },
+            supportTickets: Array.isArray(parsed.supportTickets) ? parsed.supportTickets : [],
             cardProfile: mergedCard
           };
         }
@@ -1192,6 +1322,8 @@
         notifications: state.notifications,
         ledgerEntries: state.ledgerEntries,
         authOtpCode: state.authOtpCode,
+        preferences: state.preferences,
+        supportTickets: state.supportTickets,
         cardProfile: state.cardProfile
       };
     }
@@ -1233,6 +1365,8 @@
         bulkRows: Array.isArray(remoteData.bulkRows) ? remoteData.bulkRows : state.bulkRows,
         notifications: Array.isArray(remoteData.notifications) ? remoteData.notifications : state.notifications,
         ledgerEntries: Array.isArray(remoteData.ledgerEntries) ? remoteData.ledgerEntries : state.ledgerEntries,
+        preferences: remoteData.preferences ? { ...state.preferences, ...remoteData.preferences } : state.preferences,
+        supportTickets: Array.isArray(remoteData.supportTickets) ? remoteData.supportTickets : state.supportTickets,
         cardProfile: remoteData.cardProfile ? { ...state.cardProfile, ...remoteData.cardProfile } : state.cardProfile
       };
       try {
@@ -1240,9 +1374,12 @@
       } catch (e) {
         // Ignore storage issues
       }
+      applyUserPreferences();
       syncCounters();
       if (state.activeWorkflow) {
         openWorkflow(state.activeWorkflow);
+      } else if (state.activeSection && state.activeSection !== 'Payments') {
+        showSectionOverview(state.activeSection);
       }
     }
 
@@ -1506,355 +1643,139 @@
       document.getElementById('breadcrumb-trail').textContent = `${sectionName} / Overview`;
 
       const container = document.getElementById('workspace-content');
-      if (sectionName === 'Setup') {
+      if (sectionName === 'Dashboard') {
+        container.innerHTML = renderDashboardView();
+      } else if (sectionName === 'Setup') {
         container.innerHTML = renderSetupView();
       } else if (sectionName === 'Account Services') {
         container.innerHTML = renderAccountsView();
       } else if (sectionName === 'Reports') {
         container.innerHTML = renderReportsView();
+      } else if (sectionName === 'Settings') {
+        container.innerHTML = renderSettingsView();
       }
     }
 
-    // Open Specific Workflow from Mega-Menu
-    function openWorkflow(title) {
-      state.activeWorkflow = title;
-      document.getElementById('payments-mega-menu').classList.add('hidden');
-      document.getElementById('workflow-workspace').classList.remove('hidden');
-      document.getElementById('workspace-title').textContent = title;
-      document.getElementById('breadcrumb-trail').textContent = `Payments / ${title}`;
-
+    function renderDashboardView() {
       const totalBalance = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
-      document.getElementById('workspace-meta').textContent = `Total Corporate Balance: ${formatCurrency(totalBalance)}`;
+      const settledTotal = state.transactions
+        .filter(t => t.status === 'Authorized & Settled')
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const pendingTotal = state.pendingApprovals.reduce((s, t) => s + Number(t.amount || 0), 0);
+      const activeAccts = state.accounts.filter(a => (a.status || 'Active') !== 'Frozen').length;
+      const recentTx = state.transactions.slice(0, 6);
+      const user = getActiveSession();
 
-      const c = document.getElementById('workspace-content');
-      switch (title) {
-        case 'Account Alias Name':
-          c.innerHTML = renderAccountsView();
-          break;
-        case 'Beneficiary':
-          c.innerHTML = renderBeneficiariesView();
-          break;
-        case 'Beneficiary Upload':
-          c.innerHTML = renderBeneficiaryUploadView();
-          break;
-        case 'Bank Details':
-          c.innerHTML = renderBankDetailsView();
-          break;
-        case 'Authorization Dashboard':
-          c.innerHTML = renderAuthorizationDashboard();
-          break;
-        case 'Mobile Payment':
-          c.innerHTML = renderMobilePaymentForm();
-          break;
-        case 'Own Account Transfer':
-          c.innerHTML = renderOwnAccountTransferForm();
-          break;
-        case 'Single Payment Request':
-          c.innerHTML = renderSinglePaymentForm();
-          break;
-        case 'Bulk Payment Request':
-          c.innerHTML = renderBulkPaymentForm();
-          break;
-        case 'Cancel Payment Request':
-          c.innerHTML = renderCancelPaymentView();
-          break;
-        case 'Send to Bank':
-          c.innerHTML = renderSendToBankView();
-          break;
-        case 'SI Management':
-          c.innerHTML = renderSIManagementView();
-          break;
-        case 'Template Management':
-          c.innerHTML = renderTemplatesView();
-          break;
-        case 'Transaction Query':
-          c.innerHTML = renderTransactionQueryView();
-          break;
-        case 'Query Builder':
-          c.innerHTML = renderQueryBuilderView();
-          break;
-        case 'Bill Payment Request':
-          c.innerHTML = renderBillPaymentForm();
-          break;
-        case 'Bill Payment History':
-          c.innerHTML = renderBillHistoryView();
-          break;
-        case 'Tax Payment Request':
-          c.innerHTML = renderTaxPaymentForm();
-          break;
-        case 'Credit Card Payment':
-          c.innerHTML = renderCreditCardPaymentForm();
-          break;
-        default:
-          c.innerHTML = `<p class="text-sm text-gray-700">Selected module: <strong>${title}</strong>.</p>`;
-      }
-    }
-
-    function accountOptionsHtml(selectedNumber = '') {
-      const usableAccounts = state.accounts.filter(a => a.status !== 'Frozen');
-      if (!usableAccounts.length) {
-        return `<option value="">-- No active accounts available (Add or unfreeze an account) --</option>`;
-      }
-      return usableAccounts.map(a =>
-        `<option value="${a.number}" ${a.number === selectedNumber ? 'selected' : ''}>${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}</option>`
-      ).join('');
-    }
-
-    // =======================================================================
-    // REAL BANKING LEDGER, LIMIT & STATUS ENGINE
-    // =======================================================================
-    function getTodayDatePrefix() {
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
-
-    function getAccountDailyDebited(accountNumber) {
-      const todayPrefix = getTodayDatePrefix();
-      return state.ledgerEntries
-        .filter(e => e.accountNumber === accountNumber && e.entryType === 'DEBIT' && (e.date || '').startsWith(todayPrefix))
-        .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-    }
-
-    function validateAccountForDebit(accountNumber, amount) {
-      const acc = state.accounts.find(a => a.number === accountNumber);
-      if (!acc) {
-        return { ok: false, message: 'Please add and select a valid corporate account first.' };
-      }
-      if ((acc.status || 'Active') === 'Frozen') {
-        return { ok: false, message: `Account ${acc.alias} (${acc.number}) is currently FROZEN.` };
-      }
-      const amt = Number(amount);
-      if (isNaN(amt) || amt <= 0) {
-        return { ok: false, message: 'Enter a valid payment amount greater than zero.' };
-      }
-      if ((Number(acc.balance) || 0) < amt) {
-        return { ok: false, message: `Insufficient funds in ${acc.alias}. Available: ${formatCurrency(acc.balance, acc.currency || 'KES')}.` };
-      }
-      const dailyLimit = Number(acc.dailyLimit);
-      if (dailyLimit > 0) {
-        const spentToday = getAccountDailyDebited(acc.number);
-        if (spentToday + amt > dailyLimit) {
-          const remaining = Math.max(0, dailyLimit - spentToday);
-          return {
-            ok: false,
-            message: `Daily limit exceeded on ${acc.alias}. Limit: ${formatCurrency(dailyLimit)}, Used today: ${formatCurrency(spentToday)}, Remaining: ${formatCurrency(remaining)}.`
-          };
-        }
-      }
-      return { ok: true, account: acc };
-    }
-
-    function postLedgerEntry({ accountNumber, entryType, amount, ref, narration }) {
-      const acc = state.accounts.find(a => a.number === accountNumber);
-      if (!acc) return null;
-      const cleanAmt = Number(Number(amount).toFixed(2));
-      const newBalance = entryType === 'DEBIT'
-        ? Number((Number(acc.balance) - cleanAmt).toFixed(2))
-        : Number((Number(acc.balance) + cleanAmt).toFixed(2));
-
-      acc.balance = newBalance;
-
-      const entry = {
-        id: 'LDG' + Date.now() + Math.floor(Math.random() * 1000),
-        ref,
-        date: getFormattedNow(),
-        accountNumber: acc.number,
-        accountAlias: acc.alias,
-        entryType,
-        amount: cleanAmt,
-        balanceAfter: newBalance,
-        narration: narration || ref
-      };
-      state.ledgerEntries.unshift(entry);
-      return entry;
-    }
-
-    // =======================================================================
-    // WORKFLOW RENDERERS
-    // =======================================================================
-    function renderAccountsView() {
       return `
         <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-gray-900">ACACI PAY Wallet & Corporate Accounts</h2>
-              <p class="text-xs text-gray-500">Top up funds, withdraw to mobile/bank, set daily debit limits, freeze accounts, and inspect live ledger postings.</p>
+              <h2 class="text-base sm:text-lg font-bold text-gray-900">Executive Treasury & Wallet Dashboard</h2>
+              <p class="text-xs text-gray-500">Welcome back, <strong>${(user?.name || 'OPERATOR').toUpperCase()}</strong> • Live corporate cash position & payment activity.</p>
             </div>
-            <div class="px-3.5 py-2 rounded bg-[#EBF3FF] border border-[#0052CC]/25 text-right">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Total Pay-App Wallet Balance</div>
-              <div class="text-base font-bold text-gray-900">${formatCurrency(state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0))}</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openWorkflow('Account Alias Name')" class="px-3.5 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                + Deposit / Wallet
+              </button>
+              <button onclick="openWorkflow('Single Payment Request')" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
+                New Payment
+              </button>
+              <button onclick="openWorkflow('Mobile Payment')" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
+                Mobile Payment
+              </button>
             </div>
           </div>
 
-          <!-- Instant Pay-App Wallet Actions: Top Up / Deposit & Withdraw / Cash Out -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <form onsubmit="topUpWalletAccount(event)" class="p-4 bg-white border border-gray-200 rounded space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Instant Wallet Top-Up / Deposit</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Credit Ledger</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Target Account *</label>
-                  <select id="topup-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
-                    ${accountOptionsHtml()}
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Funding Source *</label>
-                  <select id="topup-source" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
-                    <option value="M-Pesa Deposit">M-Pesa Deposit</option>
-                    <option value="Bank Inward Transfer">Bank Inward Transfer</option>
-                    <option value="Card Top-Up">Corporate Card Top-Up</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Amount (KES) *</label>
-                  <input id="topup-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-                </div>
-              </div>
-              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
-                + Deposit to Wallet
-              </button>
-            </form>
+          <!-- 4 KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Total Wallet Liquidity</div>
+              <div class="text-xl font-bold text-gray-900 mt-1.5">${formatCurrency(totalBalance)}</div>
+              <div class="text-[11px] text-gray-600 mt-1">${activeAccts} active of ${state.accounts.length} corporate accounts</div>
+            </div>
 
-            <form onsubmit="withdrawFromWalletAccount(event)" class="p-4 bg-white border border-gray-200 rounded space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Instant Wallet Cash-Out / Withdraw</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-700">Debit Ledger</span>
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Settled Outflows</div>
+              <div class="text-xl font-bold text-gray-900 mt-1.5">${formatCurrency(settledTotal)}</div>
+              <div class="text-[11px] text-gray-600 mt-1">${state.transactions.filter(t => t.status === 'Authorized & Settled').length} completed transactions</div>
+            </div>
+
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Pending Authorization</div>
+              <div class="text-xl font-bold text-[#0052CC] mt-1.5">${formatCurrency(pendingTotal)}</div>
+              <div class="text-[11px] text-gray-600 mt-1 flex items-center justify-between">
+                <span>${state.pendingApprovals.length} item(s) in queue</span>
+                <button onclick="openWorkflow('Authorization Dashboard')" class="text-[#0052CC] font-bold hover:underline cursor-pointer">Review →</button>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Source Account *</label>
-                  <select id="wd-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
-                    ${accountOptionsHtml()}
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Destination / Phone / Acct *</label>
-                  <input id="wd-dest" type="text" required placeholder="e.g. 2547... or Bank Acct" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Amount (KES) *</label>
-                  <input id="wd-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-                </div>
-              </div>
-              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
-                Withdraw Funds
-              </button>
-            </form>
+            </div>
+
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Payees & Standing Orders</div>
+              <div class="text-xl font-bold text-gray-900 mt-1.5">${state.beneficiaries.length} Payees</div>
+              <div class="text-[11px] text-gray-600 mt-1">${state.standingInstructions.length} active standing instructions</div>
+            </div>
           </div>
 
-          <form onsubmit="addCorporateAccount(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Alias *</label>
-              <input id="acc-alias" type="text" required placeholder="e.g. Operating Account" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Number *</label>
-              <input id="acc-number" type="text" required placeholder="e.g. 011092837461" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Opening Balance (KES) *</label>
-              <input id="acc-balance" type="number" step="0.01" min="0" required placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Daily Debit Limit (0=None)</label>
-              <input id="acc-limit" type="number" step="0.01" min="0" value="0" placeholder="0.00" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">Account Type</label>
-              <select id="acc-type" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
-                <option value="Current Account">Current Account</option>
-                <option value="Call / Collection">Call / Collection</option>
-                <option value="Disbursement Account">Disbursement Account</option>
-              </select>
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
-                + Add Account
-              </button>
-            </div>
-          </form>
-
-          <div class="overflow-x-auto border border-gray-200 rounded">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
-                <tr>
-                  <th class="py-2.5 px-3 border-b">Account Alias</th>
-                  <th class="py-2.5 px-3 border-b">Account Number</th>
-                  <th class="py-2.5 px-3 border-b">Status</th>
-                  <th class="py-2.5 px-3 border-b text-right">Daily Limit</th>
-                  <th class="py-2.5 px-3 border-b text-right">Available Balance</th>
-                  <th class="py-2.5 px-3 border-b text-center">Banking Controls</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-200">
-                ${state.accounts.length ? state.accounts.map((a, idx) => {
-                  const status = a.status || 'Active';
-                  const isFrozen = status === 'Frozen';
-                  const limitLabel = Number(a.dailyLimit) > 0 ? formatCurrency(a.dailyLimit, a.currency || 'KES') : 'Unlimited';
-                  return `
-                    <tr class="hover:bg-gray-50">
-                      <td class="py-2.5 px-3 font-bold text-gray-900">
-                        <div>${a.alias}</div>
-                        <div class="text-[10px] text-gray-500 font-normal">${a.type}</div>
-                      </td>
-                      <td class="py-2.5 px-3 font-mono">${a.number}</td>
-                      <td class="py-2.5 px-3">
-                        <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isFrozen ? 'bg-red-50 text-[#D90036] border border-red-200' : 'bg-[#EBF3FF] text-[#0052CC]'}">${status}</span>
-                      </td>
-                      <td class="py-2.5 px-3 text-right font-medium">${limitLabel}</td>
-                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(a.balance, a.currency || 'KES')}</td>
-                      <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
-                        <button onclick="toggleAccountFreeze(${idx})" class="px-2 py-1 text-[11px] font-bold border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 rounded cursor-pointer">
-                          ${isFrozen ? 'Unfreeze' : 'Freeze'}
-                        </button>
-                        <button onclick="deleteCorporateAccount(${idx})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">Remove</button>
-                      </td>
-                    </tr>
-                  `;
-                }).join('') : `
-                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No corporate accounts added yet. Use the form above to register an account.</td></tr>
+          <!-- Account Balances + Recent Transactions Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Corporate Accounts Breakdown -->
+            <div class="lg:col-span-5 border border-gray-200 rounded bg-white overflow-hidden">
+              <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-800">Corporate Accounts</span>
+                <button onclick="openWorkflow('Account Alias Name')" class="text-[11px] font-bold text-[#0052CC] hover:underline cursor-pointer">Manage All</button>
+              </div>
+              <div class="divide-y divide-gray-200 text-xs">
+                ${state.accounts.length ? state.accounts.map(a => `
+                  <div class="px-4 py-3 flex items-center justify-between gap-2 hover:bg-gray-50">
+                    <div>
+                      <div class="font-bold text-gray-900">${a.alias}</div>
+                      <div class="text-[11px] font-mono text-gray-500">${a.number} • ${a.status || 'Active'}</div>
+                    </div>
+                    <div class="font-bold text-[#0052CC] whitespace-nowrap">${formatCurrency(a.balance, a.currency || 'KES')}</div>
+                  </div>
+                `).join('') : `
+                  <div class="p-6 text-center text-gray-400">
+                    No accounts registered yet. <button onclick="openWorkflow('Account Alias Name')" class="text-[#0052CC] font-bold hover:underline cursor-pointer">Open an account</button> to start.
+                  </div>
                 `}
-              </tbody>
-            </table>
-          </div>
+              </div>
+            </div>
 
-          <div class="space-y-2 pt-2">
-            <h3 class="text-sm font-bold text-gray-900">Real-Time Account Ledger Postings</h3>
-            <div class="overflow-x-auto border border-gray-200 rounded">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
-                  <tr>
-                    <th class="py-2 px-3 border-b">Date</th>
-                    <th class="py-2 px-3 border-b">Ref #</th>
-                    <th class="py-2 px-3 border-b">Account</th>
-                    <th class="py-2 px-3 border-b">Entry</th>
-                    <th class="py-2 px-3 border-b">Narration</th>
-                    <th class="py-2 px-3 border-b text-right">Amount</th>
-                    <th class="py-2 px-3 border-b text-right">Running Balance</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200">
-                  ${state.ledgerEntries.length ? state.ledgerEntries.map(l => `
-                    <tr class="hover:bg-gray-50">
-                      <td class="py-2 px-3 whitespace-nowrap">${l.date}</td>
-                      <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${l.ref}</td>
-                      <td class="py-2 px-3 font-mono">${l.accountNumber}</td>
-                      <td class="py-2 px-3">
-                        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded ${l.entryType === 'CREDIT' ? 'bg-blue-50 text-[#0052CC]' : 'bg-gray-100 text-gray-800'}">${l.entryType}</span>
-                      </td>
-                      <td class="py-2 px-3">${l.narration}</td>
-                      <td class="py-2 px-3 text-right font-bold">${formatCurrency(l.amount)}</td>
-                      <td class="py-2 px-3 text-right font-mono font-bold text-gray-900">${formatCurrency(l.balanceAfter)}</td>
+            <!-- Recent Payment Activity -->
+            <div class="lg:col-span-7 border border-gray-200 rounded bg-white overflow-hidden">
+              <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-800">Recent Payment Activity</span>
+                <button onclick="openWorkflow('Transaction Query')" class="text-[11px] font-bold text-[#0052CC] hover:underline cursor-pointer">Full Ledger</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                    <tr>
+                      <th class="py-2 px-3 border-b">Ref #</th>
+                      <th class="py-2 px-3 border-b">Beneficiary / Type</th>
+                      <th class="py-2 px-3 border-b text-right">Amount</th>
+                      <th class="py-2 px-3 border-b">Status</th>
                     </tr>
-                  `).join('') : `
-                    <tr><td colspan="7" class="py-5 text-center text-gray-400">No ledger postings recorded yet.</td></tr>
-                  `}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200">
+                    ${recentTx.length ? recentTx.map(t => `
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
+                        <td class="py-2 px-3">
+                          <div class="font-semibold text-gray-900">${t.beneficiary}</div>
+                          <div class="text-[10px] text-gray-500">${t.type} • ${t.date}</div>
+                        </td>
+                        <td class="py-2 px-3 text-right font-bold whitespace-nowrap">${formatCurrency(t.amount, t.currency)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">
+                          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded ${t.status === 'Authorized & Settled' ? 'bg-[#EBF3FF] text-[#0052CC]' : 'bg-gray-100 text-gray-800'}">${t.status}</span>
+                        </td>
+                      </tr>
+                    `).join('') : `
+                      <tr><td colspan="4" class="py-6 text-center text-gray-400">No recent payment activity yet.</td></tr>
+                    `}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -3630,12 +3551,276 @@
       `;
     }
 
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', (e) => {
-      const isDropdownTrigger = e.target.closest('#btn-quick-links, #btn-accessibility, #btn-notifications, #btn-user-profile, #quick-links-menu, #accessibility-menu, #notifications-menu, #user-profile-menu');
-      if (!isDropdownTrigger) {
-        closeAllDropdowns();
+    // =======================================================================
+    // SETTINGS: FONT, THEME & SUPPORT WORKSPACE
+    // =======================================================================
+    function applyUserPreferences() {
+      const prefs = state.preferences || defaultState.preferences;
+      document.documentElement.style.setProperty('--acaci-font', prefs.fontFamily || "'Cambria', Georgia, serif");
+      document.documentElement.setAttribute('data-theme', prefs.theme || 'ocean');
+    }
+
+    function updatePortalFont(fontValue) {
+      if (!state.preferences) state.preferences = { ...defaultState.preferences };
+      state.preferences.fontFamily = fontValue;
+      applyUserPreferences();
+      saveState();
+      showToast('Portal typography updated.', 'success');
+    }
+
+    function updatePortalTheme(themeValue) {
+      if (!state.preferences) state.preferences = { ...defaultState.preferences };
+      state.preferences.theme = themeValue;
+      applyUserPreferences();
+      saveState();
+      showToast(`Portal theme switched to ${themeValue.toUpperCase()}.`, 'success');
+      if (state.activeSection === 'Settings') {
+        showSectionOverview('Settings');
       }
+    }
+
+    function submitSupportTicket(e) {
+      e.preventDefault();
+      const category = document.getElementById('sup-category').value;
+      const priority = document.getElementById('sup-priority').value;
+      const subject = document.getElementById('sup-subject').value.trim();
+      const message = document.getElementById('sup-message').value.trim();
+
+      const ticketId = generateRef('SUP');
+      const ticket = {
+        id: ticketId,
+        date: getFormattedNow(),
+        category,
+        priority,
+        subject,
+        message,
+        status: 'Open — Assigned to Desk'
+      };
+      state.supportTickets.unshift(ticket);
+      addNotification(`Support ticket ${ticketId} (${subject}) logged with ACACI PAY Support.`);
+      saveState();
+      syncCounters();
+      showToast(`Support ticket ${ticketId} submitted.`, 'success');
+      showSectionOverview('Settings');
+    }
+
+    function renderSettingsView() {
+      const prefs = state.preferences || defaultState.preferences;
+      const currentFont = prefs.fontFamily || "'Cambria', Georgia, serif";
+      const currentTheme = prefs.theme || 'ocean';
+
+      const fontOptions = [
+        { label: 'Cambria (Default)', value: "'Cambria', Georgia, serif" },
+        { label: 'Arial', value: "Arial, Helvetica, sans-serif" },
+        { label: 'Times New Roman', value: "'Times New Roman', Times, serif" },
+        { label: 'Calibri', value: "Calibri, 'Gill Sans', sans-serif" },
+        { label: 'Aptos', value: "Aptos, 'Segoe UI', sans-serif" },
+        { label: 'Georgia', value: "Georgia, serif" },
+        { label: 'Verdana', value: "Verdana, Geneva, sans-serif" },
+        { label: 'Garamond', value: "Garamond, 'Times New Roman', serif" },
+        { label: 'Comic Sans MS', value: "'Comic Sans MS', cursive, sans-serif" },
+        { label: 'Courier New', value: "'Courier New', Courier, monospace" },
+        { label: 'Impact', value: "Impact, Charcoal, sans-serif" },
+        { label: 'Tahoma', value: "Tahoma, Geneva, sans-serif" },
+        { label: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" },
+        { label: 'Segoe UI', value: "'Segoe UI', system-ui, sans-serif" },
+        { label: 'Century Gothic', value: "'Century Gothic', 'Apple Gothic', sans-serif" },
+        { label: 'Book Antiqua', value: "'Book Antiqua', Palatino, serif" },
+        { label: 'Palatino Linotype', value: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
+        { label: 'Candara', value: "Candara, Calibri, sans-serif" },
+        { label: 'Constantia', value: "Constantia, Georgia, serif" },
+        { label: 'Corbel', value: "Corbel, 'Lucida Grande', sans-serif" },
+        { label: 'Franklin Gothic', value: "'Franklin Gothic Medium', 'Franklin Gothic', sans-serif" },
+        { label: 'Arial Black', value: "'Arial Black', Gadget, sans-serif" },
+        { label: 'Bahnschrift', value: "Bahnschrift, 'DIN Alternate', sans-serif" },
+        { label: 'Bodoni MT', value: "'Bodoni MT', Didot, serif" },
+        { label: 'Baskerville Old Face', value: "'Baskerville Old Face', Baskerville, serif" },
+        { label: 'Bell MT', value: "'Bell MT', Georgia, serif" },
+        { label: 'Berlin Sans FB', value: "'Berlin Sans FB', sans-serif" },
+        { label: 'Bernard MT Condensed', value: "'Bernard MT Condensed', Impact, sans-serif" },
+        { label: 'Broadway', value: "Broadway, Impact, sans-serif" },
+        { label: 'Brush Script MT', value: "'Brush Script MT', cursive" },
+        { label: 'Californian FB', value: "'Californian FB', Georgia, serif" },
+        { label: 'Castellar', value: "Castellar, 'Times New Roman', serif" },
+        { label: 'Century Schoolbook', value: "'Century Schoolbook', Georgia, serif" },
+        { label: 'Cooper Black', value: "'Cooper Black', serif" },
+        { label: 'Curlz MT', value: "'Curlz MT', cursive" },
+        { label: 'Edwardian Script ITC', value: "'Edwardian Script ITC', cursive" },
+        { label: 'Elephant', value: "Elephant, Georgia, serif" },
+        { label: 'Engravers MT', value: "'Engravers MT', serif" },
+        { label: 'Forte', value: "Forte, cursive" },
+        { label: 'Gigi', value: "Gigi, cursive" },
+        { label: 'Harlow Solid Italic', value: "'Harlow Solid Italic', cursive" },
+        { label: 'Harrington', value: "Harrington, fantasy" },
+        { label: 'Jokerman', value: "Jokerman, fantasy" },
+        { label: 'Kristen ITC', value: "'Kristen ITC', cursive" },
+        { label: 'Lucida Console', value: "'Lucida Console', Monaco, monospace" },
+        { label: 'Lucida Handwriting', value: "'Lucida Handwriting', cursive" },
+        { label: 'Magneto', value: "Magneto, fantasy" },
+        { label: 'Mistral', value: "Mistral, cursive" },
+        { label: 'Modern No. 20', value: "'Modern No. 20', serif" },
+        { label: 'Monotype Corsiva', value: "'Monotype Corsiva', cursive" },
+        { label: 'Papyrus', value: "Papyrus, fantasy" },
+        { label: 'Perpetua', value: "Perpetua, Georgia, serif" },
+        { label: 'Rockwell', value: "Rockwell, 'Courier Bold', serif" },
+        { label: 'Script MT Bold', value: "'Script MT Bold', cursive" },
+        { label: 'Sitka Text', value: "'Sitka Text', Cambria, serif" },
+        { label: 'Stencil', value: "Stencil, fantasy" },
+        { label: 'Sylfaen', value: "Sylfaen, Georgia, serif" },
+        { label: 'Tw Cen MT', value: "'Tw Cen MT', sans-serif" },
+        { label: 'Viner Hand ITC', value: "'Viner Hand ITC', cursive" }
+      ];
+
+      const themes = [
+        { id: 'ocean', name: 'ACACI Corporate Blue', swatch: '#0052CC', desc: 'Classic ACACI PAY corporate blue palette' },
+        { id: 'emerald', name: 'Treasury Emerald', swatch: '#047857', desc: 'Deep institutional green accent theme' },
+        { id: 'slate', name: 'Executive Slate', swatch: '#1E293B', desc: 'High-contrast charcoal & slate finish' },
+        { id: 'dark', name: 'Midnight Dark Mode', swatch: '#0F172A', desc: 'Low-glare dark workspace surfaces' }
+      ];
+
+      return `
+        <div class="max-w-4xl space-y-6">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Portal Settings — Typography, Theme & Support</h2>
+            <p class="text-xs text-gray-500">Customize your ACACI PAY font style, workspace color theme, and reach the corporate support desk.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- 1. FONT CUSTOMIZATION -->
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">1. Typography / Font Family</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Instant Apply</span>
+              </div>
+              <p class="text-xs text-gray-600">Select the typeface used across menus, ledgers, forms, and receipts.</p>
+              <div>
+                <label for="settings-font-select" class="block text-[11px] font-bold text-gray-700 mb-1">Active Font (${fontOptions.length} Available)</label>
+                <select
+                  id="settings-font-select"
+                  onchange="updatePortalFont(this.value)"
+                  class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded font-semibold"
+                >
+                  ${fontOptions.map(f => `
+                    <option value="${f.value.replace(/"/g, '&quot;')}" style="font-family: ${f.value.replace(/"/g, '&quot;')};" ${currentFont === f.value ? 'selected' : ''}>${f.label}</option>
+                  `).join('')}
+                </select>
+              </div>
+              <div class="p-3 bg-white border border-gray-200 rounded text-xs">
+                <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Live Preview</div>
+                <div class="mt-1 font-bold text-sm">ACACI PAY — KES 1,250,000.00</div>
+                <div class="text-gray-600 mt-0.5">The quick brown fox jumps over the lazy dog. 0123456789</div>
+              </div>
+            </div>
+
+            <!-- 2. THEME SWITCHER -->
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Workspace Color Theme</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Synced</span>
+              </div>
+              <p class="text-xs text-gray-600">Choose a visual theme for headers, buttons, and workspace surfaces.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${themes.map(t => {
+                  const active = currentTheme === t.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="updatePortalTheme('${t.id}')"
+                      class="p-2.5 text-left rounded border transition-all cursor-pointer ${active ? 'border-[#0052CC] bg-[#EBF3FF]/60 ring-1 ring-[#0052CC]' : 'border-gray-300 bg-white hover:bg-gray-50'}"
+                    >
+                      <div class="flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background-color: ${t.swatch}"></span>
+                        <span class="text-xs font-bold text-gray-900">${t.name}</span>
+                      </div>
+                      <div class="text-[11px] text-gray-500 mt-1">${t.desc}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. ACACI PAY SUPPORT DESK -->
+          <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">3. ACACI PAY Corporate Support Desk</h3>
+                <p class="text-xs text-gray-600 mt-0.5">24/7 Treasury & Payment Operations Helpdesk • Email: <strong>support@acacipay.co.ke</strong> • Desk Line: <strong>+254 700 000 247</strong></p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded bg-[#EBF3FF] text-[#0052CC]">Helpdesk Online</span>
+            </div>
+
+            <form onsubmit="submitSupportTicket(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Issue Category *</label>
+                <select id="sup-category" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="Payment / Settlement Inquiry">Payment / Settlement Inquiry</option>
+                  <option value="Wallet Top-Up / Cash-Out">Wallet Top-Up / Cash-Out</option>
+                  <option value="Account Limit / Freeze Control">Account Limit / Freeze Control</option>
+                  <option value="Card & Security / OTP">Card & Security / OTP</option>
+                  <option value="Technical / Sync Support">Technical / Sync Support</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Priority *</label>
+                <select id="sup-priority" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High (Same-Day Clearing)</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Subject / Reference # *</label>
+                <input id="sup-subject" type="text" required placeholder="e.g. RTGS Ref SP1024 inquiry" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Message / Description *</label>
+                <textarea id="sup-message" rows="2" required placeholder="Describe how our support team can assist you..." class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded"></textarea>
+              </div>
+              <div class="sm:col-span-3 flex justify-end">
+                <button type="submit" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                  Submit Support Request
+                </button>
+              </div>
+            </form>
+
+            ${state.supportTickets.length ? `
+              <div class="overflow-x-auto border border-gray-200 rounded bg-white">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-gray-100 text-gray-700 uppercase text-[10px]">
+                    <tr>
+                      <th class="py-2 px-3 border-b">Ticket #</th>
+                      <th class="py-2 px-3 border-b">Date</th>
+                      <th class="py-2 px-3 border-b">Category</th>
+                      <th class="py-2 px-3 border-b">Subject</th>
+                      <th class="py-2 px-3 border-b">Priority</th>
+                      <th class="py-2 px-3 border-b">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200">
+                    ${state.supportTickets.map(tk => `
+                      <tr>
+                        <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${tk.id}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${tk.date}</td>
+                        <td class="py-2 px-3">${tk.category}</td>
+                        <td class="py-2 px-3 font-semibold">${tk.subject}</td>
+                        <td class="py-2 px-3">${tk.priority}</td>
+                        <td class="py-2 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">${tk.status}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('click', (e) => {
+      const isMenuTrigger = e.target.closest('#btn-quick-links, #quick-links-menu, #btn-accessibility, #accessibility-menu, #btn-notifications, #notifications-menu, #btn-user-profile, #user-profile-menu');
+      if (!isMenuTrigger) closeAllDropdowns();
+
       const isSearchTrigger = e.target.closest('#btn-search, #search-popover');
       if (!isSearchTrigger) {
         const sp = document.getElementById('search-popover');
@@ -3766,6 +3951,7 @@
 
     // Initialize Portal & Check Active Session
     window.addEventListener('DOMContentLoaded', () => {
+      applyUserPreferences();
       syncCounters();
       const existingSession = getActiveSession();
       if (existingSession && existingSession.email) {
