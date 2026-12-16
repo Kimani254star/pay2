@@ -822,42 +822,107 @@
     <!-- RIGHT CONTENT AREA (#F2F2F2 Light Neutral Canvas) -->
     <main class="flex-1 bg-[#F2F2F2] p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-7.5rem)] overflow-x-hidden">
 
-      <!-- VIEW 1: PAYMENTS 4-COLUMN MEGA MENU (DEFAULT LANDING VIEW) -->
-      <div id="payments-mega-menu" class="max-w-6xl">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-8">
+      <!-- VIEW 1: PAYMENTS 4-COLUMN MEGA MENU (ADVANCED INTERACTIVE HUB) -->
+      <div id="payments-mega-menu" class="max-w-6xl space-y-6">
+        <!-- Top Payments Command & Quick-Filter Strip -->
+        <div class="bg-white border border-gray-300 rounded p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">ACACI PAY • Enterprise Payments Hub</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">RTGS • EFT • M-PESA • SWIFT • iTax</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Select any payment rail, master registry, or authorization queue below—or filter modules instantly.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 sm:w-64">
+              <input
+                id="hub-quick-filter"
+                type="text"
+                oninput="filterPaymentsHubCards(this.value)"
+                placeholder="Filter payment modules..."
+                class="w-full pl-3 pr-7 py-1.5 text-xs border border-gray-300 rounded bg-gray-50 focus:bg-white focus:outline-none focus:border-[#0052CC]"
+              />
+              <button
+                type="button"
+                onclick="document.getElementById('hub-quick-filter').value=''; filterPaymentsHubCards('');"
+                title="Clear filter"
+                class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold cursor-pointer"
+              >×</button>
+            </div>
+            <button onclick="openWorkflow('Single Payment Request')" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer whitespace-nowrap">
+              + Single Pay
+            </button>
+            <button onclick="openWorkflow('Mobile Payment')" class="px-3 py-1.5 text-xs font-bold bg-white hover:bg-[#EBF3FF] border border-[#0052CC]/30 text-[#0052CC] rounded cursor-pointer whitespace-nowrap">
+              + Mobile Pay
+            </button>
+            <button onclick="openWorkflow('Authorization Dashboard')" class="px-3 py-1.5 text-xs font-bold bg-gray-900 hover:bg-black text-white rounded cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5">
+              <span>Approvals</span>
+              <span id="hub-top-pending-badge" class="px-1.5 py-0.2 bg-[#0052CC] text-white text-[10px] rounded">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 lg:gap-x-7 gap-y-6">
 
           <!-- COLUMN 1: MASTERS & AUTHORIZATION -->
-          <div class="space-y-8">
+          <div class="space-y-6">
             <!-- Masters -->
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="7.5" cy="15.5" r="4.5" />
-                  <path d="M10.8 12.2L20 3" />
-                  <path d="M16.5 6.5l2.5 2.5" />
-                  <path d="M14 9l2.5 2.5" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Masters</h2>
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7.5" cy="15.5" r="4.5" />
+                    <path d="M10.8 12.2L20 3" />
+                    <path d="M16.5 6.5l2.5 2.5" />
+                    <path d="M14 9l2.5 2.5" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Masters</h2>
+                </div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Registry</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li><button onclick="openWorkflow('Account Alias Name')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Account Alias Name</button></li>
-                <li><button onclick="openWorkflow('Beneficiary')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Beneficiary</button></li>
-                <li><button onclick="openWorkflow('Beneficiary Upload')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Beneficiary Upload</button></li>
-                <li><button onclick="openWorkflow('Bank Details')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bank Details</button></li>
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Account Alias Name Wallet">
+                  <button onclick="openWorkflow('Account Alias Name')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Account Alias Name</span>
+                    <span id="hub-count-accounts" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Beneficiary Payee">
+                  <button onclick="openWorkflow('Beneficiary')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Beneficiary</span>
+                    <span id="hub-count-beneficiaries" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Beneficiary Upload CSV">
+                  <button onclick="openWorkflow('Beneficiary Upload')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Beneficiary Upload</span>
+                    <span class="text-[10px] text-gray-400 font-semibold">CSV</span>
+                  </button>
+                </li>
+                <li data-hub-item="Bank Details SWIFT Clearing">
+                  <button onclick="openWorkflow('Bank Details')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Bank Details</span>
+                    <span id="hub-count-banks" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
               </ul>
             </section>
 
             <!-- Authorization -->
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Authorization</h2>
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Authorization</h2>
+                </div>
+                <span class="text-[10px] font-bold text-[#0052CC] uppercase">2FA OTP</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li>
-                  <button onclick="openWorkflow('Authorization Dashboard')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors inline-flex items-center gap-2 cursor-pointer">
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Authorization Dashboard Maker Checker Approve">
+                  <button onclick="openWorkflow('Authorization Dashboard')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
                     <span>Dashboard</span>
                     <span id="menu-pending-pill" class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0052CC] text-white">0</span>
                   </button>
@@ -867,78 +932,162 @@
           </div>
 
           <!-- COLUMN 2: INSTANT PAYMENT -->
-          <div class="space-y-8">
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                  <rect x="2" y="5" width="20" height="14" rx="2" />
-                  <path d="M2 10h20" />
-                  <path d="M6 15h4" stroke-width="2.2" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Instant Payment</h2>
+          <div class="space-y-6">
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                    <path d="M6 15h4" stroke-width="2.2" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Instant Payment</h2>
+                </div>
+                <span class="text-[10px] font-bold text-[#0052CC] uppercase">Real-Time</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li><button onclick="openWorkflow('Mobile Payment')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Mobile Payment</button></li>
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Mobile Payment M-Pesa Airtel B2C Paybill Till">
+                  <button onclick="openWorkflow('Mobile Payment')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Mobile Payment</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">M-Pesa</span>
+                  </button>
+                </li>
               </ul>
+              <div class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500 space-y-1">
+                <div class="font-bold text-gray-700">Supported Instant Rails:</div>
+                <div>• M-Pesa B2C, Paybill & Buy Goods Till</div>
+                <div>• Airtel Money Enterprise Disbursement</div>
+              </div>
             </section>
           </div>
 
           <!-- COLUMN 3: TRANSACTIONS -->
-          <div class="space-y-8">
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                  <rect x="2" y="5" width="20" height="14" rx="2" />
-                  <path d="M2 10h20" />
-                  <path d="M6 15h4" stroke-width="2.2" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Transactions</h2>
+          <div class="space-y-6">
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                    <path d="M6 15h4" stroke-width="2.2" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Transactions</h2>
+                </div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Clearing</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li><button onclick="openWorkflow('Own Account Transfer')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Own Account Transfer</button></li>
-                <li><button onclick="openWorkflow('Single Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Single Payment Request</button></li>
-                <li><button onclick="openWorkflow('Bulk Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bulk Payment Request</button></li>
-                <li><button onclick="openWorkflow('Cancel Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Cancel Payment Request</button></li>
-                <li><button onclick="openWorkflow('Send to Bank')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Send to Bank</button></li>
-                <li><button onclick="openWorkflow('SI Management')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">SI Management</button></li>
-                <li><button onclick="openWorkflow('Template Management')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Template Management</button></li>
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Own Account Transfer FX">
+                  <button onclick="openWorkflow('Own Account Transfer')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Own Account Transfer</span>
+                    <span class="text-[10px] text-[#0052CC] font-bold">FX</span>
+                  </button>
+                </li>
+                <li data-hub-item="Single Payment Request RTGS EFT">
+                  <button onclick="openWorkflow('Single Payment Request')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Single Payment Request</span>
+                    <span class="text-[10px] text-gray-400 font-semibold">RTGS/EFT</span>
+                  </button>
+                </li>
+                <li data-hub-item="Bulk Payment Request Payroll Batch">
+                  <button onclick="openWorkflow('Bulk Payment Request')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Bulk Payment Request</span>
+                    <span id="hub-count-bulk" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Cancel Payment Request">
+                  <button onclick="openWorkflow('Cancel Payment Request')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">
+                    Cancel Payment Request
+                  </button>
+                </li>
+                <li data-hub-item="Send to Bank Clearing Dispatch">
+                  <button onclick="openWorkflow('Send to Bank')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Send to Bank</span>
+                    <span id="hub-count-ready" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="SI Management Standing Instructions">
+                  <button onclick="openWorkflow('SI Management')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>SI Management</span>
+                    <span id="hub-count-si" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Template Management">
+                  <button onclick="openWorkflow('Template Management')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Template Management</span>
+                    <span id="hub-count-tpl" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
               </ul>
             </section>
           </div>
 
           <!-- COLUMN 4: PROCESS & UTILITY PAYMENTS -->
-          <div class="space-y-8">
+          <div class="space-y-6">
             <!-- Process -->
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 19H4.815a1.83 1.83 0 01-1.57-.881 1.785 1.785 0 01-.004-1.784L7.196 9.5" />
-                  <path d="M11 19h8.203a1.83 1.83 0 001.556-.89 1.784 1.784 0 000-1.775l-1.226-2.12" />
-                  <path d="M14 16l3 3 3-3" />
-                  <path d="M8.293 13.5L12 7.1l3.707 6.4" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Process</h2>
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 19H4.815a1.83 1.83 0 01-1.57-.881 1.785 1.785 0 01-.004-1.784L7.196 9.5" />
+                    <path d="M11 19h8.203a1.83 1.83 0 001.556-.89 1.784 1.784 0 000-1.775l-1.226-2.12" />
+                    <path d="M14 16l3 3 3-3" />
+                    <path d="M8.293 13.5L12 7.1l3.707 6.4" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Process</h2>
+                </div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Audit</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li><button onclick="openWorkflow('Transaction Query')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Transaction Query</button></li>
-                <li><button onclick="openWorkflow('Query Builder')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Query Builder</button></li>
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Transaction Query Statement Ledger">
+                  <button onclick="openWorkflow('Transaction Query')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Transaction Query</span>
+                    <span id="hub-count-tx" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Query Builder Custom Report">
+                  <button onclick="openWorkflow('Query Builder')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">
+                    Query Builder
+                  </button>
+                </li>
               </ul>
             </section>
 
             <!-- Utility Payments -->
-            <section>
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-gray-300">
-                <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <path d="M7 9h2m3 0h5M7 13h2m3 0h5M7 17h2m3 0h5" stroke-linecap="round" />
-                </svg>
-                <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Utility Payments</h2>
+            <section class="bg-white border border-gray-300 rounded p-4 shadow-sm">
+              <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-5 h-5 text-[#0052CC] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M7 9h2m3 0h5M7 13h2m3 0h5M7 17h2m3 0h5" stroke-linecap="round" />
+                  </svg>
+                  <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Utility Payments</h2>
+                </div>
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Bills & Tax</span>
               </div>
-              <ul class="mt-3 space-y-2.5">
-                <li><button onclick="openWorkflow('Bill Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bill Payment Request</button></li>
-                <li><button onclick="openWorkflow('Bill Payment History')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Bill Payment History</button></li>
-                <li><button onclick="openWorkflow('Tax Payment Request')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Tax Payment Request</button></li>
-                <li><button onclick="openWorkflow('Credit Card Payment')" class="menu-link-item text-left text-[13.5px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">Credit Card Payment</button></li>
+              <ul class="mt-3 space-y-1.5">
+                <li data-hub-item="Bill Payment Request Utility">
+                  <button onclick="openWorkflow('Bill Payment Request')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors cursor-pointer">
+                    Bill Payment Request
+                  </button>
+                </li>
+                <li data-hub-item="Bill Payment History">
+                  <button onclick="openWorkflow('Bill Payment History')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Bill Payment History</span>
+                    <span id="hub-count-bills" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
+                  </button>
+                </li>
+                <li data-hub-item="Tax Payment Request KRA iTax PRN">
+                  <button onclick="openWorkflow('Tax Payment Request')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Tax Payment Request</span>
+                    <span class="text-[10px] text-[#0052CC] font-bold">PRN</span>
+                  </button>
+                </li>
+                <li data-hub-item="Credit Card Payment Virtual Card">
+                  <button onclick="openWorkflow('Credit Card Payment')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
+                    <span>Credit Card Payment</span>
+                    <span class="text-[10px] text-gray-400 font-semibold">Card</span>
+                  </button>
+                </li>
               </ul>
             </section>
           </div>
@@ -1464,6 +1613,23 @@
       const menuPill = document.getElementById('menu-pending-pill');
       if (menuPill) menuPill.textContent = String(pendingCount);
 
+      const hubTopPending = document.getElementById('hub-top-pending-badge');
+      if (hubTopPending) hubTopPending.textContent = String(pendingCount);
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+      setText('hub-count-accounts', state.accounts.length);
+      setText('hub-count-beneficiaries', state.beneficiaries.length);
+      setText('hub-count-banks', state.bankDetails.length);
+      setText('hub-count-bulk', state.bulkRows.length);
+      setText('hub-count-ready', state.transactions.filter(t => t.status === 'Authorized & Settled' && !t.bankAck).length);
+      setText('hub-count-si', state.standingInstructions.length);
+      setText('hub-count-tpl', state.templates.length);
+      setText('hub-count-tx', state.transactions.length);
+      setText('hub-count-bills', state.billHistory.length);
+
       const profCount = document.getElementById('profile-pending-count');
       if (profCount) profCount.textContent = String(pendingCount);
 
@@ -1471,16 +1637,16 @@
     }
 
     function renderNotificationsList() {
-      const list = document.getElementById('notifications-list');
-      if (!list) return;
-      if (!state.notifications.length) {
-        list.innerHTML = `<div class="p-4 text-center text-gray-400 text-xs">No notifications yet.</div>`;
+      const listEl = document.getElementById('notifications-list');
+      if (!listEl) return;
+      if (!state.notifications || !state.notifications.length) {
+        listEl.innerHTML = `<div class="p-4 text-center text-gray-400">No new alerts or notifications.</div>`;
         return;
       }
-      list.innerHTML = state.notifications.map(n => `
-        <div class="p-3 ${n.unread ? 'bg-[#EBF3FF]/50' : 'bg-white'} hover:bg-gray-50">
-          <div class="text-gray-800 font-medium">${n.text}</div>
-          <div class="text-[10px] text-gray-400 mt-1">${n.time}</div>
+      listEl.innerHTML = state.notifications.slice(0, 25).map(n => `
+        <div class="px-3.5 py-2.5 ${n.unread ? 'bg-[#EBF3FF]/60 font-semibold' : 'bg-white'}">
+          <div class="text-gray-800">${n.text}</div>
+          <div class="text-[10px] text-gray-400 mt-0.5">${n.time || 'Just now'}</div>
         </div>
       `).join('');
     }
@@ -1489,6 +1655,7 @@
       state.notifications = [];
       saveState();
       syncCounters();
+      showToast('All notifications cleared.', 'info');
     }
 
     function closeAllDropdowns(exceptId = null) {
@@ -1497,6 +1664,14 @@
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
         }
+      });
+    }
+
+    function filterPaymentsHubCards(query) {
+      const q = (query || '').trim().toLowerCase();
+      document.querySelectorAll('#payments-mega-menu li[data-hub-item]').forEach(li => {
+        const hay = (li.getAttribute('data-hub-item') || '').toLowerCase();
+        li.classList.toggle('hidden', q.length > 0 && !hay.includes(q));
       });
     }
 
@@ -1716,6 +1891,55 @@
             </div>
           </div>
 
+          <!-- Interactive Analytics Graphs Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Graph 1: Cash Flow Inflows vs Outflows Bar & Trend Chart -->
+            <div class="lg:col-span-7 border border-gray-200 rounded bg-white p-4 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Cash Flow Analytics (Inflows vs. Outflows)</h3>
+                  <p class="text-[11px] text-gray-500">Live ledger credits and settled payment outflows across recent activity</p>
+                </div>
+                <div class="flex items-center gap-3 text-[11px] font-bold">
+                  <span class="inline-flex items-center gap-1.5 text-[#0052CC]">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#0052CC]"></span> Inflows / Credits
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-[#0F172A]">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#64748B]"></span> Settled Outflows
+                  </span>
+                </div>
+              </div>
+              <div class="mt-3">
+                ${renderDashboardCashFlowSvg()}
+              </div>
+            </div>
+
+            <!-- Graph 2: Payment Channel & Account Allocation Donut Chart -->
+            <div class="lg:col-span-5 border border-gray-200 rounded bg-white p-4 flex flex-col justify-between">
+              <div class="pb-3 border-b border-gray-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Payment Channel & Liquidity Mix</h3>
+                <p class="text-[11px] text-gray-500">Distribution by payment rail or corporate account balance</p>
+              </div>
+              <div class="mt-3 flex-1 flex items-center justify-center">
+                ${renderDashboardDonutSvg()}
+              </div>
+            </div>
+
+            <!-- Graph 3: Cumulative Net Liquidity Trajectory -->
+            <div class="lg:col-span-12 border border-gray-200 rounded bg-white p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Cumulative Treasury Balance Trajectory</h3>
+                  <p class="text-[11px] text-gray-500">Running net liquidity curve across chronological ledger postings</p>
+                </div>
+                <span class="text-xs font-bold text-[#0052CC]">Current Net Position: ${formatCurrency(totalBalance)}</span>
+              </div>
+              <div class="mt-3">
+                ${renderDashboardLiquidityLineSvg()}
+              </div>
+            </div>
+          </div>
+
           <!-- Account Balances + Recent Transactions Grid -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <!-- Corporate Accounts Breakdown -->
@@ -1782,10 +2006,567 @@
       `;
     }
 
+    function renderDashboardCashFlowSvg() {
+      // Group ledger entries & transactions by date bucket (last 7 active dates)
+      const bucketMap = new Map();
+
+      state.ledgerEntries.forEach(entry => {
+        const day = (entry.date || getFormattedNow()).slice(0, 10);
+        if (!bucketMap.has(day)) bucketMap.set(day, { label: day.slice(5), inflow: 0, outflow: 0 });
+        const rec = bucketMap.get(day);
+        if (entry.entryType === 'CREDIT') rec.inflow += Number(entry.amount) || 0;
+        else rec.outflow += Number(entry.amount) || 0;
+      });
+
+      // Fallback if ledger is empty but transactions exist
+      if (bucketMap.size === 0 && state.transactions.length > 0) {
+        state.transactions.forEach(tx => {
+          const day = (tx.date || getFormattedNow()).slice(0, 10);
+          if (!bucketMap.has(day)) bucketMap.set(day, { label: day.slice(5), inflow: 0, outflow: 0 });
+          const rec = bucketMap.get(day);
+          if (tx.type === 'Wallet Top-Up') rec.inflow += Number(tx.amount) || 0;
+          else rec.outflow += Number(tx.amount) || 0;
+        });
+      }
+
+      const buckets = Array.from(bucketMap.values()).slice(-7);
+      if (!buckets.length) {
+        return `
+          <div class="h-48 flex flex-col items-center justify-center text-center bg-gray-50/70 rounded border border-dashed border-gray-200 p-4">
+            <div class="text-xs font-bold text-gray-600">No Cash Flow Data Yet</div>
+            <div class="text-[11px] text-gray-400 mt-1 max-w-xs">
+              Open an account, deposit funds, or settle a payment to visualize real-time inflow and outflow bars.
+            </div>
+          </div>
+        `;
+      }
+
+      const maxVal = Math.max(
+        1,
+        ...buckets.map(b => Math.max(b.inflow, b.outflow))
+      );
+      const svgW = 520;
+      const svgH = 195;
+      const padL = 56;
+      const padR = 16;
+      const padT = 16;
+      const padB = 28;
+      const chartW = svgW - padL - padR;
+      const chartH = svgH - padT - padB;
+      const groupW = chartW / buckets.length;
+      const barW = Math.min(22, Math.max(10, groupW * 0.28));
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(ratio => {
+        const y = padT + chartH - ratio * chartH;
+        const val = maxVal * ratio;
+        const shortVal = val >= 1000000
+          ? (val / 1000000).toFixed(1) + 'M'
+          : val >= 1000
+          ? (val / 1000).toFixed(0) + 'K'
+          : val.toFixed(0);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="#E5E7EB" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#6B7280" font-size="9" font-weight="bold">${shortVal}</text>
+        `;
+      }).join('');
+
+      const bars = buckets.map((b, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        const inH = (b.inflow / maxVal) * chartH;
+        const outH = (b.outflow / maxVal) * chartH;
+        const inY = padT + chartH - inH;
+        const outY = padT + chartH - outH;
+
+        return `
+          <g>
+            <rect x="${(cx - barW - 2).toFixed(1)}" y="${inY.toFixed(1)}" width="${barW}" height="${Math.max(2, inH).toFixed(1)}" rx="3" fill="#0052CC">
+              <title>${b.label} Inflows: ${formatCurrency(b.inflow)}</title>
+            </rect>
+            <rect x="${(cx + 2).toFixed(1)}" y="${outY.toFixed(1)}" width="${barW}" height="${Math.max(2, outH).toFixed(1)}" rx="3" fill="#64748B">
+              <title>${b.label} Outflows: ${formatCurrency(b.outflow)}</title>
+            </rect>
+            <text x="${cx.toFixed(1)}" y="${svgH - 8}" text-anchor="middle" fill="#4B5563" font-size="9.5" font-weight="bold">${b.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-48 overflow-visible">
+          ${gridLines}
+          <line x1="${padL}" y1="${padT + chartH}" x2="${svgW - padR}" y2="${padT + chartH}" stroke="#9CA3AF" stroke-width="1.2" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderDashboardDonutSvg() {
+      // Build slices from transaction channels first, or fall back to corporate account balances
+      const palette = ['#0052CC', '#0EA5E9', '#047857', '#6366F1', '#334155', '#D90036'];
+      const sliceMap = new Map();
+
+      state.transactions.forEach(tx => {
+        const key = tx.channel || tx.type || 'Other';
+        sliceMap.set(key, (sliceMap.get(key) || 0) + (Number(tx.amount) || 0));
+      });
+
+      let modeLabel = 'Tx Volume';
+      if (sliceMap.size === 0 && state.accounts.length > 0) {
+        modeLabel = 'Wallet Mix';
+        state.accounts.forEach(acc => {
+          sliceMap.set(acc.alias, (sliceMap.get(acc.alias) || 0) + Math.max(0, Number(acc.balance) || 0));
+        });
+      }
+
+      const items = Array.from(sliceMap.entries())
+        .map(([label, value]) => ({ label, value }))
+        .filter(item => item.value > 0)
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 5);
+
+      const total = items.reduce((s, x) => s + x.value, 0);
+
+      if (!items.length || total <= 0) {
+        return `
+          <div class="w-full h-48 flex flex-col items-center justify-center text-center bg-gray-50/70 rounded border border-dashed border-gray-200 p-4">
+            <div class="text-xs font-bold text-gray-600">No Allocation Data Yet</div>
+            <div class="text-[11px] text-gray-400 mt-1 max-w-xs">
+              Fund an account or initiate a payment to view channel and liquidity share breakdown.
+            </div>
+          </div>
+        `;
+      }
+
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+      let cumulativePercent = 0;
+
+      const segments = items.map((item, idx) => {
+        const pct = item.value / total;
+        const dashArray = `${(pct * circumference).toFixed(2)} ${circumference.toFixed(2)}`;
+        const dashOffset = (-cumulativePercent * circumference).toFixed(2);
+        cumulativePercent += pct;
+        const color = palette[idx % palette.length];
+        return `
+          <circle
+            cx="70"
+            cy="70"
+            r="${radius}"
+            fill="transparent"
+            stroke="${color}"
+            stroke-width="18"
+            stroke-dasharray="${dashArray}"
+            stroke-dashoffset="${dashOffset}"
+            transform="rotate(-90 70 70)"
+          >
+            <title>${item.label}: ${formatCurrency(item.value)} (${(pct * 100).toFixed(1)}%)</title>
+          </circle>
+        `;
+      }).join('');
+
+      const legend = items.map((item, idx) => {
+        const pct = ((item.value / total) * 100).toFixed(1);
+        const color = palette[idx % palette.length];
+        return `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color}"></span>
+              <span class="truncate font-semibold text-gray-800">${item.label}</span>
+            </div>
+            <span class="font-bold text-gray-600 shrink-0">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="w-full flex flex-col sm:flex-row items-center gap-4">
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 140 140" class="w-36 h-36">
+              <circle cx="70" cy="70" r="${radius}" fill="transparent" stroke="#F1F5F9" stroke-width="18" />
+              ${segments}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400">${modeLabel}</span>
+              <span class="text-xs font-bold text-gray-900 mt-0.5">${items.length} ${items.length === 1 ? 'Item' : 'Items'}</span>
+            </div>
+          </div>
+          <div class="flex-1 w-full space-y-2">
+            ${legend}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboardLiquidityLineSvg() {
+      const chronological = [...state.ledgerEntries].reverse().slice(-12);
+      if (chronological.length < 2) {
+        return `
+          <div class="h-32 flex flex-col items-center justify-center text-center bg-gray-50/70 rounded border border-dashed border-gray-200 p-3">
+            <div class="text-xs font-bold text-gray-600">Insufficient Ledger Points for Trajectory Curve</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">Record at least 2 ledger postings (deposits, transfers, or approved payments) to plot the running balance curve.</div>
+          </div>
+        `;
+      }
+
+      const values = chronological.map(e => Number(e.runningBalance) || 0);
+      const maxVal = Math.max(1, ...values);
+      const minVal = Math.min(0, ...values);
+      const span = Math.max(1, maxVal - minVal);
+
+      const svgW = 860;
+      const svgH = 145;
+      const padL = 62;
+      const padR = 24;
+      const padT = 16;
+      const padB = 24;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+
+      const coords = chronological.map((entry, idx) => {
+        const x = padL + (idx / (chronological.length - 1)) * plotW;
+        const y = padT + plotH - (((Number(entry.runningBalance) || 0) - minVal) / span) * plotH;
+        return { x, y, entry };
+      });
+
+      const polylinePoints = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const areaPoints = `${padL},${padT + plotH} ${polylinePoints} ${(padL + plotW).toFixed(1)},${padT + plotH}`;
+
+      const dots = coords.map(c => `
+        <g>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.5">
+            <title>${c.entry.date} • ${c.entry.ref}: ${formatCurrency(c.entry.runningBalance)}</title>
+          </circle>
+          <text x="${c.x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#6B7280" font-size="8.5" font-weight="bold">${(c.entry.date || '').slice(5, 10)}</text>
+        </g>
+      `).join('');
+
+      return `
+        <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-36 overflow-visible">
+          <defs>
+            <linearGradient id="acaciAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0052CC" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#0052CC" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${svgW - padR}" y2="${padT}" stroke="#E5E7EB" stroke-dasharray="3 3" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="#9CA3AF" stroke-width="1.2" />
+          <text x="${padL - 6}" y="${padT + 3}" text-anchor="end" fill="#6B7280" font-size="9" font-weight="bold">${(maxVal / 1000).toFixed(0)}K</text>
+          <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" fill="#6B7280" font-size="9" font-weight="bold">${(minVal / 1000).toFixed(0)}K</text>
+          <polygon points="${areaPoints}" fill="url(#acaciAreaGrad)" />
+          <polyline fill="none" stroke="#0052CC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    // =======================================================================
+    // CORE WORKFLOW ROUTER & BANKING LEDGER HELPERS
+    // =======================================================================
+    function accountOptionsHtml() {
+      if (!state.accounts.length) {
+        return `<option value="">-- Open a Corporate Account first --</option>`;
+      }
+      return state.accounts.map(a => {
+        const frozenTag = (a.status || 'Active') === 'Frozen' ? ' [FROZEN]' : '';
+        return `<option value="${a.number}">${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}${frozenTag}</option>`;
+      }).join('');
+    }
+
+    function postLedgerEntry({ accountNumber, entryType, amount, ref, narration }) {
+      const acc = state.accounts.find(a => a.number === accountNumber);
+      if (!acc) return;
+      const numericAmt = Number(amount) || 0;
+      if (entryType === 'CREDIT') {
+        acc.balance = (Number(acc.balance) || 0) + numericAmt;
+      } else {
+        acc.balance = Math.max(0, (Number(acc.balance) || 0) - numericAmt);
+      }
+      state.ledgerEntries.unshift({
+        id: 'LED' + Date.now() + Math.floor(Math.random() * 100),
+        date: getFormattedNow(),
+        accountNumber: acc.number,
+        accountAlias: acc.alias,
+        entryType,
+        amount: numericAmt,
+        runningBalance: acc.balance,
+        ref,
+        narration
+      });
+    }
+
+    function validateAccountForDebit(accountNumber, amount) {
+      if (!accountNumber) {
+        return { ok: false, message: 'Please open and select an active debit account first.' };
+      }
+      const acc = state.accounts.find(a => a.number === accountNumber);
+      if (!acc) {
+        return { ok: false, message: 'Selected debit account was not found.' };
+      }
+      if ((acc.status || 'Active') === 'Frozen') {
+        return { ok: false, message: `Account "${acc.alias}" is FROZEN. Unfreeze it to transact.` };
+      }
+      const numericAmt = Number(amount) || 0;
+      if (numericAmt <= 0) {
+        return { ok: false, message: 'Amount must be greater than zero.' };
+      }
+      if (numericAmt > (Number(acc.balance) || 0)) {
+        return { ok: false, message: `Insufficient balance in "${acc.alias}" (${formatCurrency(acc.balance)} available).` };
+      }
+      const dailyLimit = Number(acc.dailyLimit) || 0;
+      if (dailyLimit > 0) {
+        const todayStr = getFormattedNow().slice(0, 10);
+        const spentToday = state.ledgerEntries
+          .filter(e => e.accountNumber === accountNumber && e.entryType === 'DEBIT' && (e.date || '').startsWith(todayStr))
+          .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+        if (spentToday + numericAmt > dailyLimit) {
+          return { ok: false, message: `Daily debit limit of ${formatCurrency(dailyLimit)} exceeded for "${acc.alias}".` };
+        }
+      }
+      return { ok: true, account: acc };
+    }
+
+    function openWorkflow(workflowName) {
+      state.activeWorkflow = workflowName;
+      document.getElementById('payments-mega-menu').classList.add('hidden');
+      document.getElementById('workflow-workspace').classList.remove('hidden');
+      document.getElementById('workspace-title').textContent = workflowName;
+      document.getElementById('workspace-meta').textContent = `ACACI PAY • ${workflowName}`;
+      document.getElementById('breadcrumb-trail').textContent = `${state.activeSection} / ${workflowName}`;
+
+      const container = document.getElementById('workspace-content');
+      switch (workflowName) {
+        case 'Account Alias Name':
+          container.innerHTML = renderAccountsView();
+          break;
+        case 'Beneficiary':
+          container.innerHTML = renderBeneficiariesView();
+          break;
+        case 'Beneficiary Upload':
+          container.innerHTML = renderBeneficiaryUploadView();
+          break;
+        case 'Bank Details':
+          container.innerHTML = renderBankDetailsView();
+          break;
+        case 'Authorization Dashboard':
+          container.innerHTML = renderAuthorizationDashboard();
+          break;
+        case 'Mobile Payment':
+          container.innerHTML = renderMobilePaymentForm();
+          break;
+        case 'Own Account Transfer':
+          container.innerHTML = renderOwnAccountTransferForm();
+          break;
+        case 'Single Payment Request':
+          container.innerHTML = renderSinglePaymentForm();
+          break;
+        case 'Bulk Payment Request':
+          container.innerHTML = renderBulkPaymentForm();
+          break;
+        case 'Cancel Payment Request':
+          container.innerHTML = renderCancelPaymentView();
+          break;
+        case 'Send to Bank':
+          container.innerHTML = renderSendToBankView();
+          break;
+        case 'SI Management':
+          container.innerHTML = renderSIManagementView();
+          break;
+        case 'Template Management':
+          container.innerHTML = renderTemplatesView();
+          break;
+        case 'Transaction Query':
+          container.innerHTML = renderTransactionQueryView();
+          break;
+        case 'Query Builder':
+          container.innerHTML = renderQueryBuilderView();
+          break;
+        case 'Bill Payment Request':
+          container.innerHTML = renderBillPaymentForm();
+          break;
+        case 'Bill Payment History':
+          container.innerHTML = renderBillHistoryView();
+          break;
+        case 'Tax Payment Request':
+          container.innerHTML = renderTaxPaymentForm();
+          break;
+        case 'Credit Card Payment':
+          container.innerHTML = renderCreditCardPaymentForm();
+          break;
+        default:
+          container.innerHTML = `<div class="text-xs text-gray-500">Module "${workflowName}" loaded.</div>`;
+      }
+
+      if (window.innerWidth < 768) {
+        document.getElementById('left-sidebar')?.classList.add('hidden');
+      }
+    }
+
+    function renderAccountsView() {
+      const totalWallet = state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+      const acctSelectOptions = state.accounts.length
+        ? state.accounts.map(a => `<option value="${a.number}">${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}</option>`).join('')
+        : `<option value="">-- Open an account first --</option>`;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Combined ACACI PAY Wallet Balance</div>
+              <div class="text-xl font-bold text-gray-900 mt-0.5">${formatCurrency(totalWallet)}</div>
+            </div>
+            <div class="text-xs text-gray-600">
+              Active Corporate Accounts: <strong>${state.accounts.length}</strong> • Ledger Entries: <strong>${state.ledgerEntries.length}</strong>
+            </div>
+          </div>
+
+          <!-- 1. Open New Corporate Account -->
+          <form onsubmit="addCorporateAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">1. Open Corporate Account / Sub-Wallet</div>
+            <div class="grid grid-cols-1 sm:grid-cols-6 gap-3">
+              <input id="acc-alias" type="text" required placeholder="Account Alias (e.g. Main Operations)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              <input id="acc-number" type="text" required placeholder="Account Number (e.g. 0110092831)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              <select id="acc-currency" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="KES">KES (Kenyan Shilling)</option>
+                <option value="USD">USD (US Dollar)</option>
+                <option value="EUR">EUR (Euro)</option>
+                <option value="GBP">GBP (British Pound)</option>
+              </select>
+              <select id="acc-type" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="Current Account">Current Account</option>
+                <option value="Treasury Wallet">Treasury Wallet</option>
+                <option value="Payroll Account">Payroll Account</option>
+                <option value="Escrow / Collection">Escrow / Collection</option>
+              </select>
+              <input id="acc-balance" type="number" step="0.01" min="0" placeholder="Opening Balance" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              <input id="acc-limit" type="number" step="0.01" min="0" placeholder="Daily Limit (0=None)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            </div>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+              + Open Account
+            </button>
+          </form>
+
+          <!-- 2. Instant Wallet Deposit & Cash-Out -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onsubmit="topUpWalletAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Instant Wallet Top-Up / Deposit</div>
+              <select id="topup-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                ${acctSelectOptions}
+              </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <select id="topup-source" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="M-Pesa STK / Till Deposit">M-Pesa STK / Till Deposit</option>
+                  <option value="RTGS / SWIFT Inbound">RTGS / SWIFT Inbound</option>
+                  <option value="Card Instant Top-Up">Card Instant Top-Up</option>
+                  <option value="Cash / Cheque Deposit">Cash / Cheque Deposit</option>
+                </select>
+                <input id="topup-amount" type="number" step="0.01" min="1" required placeholder="Deposit Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              </div>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                + Deposit Funds
+              </button>
+            </form>
+
+            <form onsubmit="withdrawFromWalletAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-800">3. Instant Wallet Cash-Out / Withdraw</div>
+              <select id="wd-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                ${acctSelectOptions}
+              </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="wd-dest" type="text" required placeholder="M-Pesa # or External Bank Acct" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                <input id="wd-amount" type="number" step="0.01" min="1" required placeholder="Withdraw Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              </div>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
+                Withdraw Now
+              </button>
+            </form>
+          </div>
+
+          <!-- 4. Active Corporate Accounts Table -->
+          <div class="overflow-x-auto border border-gray-200 rounded">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
+                <tr>
+                  <th class="py-2.5 px-3 border-b">Account Alias</th>
+                  <th class="py-2.5 px-3 border-b">Account Number</th>
+                  <th class="py-2.5 px-3 border-b">Type</th>
+                  <th class="py-2.5 px-3 border-b text-right">Daily Limit</th>
+                  <th class="py-2.5 px-3 border-b text-right">Available Balance</th>
+                  <th class="py-2.5 px-3 border-b">Status</th>
+                  <th class="py-2.5 px-3 border-b text-center">Controls</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${state.accounts.length ? state.accounts.map((a, idx) => {
+                  const isFrozen = (a.status || 'Active') === 'Frozen';
+                  return `
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2.5 px-3 font-bold text-gray-900">${a.alias}</td>
+                      <td class="py-2.5 px-3 font-mono">${a.number}</td>
+                      <td class="py-2.5 px-3">${a.type || 'Current Account'}</td>
+                      <td class="py-2.5 px-3 text-right">${Number(a.dailyLimit) > 0 ? formatCurrency(a.dailyLimit) : 'Unlimited'}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(a.balance, a.currency || 'KES')}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isFrozen ? 'bg-red-50 text-[#D90036]' : 'bg-[#EBF3FF] text-[#0052CC]'}">${a.status || 'Active'}</span>
+                      </td>
+                      <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+                        <button onclick="toggleAccountFreeze(${idx})" class="px-2 py-1 text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 rounded cursor-pointer">
+                          ${isFrozen ? 'Unfreeze' : 'Freeze'}
+                        </button>
+                        <button onclick="deleteCorporateAccount(${idx})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr><td colspan="7" class="py-6 text-center text-gray-400">No corporate accounts opened yet. Create your first account above.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 5. Real-Time Double-Entry Ledger Statement -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Real-Time Account Ledger Statement</h3>
+            <div class="overflow-x-auto border border-gray-200 rounded">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-gray-100 text-gray-700 uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2 px-3 border-b">Date</th>
+                    <th class="py-2 px-3 border-b">Ref #</th>
+                    <th class="py-2 px-3 border-b">Account</th>
+                    <th class="py-2 px-3 border-b">Narration</th>
+                    <th class="py-2 px-3 border-b text-right">Credit (+)</th>
+                    <th class="py-2 px-3 border-b text-right">Debit (-)</th>
+                    <th class="py-2 px-3 border-b text-right">Running Balance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  ${state.ledgerEntries.length ? state.ledgerEntries.slice(0, 25).map(le => `
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 whitespace-nowrap">${le.date}</td>
+                      <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${le.ref}</td>
+                      <td class="py-2 px-3">${le.accountAlias} (${le.accountNumber})</td>
+                      <td class="py-2 px-3">${le.narration}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${le.entryType === 'CREDIT' ? formatCurrency(le.amount) : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#D90036]">${le.entryType === 'DEBIT' ? formatCurrency(le.amount) : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-gray-900">${formatCurrency(le.runningBalance)}</td>
+                    </tr>
+                  `).join('') : `
+                    <tr><td colspan="7" class="py-5 text-center text-gray-400">No ledger postings recorded yet.</td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function addCorporateAccount(e) {
       e.preventDefault();
       const alias = document.getElementById('acc-alias').value.trim();
       const number = document.getElementById('acc-number').value.trim();
+      const currency = document.getElementById('acc-currency')?.value || 'KES';
       const balance = parseFloat(document.getElementById('acc-balance').value) || 0;
       const dailyLimit = parseFloat(document.getElementById('acc-limit').value) || 0;
       const type = document.getElementById('acc-type').value;
@@ -1795,7 +2576,7 @@
         return;
       }
 
-      const newAcc = { alias, number, balance: 0, currency: 'KES', type, status: 'Active', dailyLimit };
+      const newAcc = { alias, number, balance: 0, currency, type, status: 'Active', dailyLimit };
       state.accounts.push(newAcc);
       if (balance > 0) {
         postLedgerEntry({
@@ -1803,13 +2584,13 @@
           entryType: 'CREDIT',
           amount: balance,
           ref: generateRef('OPN'),
-          narration: `Opening Balance — ${alias}`
+          narration: `Opening Balance (${currency}) — ${alias}`
         });
       }
-      addNotification(`Account "${alias}" (${number}) opened with ${formatCurrency(balance)}.`);
+      addNotification(`Account "${alias}" (${number}) opened in ${currency} with ${formatCurrency(balance, currency)}.`);
       saveState();
       syncCounters();
-      showToast(`Account "${alias}" opened.`, 'success');
+      showToast(`Account "${alias}" (${currency}) opened.`, 'success');
       openWorkflow('Account Alias Name');
     }
 
@@ -2029,9 +2810,20 @@
 
     function renderBeneficiaryUploadView() {
       return `
-        <div class="space-y-4 max-w-2xl">
-          <h2 class="text-base font-bold text-gray-900">Bulk Beneficiary CSV Upload</h2>
-          <p class="text-xs text-gray-600">Paste comma-separated lines in the format: <code class="bg-gray-100 px-1.5 py-0.5 rounded">Beneficiary Name, Bank/Network, Account/Phone, Channel</code></p>
+        <div class="space-y-4 max-w-3xl">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Bulk Beneficiary CSV Upload</h2>
+              <p class="text-xs text-gray-600">Upload a <code class="bg-gray-100 px-1 py-0.5 rounded">.csv</code> file or paste lines: <code class="bg-gray-100 px-1.5 py-0.5 rounded">Beneficiary Name, Bank/Network, Account/Phone, Channel</code></p>
+            </div>
+            <button type="button" onclick="downloadBeneficiaryCsvTemplate()" class="px-3 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 rounded cursor-pointer">
+              Download CSV Template
+            </button>
+          </div>
+          <div class="p-3.5 bg-gray-50 border border-dashed border-gray-300 rounded flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-gray-700">Select CSV File from Device:</span>
+            <input type="file" accept=".csv,.txt" onchange="loadBeneficiaryCsvFile(event)" class="text-xs text-gray-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0052CC] file:text-white hover:file:bg-[#0041A3] cursor-pointer" />
+          </div>
           <textarea id="ben-csv-input" rows="5" placeholder="Acme Supplies Ltd, Equity Bank, 05501928374, EFT" class="w-full p-3 text-xs font-mono border border-gray-300 bg-white rounded"></textarea>
           <div class="flex gap-2">
             <button onclick="processBeneficiaryCsv()" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
@@ -2040,6 +2832,30 @@
           </div>
         </div>
       `;
+    }
+
+    function downloadBeneficiaryCsvTemplate() {
+      const sample = 'Beneficiary Name,Bank or Network,Account or Mobile,Channel\n';
+      const blob = new Blob([sample], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'acaci_pay_beneficiary_template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function loadBeneficiaryCsvFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const text = String(ev.target?.result || '');
+        const lines = text.split(/\r?\n/).filter(l => l.trim() && !l.toLowerCase().startsWith('beneficiary name'));
+        document.getElementById('ben-csv-input').value = lines.join('\n');
+        showToast(`Loaded ${lines.length} row(s) from ${file.name}.`, 'info');
+      };
+      reader.readAsText(file);
     }
 
     function processBeneficiaryCsv() {
@@ -2131,12 +2947,17 @@
           <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-gray-50 border border-gray-200 rounded">
             <div>
               <h2 class="text-base font-bold text-gray-900">Payment Authorization Queue (Maker-Checker & OTP)</h2>
-              <p class="text-xs text-gray-500">Enter the authorization token below to approve pending items and post real-time ledger debits.</p>
+              <p class="text-xs text-gray-500">Enter the authorization token below to approve individual items or batch-authorize all queued requests.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-gray-700">Token: <span class="font-mono px-2 py-0.5 bg-[#EBF3FF] text-[#0052CC] rounded">${activeOtp}</span></span>
               <input id="checker-otp-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-32 px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
               <button type="button" onclick="refreshAuthorizationOtp()" class="px-2.5 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 rounded cursor-pointer">New OTP</button>
+              ${state.pendingApprovals.length > 1 ? `
+                <button type="button" onclick="batchApproveAllPending()" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                  Approve All (${state.pendingApprovals.length})
+                </button>
+              ` : ''}
             </div>
           </div>
 
@@ -2180,6 +3001,48 @@
           </div>
         </div>
       `;
+    }
+
+    function batchApproveAllPending() {
+      const enteredOtp = (document.getElementById('checker-otp-input')?.value || '').trim();
+      const expectedOtp = state.authOtpCode || generateAuthorizationOtp();
+      if (enteredOtp !== expectedOtp) {
+        showToast(`Invalid authorization OTP. Enter token ${expectedOtp} to batch approve.`, 'error');
+        return;
+      }
+      let settledCount = 0;
+      const remaining = [];
+      for (const item of state.pendingApprovals) {
+        const check = validateAccountForDebit(item.sourceAccount, item.amount);
+        if (!check.ok) {
+          remaining.push(item);
+          continue;
+        }
+        postLedgerEntry({
+          accountNumber: item.sourceAccount,
+          entryType: 'DEBIT',
+          amount: item.amount,
+          ref: item.ref,
+          narration: `${item.type} — ${item.beneficiary} (${item.narration || ''})`
+        });
+        item.status = 'Authorized & Settled';
+        const txRecord = state.transactions.find(t => t.ref === item.ref);
+        if (txRecord) txRecord.status = 'Authorized & Settled';
+        const billRec = state.billHistory.find(b => b.ref === item.ref);
+        if (billRec) billRec.status = 'Paid';
+        settledCount++;
+      }
+      state.pendingApprovals = remaining;
+      generateAuthorizationOtp();
+      if (settledCount > 0) {
+        addNotification(`Batch authorized ${settledCount} payment(s) and posted to ledger.`);
+        showToast(`Batch approved ${settledCount} payment(s).`, 'success');
+      } else {
+        showToast('No queued items could be approved due to account balance or limit checks.', 'error');
+      }
+      saveState();
+      syncCounters();
+      openWorkflow('Authorization Dashboard');
     }
 
     function generateAuthorizationOtp() {
@@ -2458,7 +3321,10 @@
     function renderOwnAccountTransferForm() {
       return `
         <form onsubmit="submitOwnTransfer(event)" class="max-w-2xl space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Own Account Transfer (Instant Internal Book)</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-gray-900">Own Account Transfer & Multi-Currency FX</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Auto FX Conversion Enabled</span>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">From Account *</label>
@@ -2475,13 +3341,16 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Debit Amount (Source Currency) *</label>
               <input id="oat-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">Remarks *</label>
-              <input id="oat-remarks" type="text" required placeholder="e.g. Treasury Sweep" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <input id="oat-remarks" type="text" required placeholder="e.g. Treasury FX Sweep" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
+          </div>
+          <div class="p-3 bg-gray-50 border border-gray-200 rounded text-[11px] text-gray-600">
+            <strong>Indicative Treasury FX Rates (vs KES):</strong> 1 USD = 129.50 KES • 1 EUR = 140.20 KES • 1 GBP = 164.80 KES
           </div>
           <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
             Transfer Now
@@ -2516,6 +3385,13 @@
         return;
       }
 
+      const fxToKes = { KES: 1, USD: 129.5, EUR: 140.2, GBP: 164.8 };
+      const fromCurr = check.account.currency || 'KES';
+      const toCurr = toAcc.currency || 'KES';
+      const kesEquivalent = amount * (fxToKes[fromCurr] || 1);
+      const creditedAmount = Number((kesEquivalent / (fxToKes[toCurr] || 1)).toFixed(2));
+      const fxNote = fromCurr !== toCurr ? ` [FX ${fromCurr}->${toCurr}: ${formatCurrency(creditedAmount, toCurr)}]` : '';
+
       const ref = generateRef('OAT');
       const nowStr = getFormattedNow();
 
@@ -2524,35 +3400,35 @@
         entryType: 'DEBIT',
         amount,
         ref,
-        narration: `Transfer to ${toAcc.alias} (${toNum}) — ${narration}`
+        narration: `Transfer to ${toAcc.alias} (${toNum}) — ${narration}${fxNote}`
       });
       postLedgerEntry({
         accountNumber: toNum,
         entryType: 'CREDIT',
-        amount,
+        amount: creditedAmount,
         ref,
-        narration: `Transfer from ${check.account.alias} (${fromNum}) — ${narration}`
+        narration: `Transfer from ${check.account.alias} (${fromNum}) — ${narration}${fxNote}`
       });
 
       state.transactions.unshift({
         ref,
         date: nowStr,
         type: 'Own Account Transfer',
-        channel: 'Internal Book',
+        channel: fromCurr !== toCurr ? `FX Book (${fromCurr}→${toCurr})` : 'Internal Book',
         sourceAccount: fromNum,
         beneficiary: toAcc.alias,
         beneficiaryAcc: toNum,
         amount,
-        currency: 'KES',
-        narration,
+        currency: fromCurr,
+        narration: `${narration}${fxNote}`,
         maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
         status: 'Authorized & Settled'
       });
 
-      addNotification(`Own account transfer ${ref} (${formatCurrency(amount)}) posted to both ledgers.`);
+      addNotification(`Own account transfer ${ref} (${formatCurrency(amount, fromCurr)}) posted${fxNote}.`);
       saveState();
       syncCounters();
-      showToast(`Transfer ${ref} completed.`, 'success');
+      showToast(`Transfer ${ref} completed${fxNote}.`, 'success');
       openWorkflow('Transaction Query');
     }
 
@@ -2742,8 +3618,12 @@
       const ready = state.transactions.filter(t => t.status === 'Authorized & Settled');
       return `
         <div class="space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Send to Bank — Clearing Dispatch Log</h2>
-          <p class="text-xs text-gray-500">Authorized payments dispatched to clearing rails.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Send to Bank — Clearing & SWIFT / RTGS Dispatch</h2>
+              <p class="text-xs text-gray-500">Transmit authorized payments to interbank clearing rails and generate bank acknowledgement receipts.</p>
+            </div>
+          </div>
           <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
@@ -2753,6 +3633,7 @@
                   <th class="py-2.5 px-3 border-b">Beneficiary</th>
                   <th class="py-2.5 px-3 border-b text-right">Amount</th>
                   <th class="py-2.5 px-3 border-b">Dispatch Status</th>
+                  <th class="py-2.5 px-3 border-b text-center">Clearing Action</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
@@ -2761,17 +3642,38 @@
                     <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
                     <td class="py-2.5 px-3">${t.channel}</td>
                     <td class="py-2.5 px-3">${t.beneficiary}</td>
-                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount)}</td>
-                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">Dispatched</span></td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount, t.currency)}</td>
+                    <td class="py-2.5 px-3">
+                      <span class="px-2 py-0.5 text-[10px] font-bold rounded ${t.bankAck ? 'bg-[#EBF3FF] text-[#0052CC]' : 'bg-gray-100 text-gray-800'}">
+                        ${t.bankAck ? `Settled (${t.bankAck})` : 'Ready for Clearing'}
+                      </span>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                      ${t.bankAck
+                        ? `<button onclick="openReceiptModal('${t.ref}')" class="px-2.5 py-1 text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 rounded cursor-pointer">Advice</button>`
+                        : `<button onclick="transmitToClearing('${t.ref}')" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">Transmit Now</button>`
+                      }
+                    </td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No authorized payments dispatched yet.</td></tr>
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No authorized payments awaiting bank transmission.</td></tr>
                 `}
               </tbody>
             </table>
           </div>
         </div>
       `;
+    }
+
+    function transmitToClearing(ref) {
+      const tx = state.transactions.find(t => t.ref === ref);
+      if (!tx) return;
+      tx.bankAck = 'ACK-' + Math.floor(100000 + Math.random() * 900000);
+      addNotification(`Payment ${ref} transmitted to clearing rail (${tx.bankAck}).`);
+      saveState();
+      syncCounters();
+      showToast(`Transmitted ${ref} — Clearing Ack ${tx.bankAck}.`, 'success');
+      openWorkflow('Send to Bank');
     }
 
     function renderSIManagementView() {
@@ -2891,10 +3793,14 @@
     function renderTemplatesView() {
       return `
         <div class="space-y-5">
-          <h2 class="text-base font-bold text-gray-900">Payment Template Management</h2>
-          <form onsubmit="addPaymentTemplate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Payment Template Management</h2>
+            <p class="text-xs text-gray-500">Save recurring payment templates and launch instant payment requests in one click.</p>
+          </div>
+          <form onsubmit="addPaymentTemplate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
             <input id="tpl-name" type="text" required placeholder="Template Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <input id="tpl-ben" type="text" required placeholder="Default Payee" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="tpl-acc" type="text" required placeholder="Payee Account / Phone" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <input id="tpl-amt" type="number" step="0.01" min="1" required placeholder="Default Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <button type="submit" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Save Template</button>
           </form>
@@ -2904,18 +3810,25 @@
                 <tr>
                   <th class="py-2.5 px-3 border-b">Template</th>
                   <th class="py-2.5 px-3 border-b">Payee</th>
+                  <th class="py-2.5 px-3 border-b">Account / Number</th>
                   <th class="py-2.5 px-3 border-b text-right">Amount</th>
+                  <th class="py-2.5 px-3 border-b text-center">Action</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
-                ${state.templates.length ? state.templates.map(t => `
+                ${state.templates.length ? state.templates.map((t, idx) => `
                   <tr>
                     <td class="py-2.5 px-3 font-bold">${t.name}</td>
                     <td class="py-2.5 px-3">${t.beneficiary}</td>
+                    <td class="py-2.5 px-3 font-mono">${t.account || '-'}</td>
                     <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount)}</td>
+                    <td class="py-2.5 px-3 text-center space-x-1">
+                      <button onclick="executePaymentTemplate(${idx})" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">Use Template</button>
+                      <button onclick="deletePaymentTemplate(${idx})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">Delete</button>
+                    </td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="3" class="py-6 text-center text-gray-400">No payment templates saved yet.</td></tr>
+                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No payment templates saved yet.</td></tr>
                 `}
               </tbody>
             </table>
@@ -2928,10 +3841,56 @@
       e.preventDefault();
       const name = document.getElementById('tpl-name').value.trim();
       const beneficiary = document.getElementById('tpl-ben').value.trim();
+      const account = document.getElementById('tpl-acc').value.trim();
       const amount = parseFloat(document.getElementById('tpl-amt').value);
-      state.templates.push({ name, beneficiary, amount });
+      state.templates.push({ name, beneficiary, account, amount });
       saveState();
       showToast(`Template "${name}" saved.`, 'success');
+      openWorkflow('Template Management');
+    }
+
+    function executePaymentTemplate(idx) {
+      const tpl = state.templates[idx];
+      if (!tpl) return;
+      const defaultAcc = state.accounts.find(a => (a.status || 'Active') !== 'Frozen');
+      if (!defaultAcc) {
+        showToast('Open an active corporate account first before executing a template.', 'error');
+        return;
+      }
+      const check = validateAccountForDebit(defaultAcc.number, tpl.amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+      const ref = generateRef('TPL');
+      const nowStr = getFormattedNow();
+      if (!state.authOtpCode) generateAuthorizationOtp();
+      const tx = {
+        ref,
+        date: nowStr,
+        type: 'Template Payment',
+        channel: 'EFT / Template',
+        sourceAccount: defaultAcc.number,
+        beneficiary: tpl.beneficiary,
+        beneficiaryAcc: tpl.account || '',
+        amount: tpl.amount,
+        currency: defaultAcc.currency || 'KES',
+        narration: `Template: ${tpl.name}`,
+        maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
+        status: 'Pending Authorization'
+      };
+      state.pendingApprovals.unshift(tx);
+      state.transactions.unshift(tx);
+      addNotification(`Template payment ${ref} (${tpl.name}) queued for authorization.`);
+      saveState();
+      syncCounters();
+      showToast(`Queued ${ref} from template "${tpl.name}".`, 'success');
+      openWorkflow('Authorization Dashboard');
+    }
+
+    function deletePaymentTemplate(idx) {
+      state.templates.splice(idx, 1);
+      saveState();
       openWorkflow('Template Management');
     }
 
