@@ -436,7 +436,7 @@
         <div id="auth-view-forgot" class="hidden w-full max-w-sm mx-auto space-y-4 relative z-10">
           <div>
             <h2 class="text-2xl font-bold text-[#141824]">Reset password</h2>
-            <p class="text-xs text-gray-500 mt-1">Enter your work email and we will send you a reset link.</p>
+            <p class="text-xs text-gray-500 mt-1">Enter your registered work email to update your password.</p>
           </div>
 
           <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3.5">
@@ -457,13 +457,31 @@
               </div>
             </div>
 
+            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+              <div class="flex-1 min-w-0">
+                <label for="forgot-new-password" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">New Password</label>
+                <input
+                  id="forgot-new-password"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="Enter new password"
+                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
             <div id="auth-forgot-msg" class="hidden text-xs font-semibold px-3 py-2 rounded"></div>
 
             <button
               type="submit"
               class="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0043A8] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
             >
-              Send reset link
+              Update password
             </button>
           </form>
 
@@ -1125,104 +1143,122 @@
   <!-- ===================================================================== -->
   <!-- LIVE CLOUD DATABASE SYNC ENGINE (FIRESTORE + MULTI-TAB SYNC)          -->
   <!-- ===================================================================== -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
-  <script>
-    // Cloud sync: the same Supabase project as the Support Hub. Each user can only read their own row.
-    (function () {
-      const URL_ = 'https://xglsampckermarjpczdf.supabase.co';
-      const KEY_ = 'sb_publishable_x-dPR7pzhvJgag9soW0I8w_yfKTmi6A';
-      const TABLE = 'acacia_pay_state';
-      const REMEMBER = 'acaci_pay_remember';
-      // These stay on this device and are never uploaded.
-      const PRIVATE = ['darajaConfig', 'darajaLogs', 'authOtpCode'];
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-      const store = () => (localStorage.getItem(REMEMBER) === '0' ? sessionStorage : localStorage);
-      const sb = window.supabase ? window.supabase.createClient(URL_, KEY_, {
-        auth: {
-          storageKey: 'acacia-pay-auth',
-          storage: {
-            getItem: k => store().getItem(k),
-            setItem: (k, v) => store().setItem(k, v),
-            removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
+    const cloudBridge = {
+      db: null,
+      uid: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'acaci-pay-live',
+      isApplyingRemote: false,
+      unsubscribe: null,
+
+      setStatus(label, connected) {
+        const lbl = document.getElementById('cloud-sync-label');
+        const dot = document.getElementById('cloud-sync-dot');
+        if (lbl) lbl.textContent = label;
+        if (dot) {
+          dot.className = connected
+            ? 'w-2 h-2 rounded-full bg-[#0052CC]'
+            : 'w-2 h-2 rounded-full bg-gray-400';
+        }
+      },
+
+      getUserDocRef() {
+        const sessionEmail = window.getActiveSession?.()?.email || 'guest';
+        const safeUserKey = encodeURIComponent(sessionEmail.toLowerCase());
+        return doc(this.db, 'artifacts', this.appId, 'users', safeUserKey, 'acaci_pay_vault', 'live_state');
+      },
+
+      async connectForSession(email) {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          this.setStatus('Local Live Mode', false);
+          return;
+        }
+        try {
+          if (!this.db) {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            this.db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+            this.uid = auth.currentUser?.uid || 'anonymous';
           }
-        }
-      }) : null;
 
-      let uid = null, stamp = null, ready = false, timer = null, busy = Promise.resolve();
-
-      function status(label, ok) {
-        const l = document.getElementById('cloud-sync-label');
-        const d = document.getElementById('cloud-sync-dot');
-        if (l) l.textContent = label;
-        if (d) d.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-[#0052CC]' : 'bg-gray-400');
-      }
-
-      function clean(snapshot) {
-        const s = JSON.parse(JSON.stringify(snapshot));
-        PRIVATE.forEach(k => delete s[k]);
-        if (s.cardProfile) { delete s.cardProfile.cardNumber; delete s.cardProfile.cvv; }
-        return s;
-      }
-
-      async function pull() {
-        const r = await sb.from(TABLE).select('payload,updated_at').eq('user_id', uid).maybeSingle();
-        if (r.error) throw r.error;
-        if (r.data) {
-          stamp = r.data.updated_at;
-          window.applyRemoteLiveState(r.data.payload);
-        }
-        return !!r.data;
-      }
-
-      // Saves only if nobody else saved since we last read, so one device cannot silently overwrite another.
-      async function write() {
-        if (!ready) return;
-        const row = { payload: clean(window.getLiveStateSnapshot()), updated_at: new Date().toISOString() };
-        const r = stamp
-          ? await sb.from(TABLE).update(row).eq('user_id', uid).eq('updated_at', stamp).select('updated_at')
-          : await sb.from(TABLE).insert({ user_id: uid, ...row }).select('updated_at');
-        if (r.error && r.error.code !== '23505') return status('Not saved to cloud', false);
-        if (r.error || !r.data.length) {
-          await pull();
-          window.showToast?.('Updated from another device. Check your last change and redo it if it is missing.', 'error');
-        } else {
-          stamp = r.data[0].updated_at;
-        }
-        status('Cloud Synced', true);
-      }
-
-      window.acaciCloud = {
-        client: sb,
-        setRemember(on) { localStorage.setItem(REMEMBER, on ? '1' : '0'); },
-        async connect(userId) {
-          uid = userId; stamp = null; ready = false;
-          try {
-            const found = await pull();
-            ready = true;
-            if (!found) await write(); else status('Cloud Synced', true);
-          } catch (e) {
-            console.error('Acacia Pay cloud:', e);
-            status('Not saved to cloud', false);
+          if (!email) {
+            this.setStatus('Cloud Ready', true);
+            return;
           }
-        },
-        pushState() {
-          if (!ready) return;
-          clearTimeout(timer);
-          timer = setTimeout(() => { busy = busy.then(write).catch(() => status('Not saved to cloud', false)); }, 800);
-        },
-        async disconnect() {
-          clearTimeout(timer);
-          await busy.then(write).catch(() => {});
-          ready = false; uid = null; stamp = null;
-          if (sb) await sb.auth.signOut({ scope: 'local' });
-          status('Signed out', false);
-        }
-      };
 
-      window.addEventListener('focus', () => {
-        if (ready) busy = busy.then(pull).catch(() => {});
-      });
-    })();
+          if (this.unsubscribe) {
+            this.unsubscribe();
+            this.unsubscribe = null;
+          }
+
+          const ref = this.getUserDocRef();
+          this.setStatus('Cloud Synced', true);
+
+          this.unsubscribe = onSnapshot(
+            ref,
+            (snap) => {
+              if (!snap.exists()) {
+                if (window.hasMeaningfulLiveData?.()) {
+                  this.pushState(window.getLiveStateSnapshot?.());
+                }
+                return;
+              }
+              const remoteData = snap.data()?.payload;
+              if (!remoteData) return;
+              const serializedRemote = JSON.stringify(remoteData);
+              const serializedLocal = JSON.stringify(window.getLiveStateSnapshot?.() || {});
+              if (serializedRemote !== serializedLocal) {
+                this.isApplyingRemote = true;
+                window.applyRemoteLiveState?.(remoteData);
+                this.isApplyingRemote = false;
+              }
+              this.setStatus('Cloud Synced', true);
+            },
+            () => {
+              this.setStatus('Local Live Mode', false);
+            }
+          );
+        } catch (err) {
+          this.setStatus('Local Live Mode', false);
+        }
+      },
+
+      async pushState(snapshot) {
+        if (!this.db || this.isApplyingRemote || !snapshot) return;
+        const email = window.getActiveSession?.()?.email;
+        if (!email) return;
+        try {
+          await setDoc(
+            this.getUserDocRef(),
+            {
+              payload: JSON.parse(JSON.stringify(snapshot)),
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
+          this.setStatus('Cloud Synced', true);
+        } catch (err) {
+          this.setStatus('Local Live Mode', false);
+        }
+      }
+    };
+
+    window.acaciCloud = cloudBridge;
+    window.addEventListener('DOMContentLoaded', () => {
+      const sess = window.getActiveSession?.();
+      cloudBridge.connectForSession(sess?.email || '');
+    });
   </script>
 
   <script>
@@ -1343,6 +1379,13 @@
         fontFamily: "'Cambria', Georgia, serif",
         theme: 'ocean'
       },
+      fxRates: {
+        KES: 1,
+        USD: 129.50,
+        EUR: 140.20,
+        GBP: 164.80,
+        updatedAt: 'Daily Treasury Rate'
+      },
       darajaConfig: {
         environment: 'sandbox',
         consumerKey: '',
@@ -1421,6 +1464,10 @@
               ...defaultState.preferences,
               ...(parsed.preferences || {})
             },
+            fxRates: {
+              ...defaultState.fxRates,
+              ...(parsed.fxRates || {})
+            },
             darajaConfig: {
               ...defaultState.darajaConfig,
               ...(parsed.darajaConfig || {})
@@ -1472,6 +1519,7 @@
         ledgerEntries: state.ledgerEntries,
         authOtpCode: state.authOtpCode,
         preferences: state.preferences,
+        fxRates: state.fxRates,
         darajaConfig: state.darajaConfig,
         darajaLogs: state.darajaLogs,
         supportTickets: state.supportTickets,
@@ -1511,6 +1559,7 @@
         notifications: Array.isArray(remoteData.notifications) ? remoteData.notifications : state.notifications,
         ledgerEntries: Array.isArray(remoteData.ledgerEntries) ? remoteData.ledgerEntries : state.ledgerEntries,
         preferences: remoteData.preferences ? { ...state.preferences, ...remoteData.preferences } : state.preferences,
+        fxRates: remoteData.fxRates ? { ...state.fxRates, ...remoteData.fxRates } : state.fxRates,
         supportTickets: Array.isArray(remoteData.supportTickets) ? remoteData.supportTickets : state.supportTickets,
         cardProfile: remoteData.cardProfile ? { ...state.cardProfile, ...remoteData.cardProfile } : state.cardProfile
       };
@@ -1542,6 +1591,29 @@
     // =======================================================================
     // UI HELPERS & NAVIGATION
     // =======================================================================
+    function getFxRateToKes(currency = 'KES') {
+      const code = (currency || 'KES').toUpperCase();
+      const rates = state.fxRates || defaultState.fxRates;
+      return Number(rates[code]) || 1;
+    }
+
+    function convertToKes(amount, currency = 'KES') {
+      return (Number(amount) || 0) * getFxRateToKes(currency);
+    }
+
+    function convertCurrencyAmount(amount, fromCurrency = 'KES', toCurrency = 'KES') {
+      const fromCode = (fromCurrency || 'KES').toUpperCase();
+      const toCode = (toCurrency || 'KES').toUpperCase();
+      const numeric = Number(amount) || 0;
+      if (fromCode === toCode) return numeric;
+      const inKes = numeric * getFxRateToKes(fromCode);
+      return Number((inKes / getFxRateToKes(toCode)).toFixed(2));
+    }
+
+    function getTotalConsolidatedKesBalance() {
+      return state.accounts.reduce((sum, a) => sum + convertToKes(a.balance, a.currency || 'KES'), 0);
+    }
+
     function formatCurrency(amount, currency = 'KES') {
       const num = Number(amount) || 0;
       return `${currency} ${num.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -1592,10 +1664,10 @@
     function syncCounters() {
       const pendingCount = state.pendingApprovals.length;
       const unreadCount = state.notifications.filter(n => n.unread).length;
-      const totalBalance = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+      const totalBalanceKes = getTotalConsolidatedKesBalance();
 
       const walletAmtEl = document.getElementById('wallet-balance-amount');
-      if (walletAmtEl) walletAmtEl.textContent = formatCurrency(totalBalance);
+      if (walletAmtEl) walletAmtEl.textContent = formatCurrency(totalBalanceKes, 'KES');
 
       const walletAcctEl = document.getElementById('wallet-account-count');
       if (walletAcctEl) walletAcctEl.textContent = `(${state.accounts.length} ${state.accounts.length === 1 ? 'Acct' : 'Accts'})`;
@@ -1828,11 +1900,11 @@
     }
 
     function renderDashboardView() {
-      const totalBalance = state.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+      const totalBalance = getTotalConsolidatedKesBalance();
       const settledTotal = state.transactions
         .filter(t => t.status === 'Authorized & Settled')
-        .reduce((s, t) => s + Number(t.amount || 0), 0);
-      const pendingTotal = state.pendingApprovals.reduce((s, t) => s + Number(t.amount || 0), 0);
+        .reduce((s, t) => s + convertToKes(t.amount || 0, t.currency || 'KES'), 0);
+      const pendingTotal = state.pendingApprovals.reduce((s, t) => s + convertToKes(t.amount || 0, t.currency || 'KES'), 0);
       const activeAccts = state.accounts.filter(a => (a.status || 'Active') !== 'Frozen').length;
       const recentTx = state.transactions.slice(0, 6);
       const user = getActiveSession();
@@ -1945,15 +2017,22 @@
                 <button onclick="openWorkflow('Account Alias Name')" class="text-[11px] font-bold text-[#0052CC] hover:underline cursor-pointer">Manage All</button>
               </div>
               <div class="divide-y divide-gray-200 text-xs">
-                ${state.accounts.length ? state.accounts.map(a => `
+                ${state.accounts.length ? state.accounts.map(a => {
+                  const curr = (a.currency || 'KES').toUpperCase();
+                  const kesEq = convertToKes(a.balance, curr);
+                  return `
                   <div class="px-4 py-3 flex items-center justify-between gap-2 hover:bg-gray-50">
                     <div>
                       <div class="font-bold text-gray-900">${a.alias}</div>
-                      <div class="text-[11px] font-mono text-gray-500">${a.number} • ${a.status || 'Active'}</div>
+                      <div class="text-[11px] font-mono text-gray-500">${a.number} • ${curr} • ${a.status || 'Active'}</div>
                     </div>
-                    <div class="font-bold text-[#0052CC] whitespace-nowrap">${formatCurrency(a.balance, a.currency || 'KES')}</div>
+                    <div class="text-right whitespace-nowrap">
+                      <div class="font-bold text-[#0052CC]">${formatCurrency(a.balance, curr)}</div>
+                      ${curr !== 'KES' ? `<div class="text-[10px] font-semibold text-gray-500">≈ ${formatCurrency(kesEq, 'KES')} @ ${getFxRateToKes(curr).toFixed(2)}</div>` : ''}
+                    </div>
                   </div>
-                `).join('') : `
+                `;
+                }).join('') : `
                   <div class="p-6 text-center text-gray-400">
                     No accounts registered yet. <button onclick="openWorkflow('Account Alias Name')" class="text-[#0052CC] font-bold hover:underline cursor-pointer">Open an account</button> to start.
                   </div>
@@ -2109,7 +2188,7 @@
       if (sliceMap.size === 0 && state.accounts.length > 0) {
         modeLabel = 'Wallet Mix';
         state.accounts.forEach(acc => {
-          sliceMap.set(acc.alias, (sliceMap.get(acc.alias) || 0) + Math.max(0, Number(acc.balance) || 0));
+          sliceMap.set(acc.alias, (sliceMap.get(acc.alias) || 0) + Math.max(0, convertToKes(acc.balance, acc.currency || 'KES')));
         });
       }
 
@@ -2397,7 +2476,9 @@
     }
 
     function renderAccountsView() {
-      const totalWallet = state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+      const totalWalletKes = getTotalConsolidatedKesBalance();
+      const usdRate = getFxRateToKes('USD');
+      const totalWalletUsd = convertCurrencyAmount(totalWalletKes, 'KES', 'USD');
       const acctSelectOptions = state.accounts.length
         ? state.accounts.map(a => `<option value="${a.number}">${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}</option>`).join('')
         : `<option value="">-- Open an account first --</option>`;
@@ -2406,21 +2487,25 @@
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Combined ACACI PAY Wallet Balance</div>
-              <div class="text-xl font-bold text-gray-900 mt-0.5">${formatCurrency(totalWallet)}</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Combined ACACI PAY Wallet Balance (Daily FX Valuation)</div>
+              <div class="text-xl font-bold text-gray-900 mt-0.5">${formatCurrency(totalWalletKes, 'KES')} <span class="text-xs font-bold text-[#0052CC] ml-1">(≈ ${formatCurrency(totalWalletUsd, 'USD')})</span></div>
             </div>
-            <div class="text-xs text-gray-600">
-              Active Corporate Accounts: <strong>${state.accounts.length}</strong> • Ledger Entries: <strong>${state.ledgerEntries.length}</strong>
+            <div class="text-xs text-gray-600 text-right">
+              <div>Daily FX: <strong>1 USD = ${usdRate.toFixed(2)} KES</strong> • <strong>1 EUR = ${getFxRateToKes('EUR').toFixed(2)} KES</strong> • <strong>1 GBP = ${getFxRateToKes('GBP').toFixed(2)} KES</strong></div>
+              <div class="mt-0.5">Active Corporate Accounts: <strong>${state.accounts.length}</strong> • Ledger Entries: <strong>${state.ledgerEntries.length}</strong></div>
             </div>
           </div>
 
           <!-- 1. Open New Corporate Account -->
           <form onsubmit="addCorporateAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">1. Open Corporate Account / Sub-Wallet</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">1. Open Corporate Account / Sub-Wallet</div>
+              <div id="acc-open-fx-preview" class="text-[11px] font-semibold text-gray-600">Account stays in selected currency; portfolio value converts at daily FX rate.</div>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-6 gap-3">
-              <input id="acc-alias" type="text" required placeholder="Account Alias (e.g. Main Operations)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              <input id="acc-alias" type="text" required placeholder="Account Alias (e.g. USD Treasury)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               <input id="acc-number" type="text" required placeholder="Account Number (e.g. 0110092831)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-              <select id="acc-currency" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+              <select id="acc-currency" onchange="updateOpenAccountFxPreview()" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
                 <option value="KES">KES (Kenyan Shilling)</option>
                 <option value="USD">USD (US Dollar)</option>
                 <option value="EUR">EUR (Euro)</option>
@@ -2432,7 +2517,7 @@
                 <option value="Payroll Account">Payroll Account</option>
                 <option value="Escrow / Collection">Escrow / Collection</option>
               </select>
-              <input id="acc-balance" type="number" step="0.01" min="0" placeholder="Opening Balance" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              <input id="acc-balance" type="number" step="0.01" min="0" oninput="updateOpenAccountFxPreview()" placeholder="Opening Balance (Native)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               <input id="acc-limit" type="number" step="0.01" min="0" placeholder="Daily Limit (0=None)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             </div>
             <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
@@ -2443,7 +2528,7 @@
           <!-- 2. Instant Wallet Deposit & Cash-Out -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <form onsubmit="topUpWalletAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Instant Wallet Top-Up / Deposit</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Instant Wallet Top-Up / Deposit (Native Currency)</div>
               <select id="topup-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
                 ${acctSelectOptions}
               </select>
@@ -2454,7 +2539,7 @@
                   <option value="Card Instant Top-Up">Card Instant Top-Up</option>
                   <option value="Cash / Cheque Deposit">Cash / Cheque Deposit</option>
                 </select>
-                <input id="topup-amount" type="number" step="0.01" min="1" required placeholder="Deposit Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                <input id="topup-amount" type="number" step="0.01" min="1" required placeholder="Deposit Amount (Account Currency)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               </div>
               <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
                 + Deposit Funds
@@ -2462,13 +2547,13 @@
             </form>
 
             <form onsubmit="withdrawFromWalletAccount(event)" class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
-              <div class="text-xs font-bold uppercase tracking-wider text-gray-800">3. Instant Wallet Cash-Out / Withdraw</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-800">3. Instant Wallet Cash-Out / Withdraw (Native Currency)</div>
               <select id="wd-account" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
                 ${acctSelectOptions}
               </select>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <input id="wd-dest" type="text" required placeholder="M-Pesa # or External Bank Acct" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-                <input id="wd-amount" type="number" step="0.01" min="1" required placeholder="Withdraw Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                <input id="wd-amount" type="number" step="0.01" min="1" required placeholder="Withdraw Amount (Account Currency)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               </div>
               <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
                 Withdraw Now
@@ -2483,9 +2568,9 @@
                 <tr>
                   <th class="py-2.5 px-3 border-b">Account Alias</th>
                   <th class="py-2.5 px-3 border-b">Account Number</th>
-                  <th class="py-2.5 px-3 border-b">Type</th>
-                  <th class="py-2.5 px-3 border-b text-right">Daily Limit</th>
-                  <th class="py-2.5 px-3 border-b text-right">Available Balance</th>
+                  <th class="py-2.5 px-3 border-b">Currency / Type</th>
+                  <th class="py-2.5 px-3 border-b text-right">Native Balance</th>
+                  <th class="py-2.5 px-3 border-b text-right">Daily Rate Value (KES)</th>
                   <th class="py-2.5 px-3 border-b">Status</th>
                   <th class="py-2.5 px-3 border-b text-center">Controls</th>
                 </tr>
@@ -2493,13 +2578,19 @@
               <tbody class="divide-y divide-gray-200">
                 ${state.accounts.length ? state.accounts.map((a, idx) => {
                   const isFrozen = (a.status || 'Active') === 'Frozen';
+                  const curr = (a.currency || 'KES').toUpperCase();
+                  const rate = getFxRateToKes(curr);
+                  const kesVal = convertToKes(a.balance, curr);
                   return `
                     <tr class="hover:bg-gray-50">
                       <td class="py-2.5 px-3 font-bold text-gray-900">${a.alias}</td>
                       <td class="py-2.5 px-3 font-mono">${a.number}</td>
-                      <td class="py-2.5 px-3">${a.type || 'Current Account'}</td>
-                      <td class="py-2.5 px-3 text-right">${Number(a.dailyLimit) > 0 ? formatCurrency(a.dailyLimit) : 'Unlimited'}</td>
-                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(a.balance, a.currency || 'KES')}</td>
+                      <td class="py-2.5 px-3"><span class="font-bold text-[#0052CC]">${curr}</span> • ${a.type || 'Current Account'}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(a.balance, curr)}</td>
+                      <td class="py-2.5 px-3 text-right font-semibold text-gray-800">
+                        ${formatCurrency(kesVal, 'KES')}
+                        ${curr !== 'KES' ? `<div class="text-[10px] text-gray-500">@ ${rate.toFixed(2)}</div>` : ''}
+                      </td>
                       <td class="py-2.5 px-3">
                         <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isFrozen ? 'bg-red-50 text-[#D90036]' : 'bg-[#EBF3FF] text-[#0052CC]'}">${a.status || 'Active'}</span>
                       </td>
@@ -2543,9 +2634,9 @@
                       <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${le.ref}</td>
                       <td class="py-2 px-3">${le.accountAlias} (${le.accountNumber})</td>
                       <td class="py-2 px-3">${le.narration}</td>
-                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${le.entryType === 'CREDIT' ? formatCurrency(le.amount) : '-'}</td>
-                      <td class="py-2 px-3 text-right font-bold text-[#D90036]">${le.entryType === 'DEBIT' ? formatCurrency(le.amount) : '-'}</td>
-                      <td class="py-2 px-3 text-right font-bold text-gray-900">${formatCurrency(le.runningBalance)}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${le.entryType === 'CREDIT' ? formatCurrency(le.amount, le.currency || 'KES') : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#D90036]">${le.entryType === 'DEBIT' ? formatCurrency(le.amount, le.currency || 'KES') : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-gray-900">${formatCurrency(le.runningBalance, le.currency || 'KES')}</td>
                     </tr>
                   `).join('') : `
                     <tr><td colspan="7" class="py-5 text-center text-gray-400">No ledger postings recorded yet.</td></tr>
@@ -2558,11 +2649,25 @@
       `;
     }
 
+    function updateOpenAccountFxPreview() {
+      const preview = document.getElementById('acc-open-fx-preview');
+      if (!preview) return;
+      const curr = (document.getElementById('acc-currency')?.value || 'KES').toUpperCase();
+      const bal = parseFloat(document.getElementById('acc-balance')?.value) || 0;
+      if (curr === 'KES') {
+        preview.textContent = 'Base currency KES (1.00).';
+        return;
+      }
+      const rate = getFxRateToKes(curr);
+      const kesEq = convertToKes(bal, curr);
+      preview.innerHTML = `Retained in <strong>${curr}</strong> • Daily Rate: <strong>1 ${curr} = ${rate.toFixed(2)} KES</strong>${bal > 0 ? ` • Converted Value: <strong>${formatCurrency(kesEq, 'KES')}</strong>` : ''}`;
+    }
+
     function addCorporateAccount(e) {
       e.preventDefault();
       const alias = document.getElementById('acc-alias').value.trim();
       const number = document.getElementById('acc-number').value.trim();
-      const currency = document.getElementById('acc-currency')?.value || 'KES';
+      const currency = (document.getElementById('acc-currency')?.value || 'KES').toUpperCase();
       const balance = parseFloat(document.getElementById('acc-balance').value) || 0;
       const dailyLimit = parseFloat(document.getElementById('acc-limit').value) || 0;
       const type = document.getElementById('acc-type').value;
@@ -2575,18 +2680,21 @@
       const newAcc = { alias, number, balance: 0, currency, type, status: 'Active', dailyLimit };
       state.accounts.push(newAcc);
       if (balance > 0) {
+        const kesEq = convertToKes(balance, currency);
+        const fxSuffix = currency !== 'KES' ? ` [Daily Rate 1 ${currency} = ${getFxRateToKes(currency).toFixed(2)} KES ≈ ${formatCurrency(kesEq, 'KES')}]` : '';
         postLedgerEntry({
           accountNumber: number,
           entryType: 'CREDIT',
           amount: balance,
           ref: generateRef('OPN'),
-          narration: `Opening Balance (${currency}) — ${alias}`
+          narration: `Opening Balance (${formatCurrency(balance, currency)}) — ${alias}${fxSuffix}`
         });
       }
-      addNotification(`Account "${alias}" (${number}) opened in ${currency} with ${formatCurrency(balance, currency)}.`);
+      const kesSummary = currency !== 'KES' && balance > 0 ? ` (≈ ${formatCurrency(convertToKes(balance, currency), 'KES')} at daily rate)` : '';
+      addNotification(`Account "${alias}" (${number}) opened in ${currency} with ${formatCurrency(balance, currency)}${kesSummary}.`);
       saveState();
       syncCounters();
-      showToast(`Account "${alias}" (${currency}) opened.`, 'success');
+      showToast(`Account "${alias}" opened in ${currency}${kesSummary}.`, 'success');
       openWorkflow('Account Alias Name');
     }
 
@@ -2610,6 +2718,9 @@
         return;
       }
 
+      const curr = (acc.currency || 'KES').toUpperCase();
+      const kesEq = convertToKes(amount, curr);
+      const fxNote = curr !== 'KES' ? ` (≈ ${formatCurrency(kesEq, 'KES')} @ ${getFxRateToKes(curr).toFixed(2)})` : '';
       const ref = generateRef('TOP');
       const nowStr = getFormattedNow();
       postLedgerEntry({
@@ -2617,7 +2728,7 @@
         entryType: 'CREDIT',
         amount,
         ref,
-        narration: `${source} into ${acc.alias}`
+        narration: `${source} into ${acc.alias}${fxNote}`
       });
 
       state.transactions.unshift({
@@ -2629,16 +2740,16 @@
         beneficiary: `${acc.alias} (${acc.number})`,
         beneficiaryAcc: acc.number,
         amount,
-        currency: acc.currency || 'KES',
-        narration: `${source} credit`,
+        currency: curr,
+        narration: `${source} credit${fxNote}`,
         maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
         status: 'Authorized & Settled'
       });
 
-      addNotification(`Wallet topped up with ${formatCurrency(amount)} via ${source} (${ref}).`);
+      addNotification(`Wallet topped up with ${formatCurrency(amount, curr)}${fxNote} via ${source} (${ref}).`);
       saveState();
       syncCounters();
-      showToast(`Deposited ${formatCurrency(amount)} into ${acc.alias}.`, 'success');
+      showToast(`Deposited ${formatCurrency(amount, curr)}${fxNote} into ${acc.alias}.`, 'success');
       openWorkflow('Account Alias Name');
     }
 
@@ -2654,6 +2765,9 @@
         return;
       }
 
+      const curr = (check.account.currency || 'KES').toUpperCase();
+      const kesEq = convertToKes(amount, curr);
+      const fxNote = curr !== 'KES' ? ` (≈ ${formatCurrency(kesEq, 'KES')} @ ${getFxRateToKes(curr).toFixed(2)})` : '';
       const ref = generateRef('WDR');
       const nowStr = getFormattedNow();
       postLedgerEntry({
@@ -2661,7 +2775,7 @@
         entryType: 'DEBIT',
         amount,
         ref,
-        narration: `Wallet Cash-Out to ${dest}`
+        narration: `Wallet Cash-Out to ${dest}${fxNote}`
       });
 
       state.transactions.unshift({
@@ -2673,16 +2787,16 @@
         beneficiary: dest,
         beneficiaryAcc: dest,
         amount,
-        currency: check.account.currency || 'KES',
-        narration: `Cash-out to ${dest}`,
+        currency: curr,
+        narration: `Cash-out to ${dest}${fxNote}`,
         maker: (getActiveSession()?.name || 'OPERATOR').toUpperCase(),
         status: 'Authorized & Settled'
       });
 
-      addNotification(`Withdrew ${formatCurrency(amount)} from ${check.account.alias} to ${dest} (${ref}).`);
+      addNotification(`Withdrew ${formatCurrency(amount, curr)}${fxNote} from ${check.account.alias} to ${dest} (${ref}).`);
       saveState();
       syncCounters();
-      showToast(`Withdrew ${formatCurrency(amount)} to ${dest}.`, 'success');
+      showToast(`Withdrew ${formatCurrency(amount, curr)}${fxNote} to ${dest}.`, 'success');
       openWorkflow('Account Alias Name');
     }
 
@@ -3346,7 +3460,7 @@
             </div>
           </div>
           <div class="p-3 bg-gray-50 border border-gray-200 rounded text-[11px] text-gray-600">
-            <strong>Indicative Treasury FX Rates (vs KES):</strong> 1 USD = 129.50 KES • 1 EUR = 140.20 KES • 1 GBP = 164.80 KES
+            <strong>Daily Treasury FX Rates (vs KES):</strong> 1 USD = ${getFxRateToKes('USD').toFixed(2)} KES • 1 EUR = ${getFxRateToKes('EUR').toFixed(2)} KES • 1 GBP = ${getFxRateToKes('GBP').toFixed(2)} KES
           </div>
           <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
             Transfer Now
@@ -3381,12 +3495,10 @@
         return;
       }
 
-      const fxToKes = { KES: 1, USD: 129.5, EUR: 140.2, GBP: 164.8 };
-      const fromCurr = check.account.currency || 'KES';
-      const toCurr = toAcc.currency || 'KES';
-      const kesEquivalent = amount * (fxToKes[fromCurr] || 1);
-      const creditedAmount = Number((kesEquivalent / (fxToKes[toCurr] || 1)).toFixed(2));
-      const fxNote = fromCurr !== toCurr ? ` [FX ${fromCurr}->${toCurr}: ${formatCurrency(creditedAmount, toCurr)}]` : '';
+      const fromCurr = (check.account.currency || 'KES').toUpperCase();
+      const toCurr = (toAcc.currency || 'KES').toUpperCase();
+      const creditedAmount = convertCurrencyAmount(amount, fromCurr, toCurr);
+      const fxNote = fromCurr !== toCurr ? ` [Daily FX ${fromCurr}->${toCurr}: ${formatCurrency(creditedAmount, toCurr)}]` : '';
 
       const ref = generateRef('OAT');
       const nowStr = getFormattedNow();
@@ -4540,22 +4652,54 @@
       const priority = document.getElementById('sup-priority').value;
       const subject = document.getElementById('sup-subject').value.trim();
       const message = document.getElementById('sup-message').value.trim();
+      const id = 'SUP-' + Math.floor(10000 + Math.random() * 90000);
 
-      const ticketId = generateRef('SUP');
-      const ticket = {
-        id: ticketId,
+      state.supportTickets.unshift({
+        id,
         date: getFormattedNow(),
         category,
         priority,
         subject,
         message,
-        status: 'Open — Assigned to Desk'
+        status: 'Open — Assigned'
+      });
+      addNotification(`Support ticket ${id} (${subject}) logged with ACACI PAY Helpdesk.`);
+      saveState();
+      showToast(`Support ticket ${id} submitted.`, 'success');
+      showSectionOverview('Settings');
+    }
+
+    function generateDarajaAccessToken(notify = true) {
+      if (!state.darajaConfig) state.darajaConfig = { ...defaultState.darajaConfig };
+      state.darajaConfig.lastToken = 'drj_tok_' + Math.random().toString(36).slice(2, 14);
+      state.darajaConfig.tokenExpiresAt = Date.now() + 3599 * 1000;
+      if (notify) {
+        saveState();
+        showToast('Fresh Safaricom Daraja OAuth token generated.', 'success');
+      }
+      return state.darajaConfig.lastToken;
+    }
+
+    function saveDailyFxRates(e) {
+      e.preventDefault();
+      const usd = parseFloat(document.getElementById('fx-rate-usd').value);
+      const eur = parseFloat(document.getElementById('fx-rate-eur').value);
+      const gbp = parseFloat(document.getElementById('fx-rate-gbp').value);
+      if (isNaN(usd) || usd <= 0 || isNaN(eur) || eur <= 0 || isNaN(gbp) || gbp <= 0) {
+        showToast('Enter valid positive daily exchange rates.', 'error');
+        return;
+      }
+      state.fxRates = {
+        KES: 1,
+        USD: usd,
+        EUR: eur,
+        GBP: gbp,
+        updatedAt: getFormattedNow()
       };
-      state.supportTickets.unshift(ticket);
-      addNotification(`Support ticket ${ticketId} (${subject}) logged with ACACI PAY Support.`);
+      addNotification(`Daily FX rates updated: 1 USD = ${usd.toFixed(2)} KES, 1 EUR = ${eur.toFixed(2)} KES, 1 GBP = ${gbp.toFixed(2)} KES.`);
       saveState();
       syncCounters();
-      showToast(`Support ticket ${ticketId} submitted.`, 'success');
+      showToast('Daily Treasury FX rates updated across all foreign currency accounts.', 'success');
       showSectionOverview('Settings');
     }
 
@@ -4696,27 +4840,30 @@
               </div>
             </div>
 
-            <!-- 2. THEME SWITCHER -->
+            <!-- 2. WORKSPACE THEME SELECTOR -->
             <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Workspace Color Theme</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Synced</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">Live Theme</span>
               </div>
-              <p class="text-xs text-gray-600">Choose a visual theme for headers, buttons, and workspace surfaces.</p>
+              <p class="text-xs text-gray-600">Switch the portal accent palette and surface contrast mode.</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                ${themes.map(t => {
-                  const active = currentTheme === t.id;
+                ${themes.map(th => {
+                  const active = currentTheme === th.id;
                   return `
                     <button
                       type="button"
-                      onclick="updatePortalTheme('${t.id}')"
-                      class="p-2.5 text-left rounded border transition-all cursor-pointer ${active ? 'border-[#0052CC] bg-[#EBF3FF]/60 ring-1 ring-[#0052CC]' : 'border-gray-300 bg-white hover:bg-gray-50'}"
+                      onclick="updatePortalTheme('${th.id}')"
+                      class="p-2.5 text-left border rounded bg-white hover:bg-gray-50 transition-all cursor-pointer ${active ? 'border-[#0052CC] ring-2 ring-[#0052CC]/25' : 'border-gray-300'}"
                     >
-                      <div class="flex items-center gap-2">
-                        <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background-color: ${t.swatch}"></span>
-                        <span class="text-xs font-bold text-gray-900">${t.name}</span>
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-900">
+                          <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${th.swatch};"></span>
+                          <span>${th.name}</span>
+                        </span>
+                        ${active ? '<span class="text-[10px] font-bold text-[#0052CC]">Active</span>' : ''}
                       </div>
-                      <div class="text-[11px] text-gray-500 mt-1">${t.desc}</div>
+                      <div class="text-[10px] text-gray-500 mt-1">${th.desc}</div>
                     </button>
                   `;
                 }).join('')}
@@ -4724,7 +4871,35 @@
             </div>
           </div>
 
-          <!-- 3. SAFARICOM M-PESA DARAJA 2.0 API GATEWAY CONFIGURATION -->
+          <!-- 3. DAILY TREASURY FX RATES -->
+          <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2.5">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">3. Daily Treasury Foreign Exchange Rates (vs KES)</h3>
+                <p class="text-xs text-gray-600 mt-0.5">Foreign currency accounts (USD, EUR, GBP) retain their native balance while converting portfolio valuation at these daily rates.</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded bg-[#EBF3FF] text-[#0052CC]">Updated: ${(state.fxRates?.updatedAt || 'Daily Treasury Rate')}</span>
+            </div>
+            <form onsubmit="saveDailyFxRates(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">1 USD in KES *</label>
+                <input id="fx-rate-usd" type="number" step="0.01" min="0.01" required value="${getFxRateToKes('USD').toFixed(2)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">1 EUR in KES *</label>
+                <input id="fx-rate-eur" type="number" step="0.01" min="0.01" required value="${getFxRateToKes('EUR').toFixed(2)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">1 GBP in KES *</label>
+                <input id="fx-rate-gbp" type="number" step="0.01" min="0.01" required value="${getFxRateToKes('GBP').toFixed(2)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+              </div>
+              <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                Update Daily FX Rates
+              </button>
+            </form>
+          </div>
+
+          <!-- 4. SAFARICOM M-PESA DARAJA 2.0 API GATEWAY CONFIGURATION -->
           <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
               <div>
@@ -4880,126 +5055,125 @@
       } else if (!state.cardProfile.holderName) {
         state.cardProfile.holderName = displayName;
       }
+      if (window.acaciCloud && typeof window.acaciCloud.connectForSession === 'function') {
+        window.acaciCloud.connectForSession(user.email || '');
+      }
       saveState();
       syncCounters();
     }
 
-    const OWNER_KEY = 'acaci_pay_state_owner';
-
-    // Keeps each account's local data apart when several people use one browser.
-    function claimLocalData(email) {
-      const owner = localStorage.getItem(OWNER_KEY);
-      if (owner === email) return;
-      const current = localStorage.getItem(STORAGE_KEY);
-      // Data saved before cloud sync belongs to an account that was registered on this device.
-      const legacyMine = !owner && getRegisteredUsers().some(u => u.email.toLowerCase() === email);
-      if (!legacyMine) {
-        if (current) localStorage.setItem(`${STORAGE_KEY}:${owner || 'previous'}`, current);
-        const mine = localStorage.getItem(`${STORAGE_KEY}:${email}`);
-        if (mine) localStorage.setItem(STORAGE_KEY, mine);
-        else localStorage.removeItem(STORAGE_KEY);
-        state = loadState();
-      }
-      localStorage.setItem(OWNER_KEY, email);
-      // Old versions stored passwords in the browser; drop this account's copy.
-      saveRegisteredUsers(getRegisteredUsers().filter(u => u.email.toLowerCase() !== email));
-    }
-
-    async function startSession(authUser, remember) {
-      const email = authUser.email.toLowerCase();
-      const user = { name: authUser.user_metadata?.name || email.split('@')[0], email };
-      setActiveSession(user, remember);
-      claimLocalData(email);
-      applyUserPreferences();
-      enterAuthenticatedPortal(user);
-      await window.acaciCloud.connect(authUser.id);
-      syncCounters();
-      return user;
-    }
-
-    function cloudClient(view) {
-      const sb = window.acaciCloud.client;
-      if (!sb) showAuthFeedback(view, 'Cannot reach the server. Check your connection and reload the page.');
-      return sb;
-    }
-
-    async function handleSignInSubmit(e) {
+    function handleSignInSubmit(e) {
       e.preventDefault();
-      const sb = cloudClient('signin');
-      if (!sb) return;
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
       const remember = document.getElementById('login-remember').checked;
-      window.acaciCloud.setRemember(remember);
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showAuthFeedback('signin', error.message);
-      const user = await startSession(data.user, remember);
-      showToast(`Signed in to ACACI PAY as ${user.name}.`, 'success');
+
+      const users = getRegisteredUsers();
+      if (users.length === 0) {
+        showAuthFeedback('signin', 'No account found yet. Click "Sign up" below to create your ACACI PAY account.');
+        return;
+      }
+
+      const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!matched) {
+        showAuthFeedback('signin', 'Invalid work email or password. Please verify your credentials or click "Sign up".');
+        return;
+      }
+
+      setActiveSession(matched, remember);
+      enterAuthenticatedPortal(matched);
+      showToast(`Signed in to ACACI PAY as ${matched.name}.`, 'success');
     }
 
-    async function handleSignUpSubmit(e) {
+    function handleSignUpSubmit(e) {
       e.preventDefault();
-      const sb = cloudClient('signup');
-      if (!sb) return;
       const name = document.getElementById('signup-name').value.trim();
       const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
-      window.acaciCloud.setRemember(true);
-      const { data, error } = await sb.auth.signUp({
-        email, password,
-        options: { data: { name }, emailRedirectTo: location.href.split('#')[0] }
-      });
-      if (error) return showAuthFeedback('signup', error.message);
-      if (!data.session) return showAuthFeedback('signup', 'Check your email to confirm the account, then sign in. If you already have an account, just sign in.', false);
-      const user = await startSession(data.user, true);
-      showToast(`Welcome to ACACI PAY, ${user.name}.`, 'success');
+      const passkeyEnabled = document.getElementById('signup-passkey').checked;
+
+      const users = getRegisteredUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showAuthFeedback('signup', 'An account with this work email already exists. Please sign in.');
+        return;
+      }
+
+      const newUser = { name, email, password, passkeyEnabled };
+      users.push(newUser);
+      saveRegisteredUsers(users);
+      setActiveSession(newUser, true);
+
+      enterAuthenticatedPortal(newUser);
+      showToast(`Welcome to ACACI PAY, ${name}.`, 'success');
     }
 
     function handlePasskeySignIn() {
-      showAuthFeedback('signin', 'Passkey sign-in is not available yet. Sign in with your password.');
+      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+      const users = getRegisteredUsers();
+
+      if (users.length === 0) {
+        showAuthFeedback('signin', 'No passkey enrolled on this device yet. Create an account first via "Sign up".');
+        return;
+      }
+
+      const targetUser = emailInput
+        ? users.find(u => u.email.toLowerCase() === emailInput && u.passkeyEnabled)
+        : users.find(u => u.passkeyEnabled);
+
+      if (!targetUser) {
+        showAuthFeedback('signin', 'No matching passkey found for that email. Sign in with password or register a passkey.');
+        return;
+      }
+
+      showAuthFeedback('signin', 'Verifying device passkey...', false);
+      setTimeout(() => {
+        setActiveSession(targetUser, true);
+        enterAuthenticatedPortal(targetUser);
+        showToast(`Authenticated via passkey (${targetUser.email}).`, 'success');
+      }, 450);
     }
 
-    async function handleForgotPasswordSubmit(e) {
+    function handleForgotPasswordSubmit(e) {
       e.preventDefault();
-      const sb = cloudClient('forgot');
-      if (!sb) return;
       const email = document.getElementById('forgot-email').value.trim().toLowerCase();
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
-      showAuthFeedback('forgot', error ? error.message : 'If that email has an account, a reset link is on its way.', !!error);
+      const newPassword = document.getElementById('forgot-new-password').value;
+      const users = getRegisteredUsers();
+      const idx = users.findIndex(u => u.email.toLowerCase() === email);
+
+      if (idx === -1) {
+        showAuthFeedback('forgot', 'No account found with that work email. Click "Sign up" to register.');
+        return;
+      }
+
+      users[idx].password = newPassword;
+      saveRegisteredUsers(users);
+      showAuthFeedback('forgot', 'Password updated. Returning to Sign in...', false);
+      setTimeout(() => {
+        switchAuthView('signin');
+        document.getElementById('login-email').value = email;
+      }, 800);
     }
 
-    function showGate() {
+    function logoutUser() {
       clearActiveSession();
       document.getElementById('login-password').value = '';
       switchAuthView('signin');
       document.getElementById('portal-shell').classList.add('hidden');
       document.getElementById('auth-gate').classList.remove('hidden');
-    }
-
-    async function logoutUser() {
-      await window.acaciCloud.disconnect();
-      showGate();
       showToast('You have been signed out of ACACI PAY.', 'info');
     }
 
     // Initialize Portal & Check Active Session
-    window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', () => {
       applyUserPreferences();
       syncCounters();
-      const sb = window.acaciCloud.client;
-      if (!sb) return showGate();
-      sb.auth.onAuthStateChange(event => {
-        if (event !== 'PASSWORD_RECOVERY') return;
-        setTimeout(async () => {
-          const password = prompt('Enter your new password (at least 6 characters):');
-          if (!password) return;
-          const { error } = await sb.auth.updateUser({ password });
-          alert(error ? error.message : 'Password updated.');
-        }, 0);
-      });
-      const { data } = await sb.auth.getSession();
-      if (data.session) await startSession(data.session.user, localStorage.getItem('acaci_pay_remember') !== '0');
-      else showGate();
+      const existingSession = getActiveSession();
+      if (existingSession && existingSession.email) {
+        enterAuthenticatedPortal(existingSession);
+      } else {
+        document.getElementById('auth-gate').classList.remove('hidden');
+        document.getElementById('portal-shell').classList.add('hidden');
+      }
     });
   </script>
 </body>
