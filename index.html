@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Cinzel:wght@400..700&family=Cormorant+Garamond:wght@400..700&family=DM+Sans:wght@400..700&family=Figtree:wght@400..700&family=Fira+Code:wght@400..700&family=IBM+Plex+Mono:wght@400..700&family=IBM+Plex+Sans:wght@400..700&family=Inconsolata:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400..700&family=Manrope:wght@400..700&family=Merriweather:wght@400;700&family=Montserrat:wght@400..700&family=Nunito:wght@400..700&family=Open+Sans:wght@400..700&family=Playfair+Display:wght@400..700&family=Poppins:wght@400..700&family=Prata&family=Raleway:wght@400..700&family=Roboto+Mono:wght@400..700&family=Roboto:wght@400..700&family=Rubik:wght@400..700&family=Source+Code+Pro:wght@400..700&family=Source+Sans+3:wght@400..700&family=Space+Mono:wght@400;700&family=Spectral:wght@400..700&family=Ubuntu:wght@400..700&family=Work+Sans:wght@400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Cinzel:wght@400..700&family=Cormorant+Garamond:wght@400..700&family=DM+Sans:wght@400..700&family=Figtree:wght@400..700&family=Fira+Code:wght@400..700&family=IBM+Plex+Mono:wght@400..700&family=IBM+Plex+Sans:wght@400..700&family=Inconsolata:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400..700&family=Manrope:wght@400..700&family=Merriweather:wght@400;700&family=Montserrat:wght@400..700&family=Noto+Sans:wght@400..700&family=Noto+Serif:wght@400..700&family=Nunito:wght@400..700&family=Open+Sans:wght@400..700&family=Playfair+Display:wght@400..700&family=Poppins:wght@400..700&family=Quicksand:wght@400..700&family=Prata&family=Raleway:wght@400..700&family=Roboto+Mono:wght@400..700&family=Roboto:wght@400..700&family=Rubik:wght@400..700&family=Source+Code+Pro:wght@400..700&family=Source+Sans+3:wght@400..700&family=Space+Mono:wght@400;700&family=Spectral:wght@400..700&family=Ubuntu:wght@400..700&family=Work+Sans:wght@400..700&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -6010,77 +6010,183 @@
     }
 
     // =======================================================================
-    // FONT CATALOG (50 FONTS ORGANIZED INTO 4 CATEGORIES)
+    // FONT CATALOG (A-Z GROUPED)
     // =======================================================================
     const FONT_CATEGORIES = [
       {
-        label: '1. Professional & Business Fonts (Corporate & Formal)',
+        label: 'A',
         fonts: [
-          { name: 'Arial', value: "Arial, Helvetica, sans-serif" },
-          { name: 'Calibri', value: "'Calibri', 'Segoe UI', Arial, sans-serif" },
           { name: 'Aptos', value: "'Aptos', 'Calibri', 'Segoe UI', sans-serif" },
-          { name: 'Cambria', value: "'Cambria', Georgia, serif" },
-          { name: 'Georgia', value: "Georgia, 'Times New Roman', serif" },
-          { name: 'Times New Roman', value: "'Times New Roman', Times, serif" },
-          { name: 'Garamond', value: "Garamond, 'Cormorant Garamond', Georgia, serif" },
-          { name: 'Palatino Linotype', value: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
-          { name: 'Segoe UI', value: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
-          { name: 'Tahoma', value: "Tahoma, Geneva, sans-serif" },
-          { name: 'Verdana', value: "Verdana, Geneva, sans-serif" },
-          { name: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" },
-          { name: 'Century Gothic', value: "'Century Gothic', 'Apple Gothic', sans-serif" },
-          { name: 'Book Antiqua', value: "'Book Antiqua', Palatino, 'Palatino Linotype', serif" },
-          { name: 'Franklin Gothic', value: "'Franklin Gothic Medium', 'Franklin Gothic', 'Arial Narrow', Arial, sans-serif" }
+          { name: 'Arial', value: "Arial, Helvetica, sans-serif" },
+          { name: 'Arial Black', value: "'Arial Black', Arial, sans-serif" }
         ]
       },
       {
-        label: '2. Modern & Clean Fonts (Web & UI Friendly)',
+        label: 'B',
+        fonts: [
+          { name: 'Bahnschrift', value: "'Bahnschrift', 'Segoe UI', sans-serif" },
+          { name: 'Baskerville', value: "Baskerville, 'Baskerville Old Face', Georgia, serif" },
+          { name: 'Book Antiqua', value: "'Book Antiqua', Palatino, 'Palatino Linotype', serif" }
+        ]
+      },
+      {
+        label: 'C',
+        fonts: [
+          { name: 'Calibri', value: "'Calibri', 'Segoe UI', Arial, sans-serif" },
+          { name: 'Cambria', value: "'Cambria', Georgia, serif" },
+          { name: 'Century Gothic', value: "'Century Gothic', 'Apple Gothic', sans-serif" }
+        ]
+      },
+      {
+        label: 'D',
+        fonts: [
+          { name: 'Dubai', value: "'Dubai', 'Segoe UI', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'E',
+        fonts: [
+          { name: 'Ebrima', value: "'Ebrima', 'Segoe UI', Arial, sans-serif" },
+          { name: 'Elephant', value: "'Elephant', Georgia, serif" },
+          { name: 'Engravers MT', value: "'Engravers MT', Georgia, serif" }
+        ]
+      },
+      {
+        label: 'F',
+        fonts: [
+          { name: 'Forte', value: "'Forte', Georgia, serif" },
+          { name: 'Franklin Gothic', value: "'Franklin Gothic Medium', 'Franklin Gothic', 'Arial Narrow', Arial, sans-serif" },
+          { name: 'Freestyle Script', value: "'Freestyle Script', cursive" }
+        ]
+      },
+      {
+        label: 'G',
+        fonts: [
+          { name: 'Garamond', value: "Garamond, 'Cormorant Garamond', Georgia, serif" },
+          { name: 'Georgia', value: "Georgia, 'Times New Roman', serif" },
+          { name: 'Gill Sans MT', value: "'Gill Sans MT', 'Gill Sans', Calibri, sans-serif" }
+        ]
+      },
+      {
+        label: 'H',
+        fonts: [
+          { name: 'Haettenschweiler', value: "'Haettenschweiler', Impact, sans-serif" },
+          { name: 'Helvetica', value: "Helvetica, Arial, sans-serif" },
+          { name: 'High Tower Text', value: "'High Tower Text', Georgia, serif" }
+        ]
+      },
+      {
+        label: 'I',
+        fonts: [
+          { name: 'Impact', value: "Impact, 'Arial Narrow Bold', sans-serif" },
+          { name: 'Ink Free', value: "'Ink Free', 'Segoe Print', cursive" },
+          { name: 'Inter', value: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }
+        ]
+      },
+      {
+        label: 'J',
+        fonts: [
+          { name: 'Javanese Text', value: "'Javanese Text', Georgia, serif" },
+          { name: 'Jokerman', value: "'Jokerman', fantasy" },
+          { name: 'Juice ITC', value: "'Juice ITC', fantasy" }
+        ]
+      },
+      {
+        label: 'K',
+        fonts: [
+          { name: 'Kristen ITC', value: "'Kristen ITC', 'Comic Sans MS', cursive" },
+          { name: 'Kunstler Script', value: "'Kunstler Script', cursive" }
+        ]
+      },
+      {
+        label: 'L',
+        fonts: [
+          { name: 'Lato', value: "'Lato', Arial, sans-serif" },
+          { name: 'Lucida Console', value: "'Lucida Console', Monaco, monospace" },
+          { name: 'Lucida Sans', value: "'Lucida Sans', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif" }
+        ]
+      },
+      {
+        label: 'M',
+        fonts: [
+          { name: 'Merriweather', value: "'Merriweather', Georgia, serif" },
+          { name: 'Microsoft Sans Serif', value: "'Microsoft Sans Serif', Tahoma, Arial, sans-serif" },
+          { name: 'Montserrat', value: "'Montserrat', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'N',
+        fonts: [
+          { name: 'Noto Sans', value: "'Noto Sans', Arial, sans-serif" },
+          { name: 'Noto Serif', value: "'Noto Serif', Georgia, serif" },
+          { name: 'Nunito', value: "'Nunito', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'O',
+        fonts: [
+          { name: 'OCR A Extended', value: "'OCR A Extended', 'OCR A Std', monospace" },
+          { name: 'Old English Text MT', value: "'Old English Text MT', 'Blackletter', fantasy" },
+          { name: 'Open Sans', value: "'Open Sans', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'P',
+        fonts: [
+          { name: 'Palatino Linotype', value: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
+          { name: 'Playfair Display', value: "'Playfair Display', Georgia, serif" },
+          { name: 'Poppins', value: "'Poppins', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'Q',
+        fonts: [
+          { name: 'Quicksand', value: "'Quicksand', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: 'R',
         fonts: [
           { name: 'Roboto', value: "'Roboto', Arial, sans-serif" },
-          { name: 'Open Sans', value: "'Open Sans', Arial, sans-serif" },
-          { name: 'Lato', value: "'Lato', Arial, sans-serif" },
-          { name: 'Montserrat', value: "'Montserrat', Arial, sans-serif" },
-          { name: 'Poppins', value: "'Poppins', Arial, sans-serif" },
-          { name: 'Inter', value: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" },
-          { name: 'Nunito', value: "'Nunito', Arial, sans-serif" },
-          { name: 'Ubuntu', value: "'Ubuntu', Arial, sans-serif" },
-          { name: 'Source Sans 3', value: "'Source Sans 3', Arial, sans-serif" },
-          { name: 'Work Sans', value: "'Work Sans', Arial, sans-serif" },
-          { name: 'Raleway', value: "'Raleway', Arial, sans-serif" },
-          { name: 'Manrope', value: "'Manrope', Arial, sans-serif" },
-          { name: 'DM Sans', value: "'DM Sans', Arial, sans-serif" },
-          { name: 'Figtree', value: "'Figtree', Arial, sans-serif" },
-          { name: 'Rubik', value: "'Rubik', Arial, sans-serif" }
-        ]
-      },
-      {
-        label: '3. Elegant & Premium Fonts (Branding & Design)',
-        fonts: [
-          { name: 'Playfair Display', value: "'Playfair Display', Georgia, serif" },
-          { name: 'Cormorant Garamond', value: "'Cormorant Garamond', Garamond, Georgia, serif" },
-          { name: 'Libre Baskerville', value: "'Libre Baskerville', Georgia, serif" },
-          { name: 'Merriweather', value: "'Merriweather', Georgia, serif" },
-          { name: 'Lora', value: "'Lora', Georgia, serif" },
-          { name: 'Cinzel', value: "'Cinzel', Georgia, serif" },
-          { name: 'Bodoni Moda', value: "'Bodoni Moda', Georgia, serif" },
-          { name: 'Abril Fatface', value: "'Abril Fatface', Georgia, serif" },
-          { name: 'Spectral', value: "'Spectral', Georgia, serif" },
-          { name: 'Prata', value: "'Prata', Georgia, serif" }
-        ]
-      },
-      {
-        label: '4. Accounting & Data Fonts (Financial Clarity)',
-        fonts: [
-          { name: 'IBM Plex Sans', value: "'IBM Plex Sans', Arial, sans-serif" },
-          { name: 'IBM Plex Mono', value: "'IBM Plex Mono', monospace" },
           { name: 'Roboto Mono', value: "'Roboto Mono', monospace" },
-          { name: 'Source Code Pro', value: "'Source Code Pro', monospace" },
-          { name: 'JetBrains Mono', value: "'JetBrains Mono', monospace" },
-          { name: 'Fira Code', value: "'Fira Code', monospace" },
-          { name: 'Consolas', value: "Consolas, 'Courier New', monospace" },
-          { name: 'Courier New', value: "'Courier New', Courier, monospace" },
-          { name: 'Inconsolata', value: "'Inconsolata', monospace" },
-          { name: 'Space Mono', value: "'Space Mono', monospace" }
+          { name: 'Rockwell', value: "Rockwell, 'Rockwell Nova', Georgia, serif" }
+        ]
+      },
+      {
+        label: 'S',
+        fonts: [
+          { name: 'Segoe UI', value: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
+          { name: 'Sitka', value: "'Sitka Text', Sitka, Georgia, serif" },
+          { name: 'Stencil', value: "Stencil, 'Stencil Std', fantasy" }
+        ]
+      },
+      {
+        label: 'T',
+        fonts: [
+          { name: 'Tahoma', value: "Tahoma, Geneva, sans-serif" },
+          { name: 'Times New Roman', value: "'Times New Roman', Times, serif" },
+          { name: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" }
+        ]
+      },
+      {
+        label: 'V',
+        fonts: [
+          { name: 'Verdana', value: "Verdana, Geneva, sans-serif" },
+          { name: 'Viner Hand ITC', value: "'Viner Hand ITC', cursive" },
+          { name: 'Vivaldi', value: "Vivaldi, cursive" }
+        ]
+      },
+      {
+        label: 'W',
+        fonts: [
+          { name: 'Wide Latin', value: "'Wide Latin', Georgia, serif" },
+          { name: 'Wingdings', value: "Wingdings, 'Segoe UI Symbol', sans-serif" }
+        ]
+      },
+      {
+        label: 'Y',
+        fonts: [
+          { name: 'Yu Gothic', value: "'Yu Gothic', 'Meiryo', 'Segoe UI', sans-serif" }
         ]
       }
     ];
