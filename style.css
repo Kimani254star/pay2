@@ -1,0 +1,149 @@
+:root {
+  --acaci-font: 'Cambria', Georgia, serif;
+  --acaci-primary: #0052CC;
+  --acaci-primary-dark: #003E99;
+  --acaci-primary-hover: #0041A3;
+  --acaci-primary-soft: #EBF3FF;
+}
+
+body, button, input, select, textarea, h1, h2, h3, h4, p, div, span, li, a, table, th, td, code, pre {
+  font-family: var(--acaci-font) !important;
+}
+
+/* Dynamic Theme Overrides */
+html[data-theme="ocean"] {
+  --acaci-primary: #0052CC;
+  --acaci-primary-dark: #003E99;
+  --acaci-primary-hover: #0041A3;
+  --acaci-primary-soft: #EBF3FF;
+}
+html[data-theme="emerald"] {
+  --acaci-primary: #047857;
+  --acaci-primary-dark: #065F46;
+  --acaci-primary-hover: #064E3B;
+  --acaci-primary-soft: #ECFDF5;
+}
+html[data-theme="slate"] {
+  --acaci-primary: #1E293B;
+  --acaci-primary-dark: #0F172A;
+  --acaci-primary-hover: #334155;
+  --acaci-primary-soft: #F1F5F9;
+}
+html[data-theme="dark"] {
+  --acaci-primary: #2563EB;
+  --acaci-primary-dark: #1D4ED8;
+  --acaci-primary-hover: #1E40AF;
+  --acaci-primary-soft: #1E293B;
+}
+
+html[data-theme]:not([data-theme="ocean"]) .bg-\[\#0052CC\] {
+  background-color: var(--acaci-primary) !important;
+}
+html[data-theme]:not([data-theme="ocean"]) .hover\:bg-\[\#0041A3\]:hover,
+html[data-theme]:not([data-theme="ocean"]) .hover\:bg-\[\#0043A8\]:hover {
+  background-color: var(--acaci-primary-hover) !important;
+}
+html[data-theme]:not([data-theme="ocean"]) .bg-\[\#003E99\],
+html[data-theme]:not([data-theme="ocean"]) .border-\[\#003E99\] {
+  background-color: var(--acaci-primary-dark) !important;
+  border-color: var(--acaci-primary-dark) !important;
+}
+html[data-theme]:not([data-theme="ocean"]) .bg-\[\#EBF3FF\] {
+  background-color: var(--acaci-primary-soft) !important;
+}
+html[data-theme]:not([data-theme="ocean"]) .text-\[\#0052CC\] {
+  color: var(--acaci-primary) !important;
+}
+
+/* Dark Mode Surface Adjustments */
+html[data-theme="dark"] body {
+  background-color: #0B1120 !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] main.bg-\[\#F2F2F2\] {
+  background-color: #0F172A !important;
+}
+html[data-theme="dark"] aside#left-sidebar {
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+}
+html[data-theme="dark"] aside#left-sidebar .sidebar-item:not(.active) {
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] aside#left-sidebar .sidebar-item:not(.active):hover {
+  background-color: #334155 !important;
+}
+html[data-theme="dark"] #portal-shell .bg-white,
+html[data-theme="dark"] #receipt-modal .bg-white {
+  background-color: #1E293B !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+html[data-theme="dark"] #portal-shell .bg-gray-50,
+html[data-theme="dark"] #portal-shell .bg-gray-100 {
+  background-color: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+html[data-theme="dark"] #portal-shell .text-gray-900,
+html[data-theme="dark"] #portal-shell .text-gray-800,
+html[data-theme="dark"] #portal-shell .text-gray-700,
+html[data-theme="dark"] #portal-shell .menu-link-item,
+html[data-theme="dark"] #portal-shell h1,
+html[data-theme="dark"] #portal-shell h2,
+html[data-theme="dark"] #portal-shell h3 {
+  color: #F8FAFC !important;
+}
+html[data-theme="dark"] #portal-shell .text-gray-500,
+html[data-theme="dark"] #portal-shell .text-gray-600 {
+  color: #94A3B8 !important;
+}
+html[data-theme="dark"] #portal-shell input,
+html[data-theme="dark"] #portal-shell select,
+html[data-theme="dark"] #portal-shell textarea {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+html.a11y-large-text body {
+  font-size: 112%;
+}
+html.a11y-high-contrast .bg-\[\#F2F2F2\] {
+  background-color: #FFFFFF !important;
+}
+html.a11y-high-contrast .bg-\[\#E6E6E6\] {
+  background-color: #DCDCDC !important;
+}
+html.a11y-links a,
+html.a11y-links button.menu-link-item {
+  text-decoration: underline !important;
+}
+
+/* Decorative 3D Translucent Blue Orbs for Login Screen */
+.orb-3d {
+  background: radial-gradient(circle at 30% 28%, rgba(120, 180, 255, 0.85) 0%, rgba(18, 92, 214, 0.92) 48%, rgba(4, 38, 112, 0.98) 100%);
+  box-shadow: inset -10px -12px 24px rgba(2, 22, 72, 0.65), inset 8px 8px 20px rgba(185, 218, 255, 0.45), 0 20px 45px rgba(3, 28, 90, 0.38);
+}
+.orb-wireframe {
+  background-image:
+    radial-gradient(circle at 30% 28%, rgba(135, 192, 255, 0.82) 0%, rgba(14, 84, 204, 0.94) 55%, rgba(4, 36, 108, 0.98) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.orb-wireframe::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  transform: rotate(-22deg) scaleY(0.55);
+}
+.orb-wireframe::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  transform: rotate(38deg) scaleX(0.52);
+}
