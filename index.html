@@ -733,11 +733,11 @@
         <button
           type="button"
           onclick="openWorkflow('Account Alias Name')"
-          title="View Corporate Accounts & Wallet Ledger"
-          class="flex items-center gap-2 px-3 py-1.5 rounded bg-[#EBF3FF] hover:bg-[#DCEBFF] border border-[#0052CC]/25 text-left transition-colors cursor-pointer"
+          title="View Corporate Accounts & Individual Wallets"
+          class="flex flex-wrap items-center gap-2 px-3 py-1.5 rounded bg-[#EBF3FF] hover:bg-[#DCEBFF] border border-[#0052CC]/25 text-left transition-colors cursor-pointer"
         >
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Wallet Balance</span>
-          <span id="wallet-balance-amount" class="text-xs sm:text-sm font-bold text-gray-900">KES 0.00</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Wallets</span>
+          <span id="wallet-balance-amount" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-900">No Wallets</span>
           <span id="wallet-account-count" class="text-[10px] font-semibold text-gray-600 hidden sm:inline">(0 Accts)</span>
         </button>
 
@@ -1664,13 +1664,21 @@
     function syncCounters() {
       const pendingCount = state.pendingApprovals.length;
       const unreadCount = state.notifications.filter(n => n.unread).length;
-      const totalBalanceKes = getTotalConsolidatedKesBalance();
 
       const walletAmtEl = document.getElementById('wallet-balance-amount');
-      if (walletAmtEl) walletAmtEl.textContent = formatCurrency(totalBalanceKes, 'KES');
+      if (walletAmtEl) {
+        if (!state.accounts.length) {
+          walletAmtEl.innerHTML = `<span>No Active Wallets</span>`;
+        } else {
+          walletAmtEl.innerHTML = state.accounts.map(a => {
+            const curr = (a.currency || 'KES').toUpperCase();
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-[#0052CC]/20 text-[11px] font-bold text-gray-900"><span class="text-[#0052CC]">${a.alias}:</span> ${formatCurrency(a.balance, curr)}</span>`;
+          }).join('');
+        }
+      }
 
       const walletAcctEl = document.getElementById('wallet-account-count');
-      if (walletAcctEl) walletAcctEl.textContent = `(${state.accounts.length} ${state.accounts.length === 1 ? 'Acct' : 'Accts'})`;
+      if (walletAcctEl) walletAcctEl.textContent = `(${state.accounts.length} ${state.accounts.length === 1 ? 'Wallet' : 'Wallets'})`;
 
       const badge = document.getElementById('notif-badge');
       if (badge) badge.textContent = String(unreadCount);
@@ -1932,9 +1940,14 @@
           <!-- 4 KPI Summary Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Total Wallet Liquidity</div>
-              <div class="text-xl font-bold text-gray-900 mt-1.5">${formatCurrency(totalBalance)}</div>
-              <div class="text-[11px] text-gray-600 mt-1">${activeAccts} active of ${state.accounts.length} corporate accounts</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Active Wallets (${activeAccts})</div>
+              <div class="mt-1.5 space-y-1">
+                ${state.accounts.length ? state.accounts.map(a => {
+                  const curr = (a.currency || 'KES').toUpperCase();
+                  return `<div class="flex items-center justify-between text-xs font-bold text-gray-900"><span class="truncate pr-2 text-gray-700">${a.alias}</span><span class="text-[#0052CC] whitespace-nowrap">${formatCurrency(a.balance, curr)}</span></div>`;
+                }).join('') : `<div class="text-sm font-bold text-gray-900">0 Wallets Opened</div>`}
+              </div>
+              <div class="text-[11px] text-gray-600 mt-1.5">Each wallet tracked in its own currency</div>
             </div>
 
             <div class="p-4 bg-gray-50 border border-gray-200 rounded">
@@ -2350,6 +2363,7 @@
       const acc = state.accounts.find(a => a.number === accountNumber);
       if (!acc) return;
       const numericAmt = Number(amount) || 0;
+      const accCurrency = (acc.currency || 'KES').toUpperCase();
       if (entryType === 'CREDIT') {
         acc.balance = (Number(acc.balance) || 0) + numericAmt;
       } else {
@@ -2360,6 +2374,7 @@
         date: getFormattedNow(),
         accountNumber: acc.number,
         accountAlias: acc.alias,
+        currency: accCurrency,
         entryType,
         amount: numericAmt,
         runningBalance: acc.balance,
@@ -2476,23 +2491,38 @@
     }
 
     function renderAccountsView() {
-      const totalWalletKes = getTotalConsolidatedKesBalance();
       const usdRate = getFxRateToKes('USD');
-      const totalWalletUsd = convertCurrencyAmount(totalWalletKes, 'KES', 'USD');
       const acctSelectOptions = state.accounts.length
         ? state.accounts.map(a => `<option value="${a.number}">${a.alias} (${a.number}) — ${formatCurrency(a.balance, a.currency || 'KES')}</option>`).join('')
         : `<option value="">-- Open an account first --</option>`;
 
       return `
         <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Combined ACACI PAY Wallet Balance (Daily FX Valuation)</div>
-              <div class="text-xl font-bold text-gray-900 mt-0.5">${formatCurrency(totalWalletKes, 'KES')} <span class="text-xs font-bold text-[#0052CC] ml-1">(≈ ${formatCurrency(totalWalletUsd, 'USD')})</span></div>
+          <div class="p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Individual Account Wallets (Separate Currency Balances)</div>
+              <div class="text-[11px] text-gray-600">
+                Daily FX Reference: <strong>1 USD = ${usdRate.toFixed(2)} KES</strong> • <strong>1 EUR = ${getFxRateToKes('EUR').toFixed(2)} KES</strong> • <strong>1 GBP = ${getFxRateToKes('GBP').toFixed(2)} KES</strong>
+              </div>
             </div>
-            <div class="text-xs text-gray-600 text-right">
-              <div>Daily FX: <strong>1 USD = ${usdRate.toFixed(2)} KES</strong> • <strong>1 EUR = ${getFxRateToKes('EUR').toFixed(2)} KES</strong> • <strong>1 GBP = ${getFxRateToKes('GBP').toFixed(2)} KES</strong></div>
-              <div class="mt-0.5">Active Corporate Accounts: <strong>${state.accounts.length}</strong> • Ledger Entries: <strong>${state.ledgerEntries.length}</strong></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${state.accounts.length ? state.accounts.map(a => {
+                const curr = (a.currency || 'KES').toUpperCase();
+                return `
+                  <div class="p-3 bg-white border border-[#0052CC]/25 rounded shadow-xs flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-gray-900 truncate">${a.alias}</div>
+                      <div class="text-[10px] font-mono text-gray-500">${a.number} • ${curr}</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-sm font-bold text-[#0052CC]">${formatCurrency(a.balance, curr)}</div>
+                      <div class="text-[10px] text-gray-500">${a.status || 'Active'}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `
+                <div class="sm:col-span-3 text-xs text-gray-500">No wallets opened yet. Each account you open below keeps its own separate wallet balance in its chosen currency.</div>
+              `}
             </div>
           </div>
 
@@ -2624,21 +2654,21 @@
                     <th class="py-2 px-3 border-b">Narration</th>
                     <th class="py-2 px-3 border-b text-right">Credit (+)</th>
                     <th class="py-2 px-3 border-b text-right">Debit (-)</th>
-                    <th class="py-2 px-3 border-b text-right">Running Balance</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200">
-                  ${state.ledgerEntries.length ? state.ledgerEntries.slice(0, 25).map(le => `
+                  ${state.ledgerEntries.length ? state.ledgerEntries.slice(0, 25).map(le => {
+                    const matchedAcc = state.accounts.find(a => a.number === le.accountNumber);
+                    const rowCurrency = (le.currency || matchedAcc?.currency || 'KES').toUpperCase();
+                    return `
                     <tr class="hover:bg-gray-50">
                       <td class="py-2 px-3 whitespace-nowrap">${le.date}</td>
                       <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${le.ref}</td>
                       <td class="py-2 px-3">${le.accountAlias} (${le.accountNumber})</td>
                       <td class="py-2 px-3">${le.narration}</td>
-                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${le.entryType === 'CREDIT' ? formatCurrency(le.amount, le.currency || 'KES') : '-'}</td>
-                      <td class="py-2 px-3 text-right font-bold text-[#D90036]">${le.entryType === 'DEBIT' ? formatCurrency(le.amount, le.currency || 'KES') : '-'}</td>
-                      <td class="py-2 px-3 text-right font-bold text-gray-900">${formatCurrency(le.runningBalance, le.currency || 'KES')}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${le.entryType === 'CREDIT' ? formatCurrency(le.amount, rowCurrency) : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#D90036]">${le.entryType === 'DEBIT' ? formatCurrency(le.amount, rowCurrency) : '-'}</td>
+                      <td class="py-2 px-3 text-right font-bold text-gray-900">${formatCurrency(le.runningBalance, rowCurrency)}</td>
                     </tr>
-                  `).join('') : `
+                  `;
+                  }).join('') : `
                     <tr><td colspan="7" class="py-5 text-center text-gray-400">No ledger postings recorded yet.</td></tr>
                   `}
                 </tbody>
