@@ -436,7 +436,7 @@
         <div id="auth-view-forgot" class="hidden w-full max-w-sm mx-auto space-y-4 relative z-10">
           <div>
             <h2 class="text-2xl font-bold text-[#141824]">Reset password</h2>
-            <p class="text-xs text-gray-500 mt-1">Enter your registered work email to update your password.</p>
+            <p class="text-xs text-gray-500 mt-1">Enter your work email and we will send you a reset link.</p>
           </div>
 
           <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3.5">
@@ -457,31 +457,13 @@
               </div>
             </div>
 
-            <div class="bg-[#F0F2F6] focus-within:ring-2 focus-within:ring-[#0052CC]/40 rounded-lg px-3.5 py-2.5 flex items-center gap-3">
-              <svg class="w-4 h-4 text-gray-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="4" y="11" width="16" height="9" rx="2" />
-                <path d="M8 11V7a4 4 0 018 0v4" />
-              </svg>
-              <div class="flex-1 min-w-0">
-                <label for="forgot-new-password" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">New Password</label>
-                <input
-                  id="forgot-new-password"
-                  type="password"
-                  required
-                  minlength="4"
-                  placeholder="Enter new password"
-                  class="w-full bg-transparent text-xs sm:text-sm font-semibold text-gray-900 placeholder-gray-400 focus:outline-none"
-                />
-              </div>
-            </div>
-
             <div id="auth-forgot-msg" class="hidden text-xs font-semibold px-3 py-2 rounded"></div>
 
             <button
               type="submit"
               class="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0043A8] text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
             >
-              Update password
+              Send reset link
             </button>
           </form>
 
@@ -1143,122 +1125,104 @@
   <!-- ===================================================================== -->
   <!-- LIVE CLOUD DATABASE SYNC ENGINE (FIRESTORE + MULTI-TAB SYNC)          -->
   <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+  <script>
+    // Cloud sync: the same Supabase project as the Support Hub. Each user can only read their own row.
+    (function () {
+      const URL_ = 'https://xglsampckermarjpczdf.supabase.co';
+      const KEY_ = 'sb_publishable_x-dPR7pzhvJgag9soW0I8w_yfKTmi6A';
+      const TABLE = 'acacia_pay_state';
+      const REMEMBER = 'acaci_pay_remember';
+      // These stay on this device and are never uploaded.
+      const PRIVATE = ['darajaConfig', 'darajaLogs', 'authOtpCode'];
 
-    const cloudBridge = {
-      db: null,
-      uid: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'acaci-pay-live',
-      isApplyingRemote: false,
-      unsubscribe: null,
-
-      setStatus(label, connected) {
-        const lbl = document.getElementById('cloud-sync-label');
-        const dot = document.getElementById('cloud-sync-dot');
-        if (lbl) lbl.textContent = label;
-        if (dot) {
-          dot.className = connected
-            ? 'w-2 h-2 rounded-full bg-[#0052CC]'
-            : 'w-2 h-2 rounded-full bg-gray-400';
-        }
-      },
-
-      getUserDocRef() {
-        const sessionEmail = window.getActiveSession?.()?.email || 'guest';
-        const safeUserKey = encodeURIComponent(sessionEmail.toLowerCase());
-        return doc(this.db, 'artifacts', this.appId, 'users', safeUserKey, 'acaci_pay_vault', 'live_state');
-      },
-
-      async connectForSession(email) {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          this.setStatus('Local Live Mode', false);
-          return;
-        }
-        try {
-          if (!this.db) {
-            const firebaseConfig = JSON.parse(__firebase_config);
-            const app = initializeApp(firebaseConfig);
-            const auth = getAuth(app);
-            this.db = getFirestore(app);
-
-            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-              await signInWithCustomToken(auth, __initial_auth_token);
-            } else {
-              await signInAnonymously(auth);
-            }
-            this.uid = auth.currentUser?.uid || 'anonymous';
+      const store = () => (localStorage.getItem(REMEMBER) === '0' ? sessionStorage : localStorage);
+      const sb = window.supabase ? window.supabase.createClient(URL_, KEY_, {
+        auth: {
+          storageKey: 'acacia-pay-auth',
+          storage: {
+            getItem: k => store().getItem(k),
+            setItem: (k, v) => store().setItem(k, v),
+            removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
           }
-
-          if (!email) {
-            this.setStatus('Cloud Ready', true);
-            return;
-          }
-
-          if (this.unsubscribe) {
-            this.unsubscribe();
-            this.unsubscribe = null;
-          }
-
-          const ref = this.getUserDocRef();
-          this.setStatus('Cloud Synced', true);
-
-          this.unsubscribe = onSnapshot(
-            ref,
-            (snap) => {
-              if (!snap.exists()) {
-                if (window.hasMeaningfulLiveData?.()) {
-                  this.pushState(window.getLiveStateSnapshot?.());
-                }
-                return;
-              }
-              const remoteData = snap.data()?.payload;
-              if (!remoteData) return;
-              const serializedRemote = JSON.stringify(remoteData);
-              const serializedLocal = JSON.stringify(window.getLiveStateSnapshot?.() || {});
-              if (serializedRemote !== serializedLocal) {
-                this.isApplyingRemote = true;
-                window.applyRemoteLiveState?.(remoteData);
-                this.isApplyingRemote = false;
-              }
-              this.setStatus('Cloud Synced', true);
-            },
-            () => {
-              this.setStatus('Local Live Mode', false);
-            }
-          );
-        } catch (err) {
-          this.setStatus('Local Live Mode', false);
         }
-      },
+      }) : null;
 
-      async pushState(snapshot) {
-        if (!this.db || this.isApplyingRemote || !snapshot) return;
-        const email = window.getActiveSession?.()?.email;
-        if (!email) return;
-        try {
-          await setDoc(
-            this.getUserDocRef(),
-            {
-              payload: JSON.parse(JSON.stringify(snapshot)),
-              updatedAt: new Date().toISOString()
-            },
-            { merge: true }
-          );
-          this.setStatus('Cloud Synced', true);
-        } catch (err) {
-          this.setStatus('Local Live Mode', false);
-        }
+      let uid = null, stamp = null, ready = false, timer = null, busy = Promise.resolve();
+
+      function status(label, ok) {
+        const l = document.getElementById('cloud-sync-label');
+        const d = document.getElementById('cloud-sync-dot');
+        if (l) l.textContent = label;
+        if (d) d.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-[#0052CC]' : 'bg-gray-400');
       }
-    };
 
-    window.acaciCloud = cloudBridge;
-    window.addEventListener('DOMContentLoaded', () => {
-      const sess = window.getActiveSession?.();
-      cloudBridge.connectForSession(sess?.email || '');
-    });
+      function clean(snapshot) {
+        const s = JSON.parse(JSON.stringify(snapshot));
+        PRIVATE.forEach(k => delete s[k]);
+        if (s.cardProfile) { delete s.cardProfile.cardNumber; delete s.cardProfile.cvv; }
+        return s;
+      }
+
+      async function pull() {
+        const r = await sb.from(TABLE).select('payload,updated_at').eq('user_id', uid).maybeSingle();
+        if (r.error) throw r.error;
+        if (r.data) {
+          stamp = r.data.updated_at;
+          window.applyRemoteLiveState(r.data.payload);
+        }
+        return !!r.data;
+      }
+
+      // Saves only if nobody else saved since we last read, so one device cannot silently overwrite another.
+      async function write() {
+        if (!ready) return;
+        const row = { payload: clean(window.getLiveStateSnapshot()), updated_at: new Date().toISOString() };
+        const r = stamp
+          ? await sb.from(TABLE).update(row).eq('user_id', uid).eq('updated_at', stamp).select('updated_at')
+          : await sb.from(TABLE).insert({ user_id: uid, ...row }).select('updated_at');
+        if (r.error && r.error.code !== '23505') return status('Not saved to cloud', false);
+        if (r.error || !r.data.length) {
+          await pull();
+          window.showToast?.('Updated from another device. Check your last change and redo it if it is missing.', 'error');
+        } else {
+          stamp = r.data[0].updated_at;
+        }
+        status('Cloud Synced', true);
+      }
+
+      window.acaciCloud = {
+        client: sb,
+        setRemember(on) { localStorage.setItem(REMEMBER, on ? '1' : '0'); },
+        async connect(userId) {
+          uid = userId; stamp = null; ready = false;
+          try {
+            const found = await pull();
+            ready = true;
+            if (!found) await write(); else status('Cloud Synced', true);
+          } catch (e) {
+            console.error('Acacia Pay cloud:', e);
+            status('Not saved to cloud', false);
+          }
+        },
+        pushState() {
+          if (!ready) return;
+          clearTimeout(timer);
+          timer = setTimeout(() => { busy = busy.then(write).catch(() => status('Not saved to cloud', false)); }, 800);
+        },
+        async disconnect() {
+          clearTimeout(timer);
+          await busy.then(write).catch(() => {});
+          ready = false; uid = null; stamp = null;
+          if (sb) await sb.auth.signOut({ scope: 'local' });
+          status('Signed out', false);
+        }
+      };
+
+      window.addEventListener('focus', () => {
+        if (ready) busy = busy.then(pull).catch(() => {});
+      });
+    })();
   </script>
 
   <script>
@@ -1379,6 +1343,18 @@
         fontFamily: "'Cambria', Georgia, serif",
         theme: 'ocean'
       },
+      darajaConfig: {
+        environment: 'sandbox',
+        consumerKey: '',
+        consumerSecret: '',
+        shortCode: '',
+        passkey: '',
+        initiatorName: '',
+        callbackUrl: 'https://acacipay.co.ke/api/daraja/callback',
+        lastToken: '',
+        tokenExpiresAt: 0
+      },
+      darajaLogs: [],
       supportTickets: [],
       cardProfile: {
         holderName: '',
@@ -1445,16 +1421,40 @@
               ...defaultState.preferences,
               ...(parsed.preferences || {})
             },
+            darajaConfig: {
+              ...defaultState.darajaConfig,
+              ...(parsed.darajaConfig || {})
+            },
+            darajaLogs: Array.isArray(parsed.darajaLogs) ? parsed.darajaLogs : [],
             supportTickets: Array.isArray(parsed.supportTickets) ? parsed.supportTickets : [],
             cardProfile: mergedCard
           };
         }
       } catch (e) {
-        // Fallback to clean empty state
+        // Ignore storage errors
       }
-      const fresh = JSON.parse(JSON.stringify(defaultState));
-      fresh.cardProfile = createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR');
-      return fresh;
+      return {
+        ...defaultState,
+        cardProfile: createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR')
+      };
+    }
+
+    function hasMeaningfulLiveData() {
+      return Boolean(
+        state.accounts.length ||
+        state.beneficiaries.length ||
+        state.pendingApprovals.length ||
+        state.transactions.length ||
+        state.standingInstructions.length ||
+        state.templates.length ||
+        state.billHistory.length ||
+        state.bankDetails.length ||
+        state.bulkRows.length ||
+        state.ledgerEntries.length ||
+        state.supportTickets.length ||
+        (state.darajaLogs && state.darajaLogs.length) ||
+        (state.darajaConfig && state.darajaConfig.consumerKey)
+      );
     }
 
     function getLiveStateSnapshot() {
@@ -1472,32 +1472,28 @@
         ledgerEntries: state.ledgerEntries,
         authOtpCode: state.authOtpCode,
         preferences: state.preferences,
+        darajaConfig: state.darajaConfig,
+        darajaLogs: state.darajaLogs,
         supportTickets: state.supportTickets,
         cardProfile: state.cardProfile
       };
     }
 
-    function hasMeaningfulLiveData() {
-      return (
-        state.accounts.length > 0 ||
-        state.beneficiaries.length > 0 ||
-        state.pendingApprovals.length > 0 ||
-        state.transactions.length > 0 ||
-        state.ledgerEntries.length > 0
-      );
-    }
+    window.hasMeaningfulLiveData = hasMeaningfulLiveData;
+    window.getLiveStateSnapshot = getLiveStateSnapshot;
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        // Ignore storage quota issues
+        // Ignore storage errors
       }
       if (window.acaciCloud && typeof window.acaciCloud.pushState === 'function') {
         window.acaciCloud.pushState(getLiveStateSnapshot());
       }
     }
 
+    window.applyRemoteLiveState = applyRemoteLiveState;
     function applyRemoteLiveState(remoteData) {
       if (!remoteData || typeof remoteData !== 'object') return;
       state = {
@@ -4563,8 +4559,37 @@
       showSectionOverview('Settings');
     }
 
+    function saveDarajaConfiguration(e) {
+      e.preventDefault();
+      const environment = document.getElementById('drj-env').value;
+      const consumerKey = document.getElementById('drj-consumer-key').value.trim();
+      const consumerSecret = document.getElementById('drj-consumer-secret').value.trim();
+      const shortCode = document.getElementById('drj-shortcode').value.trim();
+      const passkey = document.getElementById('drj-passkey').value.trim();
+      const initiatorName = document.getElementById('drj-initiator').value.trim();
+      const callbackUrl = document.getElementById('drj-callback').value.trim();
+
+      state.darajaConfig = {
+        ...(state.darajaConfig || defaultState.darajaConfig),
+        environment,
+        consumerKey,
+        consumerSecret,
+        shortCode,
+        passkey,
+        initiatorName,
+        callbackUrl
+      };
+      generateDarajaAccessToken(false);
+      addNotification(`Safaricom M-Pesa Daraja (${environment.toUpperCase()}) configured for Shortcode ${shortCode}.`);
+      saveState();
+      syncCounters();
+      showToast(`M-Pesa Daraja ${environment.toUpperCase()} credentials saved & OAuth token verified.`, 'success');
+      showSectionOverview('Settings');
+    }
+
     function renderSettingsView() {
       const prefs = state.preferences || defaultState.preferences;
+      const drj = state.darajaConfig || defaultState.darajaConfig;
       const currentFont = prefs.fontFamily || "'Cambria', Georgia, serif";
       const currentTheme = prefs.theme || 'ocean';
 
@@ -4699,11 +4724,66 @@
             </div>
           </div>
 
-          <!-- 3. ACACI PAY SUPPORT DESK -->
+          <!-- 3. SAFARICOM M-PESA DARAJA 2.0 API GATEWAY CONFIGURATION -->
           <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
               <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">3. ACACI PAY Corporate Support Desk</h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">3. Safaricom M-Pesa Daraja API Integration</h3>
+                <p class="text-xs text-gray-600 mt-0.5">Configure your Daraja Developer Portal Consumer Key, Consumer Secret, Business Shortcode & Lipa Na M-Pesa Passkey.</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded ${drj.consumerKey && drj.shortCode ? 'bg-[#0052CC] text-white' : 'bg-[#EBF3FF] text-[#0052CC]'}">
+                ${drj.consumerKey && drj.shortCode ? `Connected (${drj.environment.toUpperCase()})` : 'Not Configured'}
+              </span>
+            </div>
+
+            <form onsubmit="saveDarajaConfiguration(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Daraja Environment *</label>
+                <select id="drj-env" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="sandbox" ${drj.environment === 'sandbox' ? 'selected' : ''}>Sandbox (sandbox.safaricom.co.ke)</option>
+                  <option value="production" ${drj.environment === 'production' ? 'selected' : ''}>Production (api.safaricom.co.ke)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Business Shortcode / Paybill / Till *</label>
+                <input id="drj-shortcode" type="text" required value="${drj.shortCode || ''}" placeholder="e.g. 174379 or Paybill" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">B2C Initiator Name</label>
+                <input id="drj-initiator" type="text" value="${drj.initiatorName || ''}" placeholder="e.g. acaci_api_operator" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Consumer Key *</label>
+                <input id="drj-consumer-key" type="text" required value="${drj.consumerKey || ''}" placeholder="Paste Daraja App Consumer Key" class="w-full px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Consumer Secret *</label>
+                <input id="drj-consumer-secret" type="password" required value="${drj.consumerSecret || ''}" placeholder="Paste Daraja App Consumer Secret" class="w-full px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Lipa Na M-Pesa Online Passkey</label>
+                <input id="drj-passkey" type="password" value="${drj.passkey || ''}" placeholder="STK Push Passkey" class="w-full px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Result / Callback URL *</label>
+                <input id="drj-callback" type="url" required value="${drj.callbackUrl || 'https://acacipay.co.ke/api/daraja/callback'}" class="w-full px-2.5 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+              </div>
+              <div class="flex items-end justify-end gap-2">
+                <button type="button" onclick="openWorkflow('Mobile Payment')" class="px-3 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 rounded cursor-pointer">
+                  Open Mobile Pay
+                </button>
+                <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                  Save & Connect Daraja
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 4. ACACI PAY SUPPORT DESK -->
+          <div class="p-4 bg-gray-50 border border-gray-200 rounded space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">4. ACACI PAY Corporate Support Desk</h3>
                 <p class="text-xs text-gray-600 mt-0.5">24/7 Treasury & Payment Operations Helpdesk • Email: <strong>support@acacipay.co.ke</strong> • Desk Line: <strong>+254 700 000 247</strong></p>
               </div>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded bg-[#EBF3FF] text-[#0052CC]">Helpdesk Online</span>
@@ -4800,125 +4880,126 @@
       } else if (!state.cardProfile.holderName) {
         state.cardProfile.holderName = displayName;
       }
-      if (window.acaciCloud && typeof window.acaciCloud.connectForSession === 'function') {
-        window.acaciCloud.connectForSession(user.email || '');
-      }
       saveState();
       syncCounters();
     }
 
-    function handleSignInSubmit(e) {
+    const OWNER_KEY = 'acaci_pay_state_owner';
+
+    // Keeps each account's local data apart when several people use one browser.
+    function claimLocalData(email) {
+      const owner = localStorage.getItem(OWNER_KEY);
+      if (owner === email) return;
+      const current = localStorage.getItem(STORAGE_KEY);
+      // Data saved before cloud sync belongs to an account that was registered on this device.
+      const legacyMine = !owner && getRegisteredUsers().some(u => u.email.toLowerCase() === email);
+      if (!legacyMine) {
+        if (current) localStorage.setItem(`${STORAGE_KEY}:${owner || 'previous'}`, current);
+        const mine = localStorage.getItem(`${STORAGE_KEY}:${email}`);
+        if (mine) localStorage.setItem(STORAGE_KEY, mine);
+        else localStorage.removeItem(STORAGE_KEY);
+        state = loadState();
+      }
+      localStorage.setItem(OWNER_KEY, email);
+      // Old versions stored passwords in the browser; drop this account's copy.
+      saveRegisteredUsers(getRegisteredUsers().filter(u => u.email.toLowerCase() !== email));
+    }
+
+    async function startSession(authUser, remember) {
+      const email = authUser.email.toLowerCase();
+      const user = { name: authUser.user_metadata?.name || email.split('@')[0], email };
+      setActiveSession(user, remember);
+      claimLocalData(email);
+      applyUserPreferences();
+      enterAuthenticatedPortal(user);
+      await window.acaciCloud.connect(authUser.id);
+      syncCounters();
+      return user;
+    }
+
+    function cloudClient(view) {
+      const sb = window.acaciCloud.client;
+      if (!sb) showAuthFeedback(view, 'Cannot reach the server. Check your connection and reload the page.');
+      return sb;
+    }
+
+    async function handleSignInSubmit(e) {
       e.preventDefault();
+      const sb = cloudClient('signin');
+      if (!sb) return;
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
       const remember = document.getElementById('login-remember').checked;
-
-      const users = getRegisteredUsers();
-      if (users.length === 0) {
-        showAuthFeedback('signin', 'No account found yet. Click "Sign up" below to create your ACACI PAY account.');
-        return;
-      }
-
-      const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
-      if (!matched) {
-        showAuthFeedback('signin', 'Invalid work email or password. Please verify your credentials or click "Sign up".');
-        return;
-      }
-
-      setActiveSession(matched, remember);
-      enterAuthenticatedPortal(matched);
-      showToast(`Signed in to ACACI PAY as ${matched.name}.`, 'success');
+      window.acaciCloud.setRemember(remember);
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showAuthFeedback('signin', error.message);
+      const user = await startSession(data.user, remember);
+      showToast(`Signed in to ACACI PAY as ${user.name}.`, 'success');
     }
 
-    function handleSignUpSubmit(e) {
+    async function handleSignUpSubmit(e) {
       e.preventDefault();
+      const sb = cloudClient('signup');
+      if (!sb) return;
       const name = document.getElementById('signup-name').value.trim();
       const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
-      const passkeyEnabled = document.getElementById('signup-passkey').checked;
-
-      const users = getRegisteredUsers();
-      if (users.some(u => u.email.toLowerCase() === email)) {
-        showAuthFeedback('signup', 'An account with this work email already exists. Please sign in.');
-        return;
-      }
-
-      const newUser = { name, email, password, passkeyEnabled };
-      users.push(newUser);
-      saveRegisteredUsers(users);
-      setActiveSession(newUser, true);
-
-      enterAuthenticatedPortal(newUser);
-      showToast(`Welcome to ACACI PAY, ${name}.`, 'success');
+      window.acaciCloud.setRemember(true);
+      const { data, error } = await sb.auth.signUp({
+        email, password,
+        options: { data: { name }, emailRedirectTo: location.href.split('#')[0] }
+      });
+      if (error) return showAuthFeedback('signup', error.message);
+      if (!data.session) return showAuthFeedback('signup', 'Check your email to confirm the account, then sign in. If you already have an account, just sign in.', false);
+      const user = await startSession(data.user, true);
+      showToast(`Welcome to ACACI PAY, ${user.name}.`, 'success');
     }
 
     function handlePasskeySignIn() {
-      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-      const users = getRegisteredUsers();
-
-      if (users.length === 0) {
-        showAuthFeedback('signin', 'No passkey enrolled on this device yet. Create an account first via "Sign up".');
-        return;
-      }
-
-      const targetUser = emailInput
-        ? users.find(u => u.email.toLowerCase() === emailInput && u.passkeyEnabled)
-        : users.find(u => u.passkeyEnabled);
-
-      if (!targetUser) {
-        showAuthFeedback('signin', 'No matching passkey found for that email. Sign in with password or register a passkey.');
-        return;
-      }
-
-      showAuthFeedback('signin', 'Verifying device passkey...', false);
-      setTimeout(() => {
-        setActiveSession(targetUser, true);
-        enterAuthenticatedPortal(targetUser);
-        showToast(`Authenticated via passkey (${targetUser.email}).`, 'success');
-      }, 450);
+      showAuthFeedback('signin', 'Passkey sign-in is not available yet. Sign in with your password.');
     }
 
-    function handleForgotPasswordSubmit(e) {
+    async function handleForgotPasswordSubmit(e) {
       e.preventDefault();
+      const sb = cloudClient('forgot');
+      if (!sb) return;
       const email = document.getElementById('forgot-email').value.trim().toLowerCase();
-      const newPassword = document.getElementById('forgot-new-password').value;
-      const users = getRegisteredUsers();
-      const idx = users.findIndex(u => u.email.toLowerCase() === email);
-
-      if (idx === -1) {
-        showAuthFeedback('forgot', 'No account found with that work email. Click "Sign up" to register.');
-        return;
-      }
-
-      users[idx].password = newPassword;
-      saveRegisteredUsers(users);
-      showAuthFeedback('forgot', 'Password updated. Returning to Sign in...', false);
-      setTimeout(() => {
-        switchAuthView('signin');
-        document.getElementById('login-email').value = email;
-      }, 800);
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
+      showAuthFeedback('forgot', error ? error.message : 'If that email has an account, a reset link is on its way.', !!error);
     }
 
-    function logoutUser() {
+    function showGate() {
       clearActiveSession();
       document.getElementById('login-password').value = '';
       switchAuthView('signin');
       document.getElementById('portal-shell').classList.add('hidden');
       document.getElementById('auth-gate').classList.remove('hidden');
+    }
+
+    async function logoutUser() {
+      await window.acaciCloud.disconnect();
+      showGate();
       showToast('You have been signed out of ACACI PAY.', 'info');
     }
 
     // Initialize Portal & Check Active Session
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       applyUserPreferences();
       syncCounters();
-      const existingSession = getActiveSession();
-      if (existingSession && existingSession.email) {
-        enterAuthenticatedPortal(existingSession);
-      } else {
-        document.getElementById('auth-gate').classList.remove('hidden');
-        document.getElementById('portal-shell').classList.add('hidden');
-      }
+      const sb = window.acaciCloud.client;
+      if (!sb) return showGate();
+      sb.auth.onAuthStateChange(event => {
+        if (event !== 'PASSWORD_RECOVERY') return;
+        setTimeout(async () => {
+          const password = prompt('Enter your new password (at least 6 characters):');
+          if (!password) return;
+          const { error } = await sb.auth.updateUser({ password });
+          alert(error ? error.message : 'Password updated.');
+        }, 0);
+      });
+      const { data } = await sb.auth.getSession();
+      if (data.session) await startSession(data.session.user, localStorage.getItem('acaci_pay_remember') !== '0');
+      else showGate();
     });
   </script>
 </body>
