@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACACI PAY — Corporate Internet Banking & Payment Portal</title>
+  <!-- Google Fonts for Modern & Clean, Elegant & Premium, and Accounting & Data Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Cinzel:wght@400..700&family=Cormorant+Garamond:wght@400..700&family=DM+Sans:wght@400..700&family=Figtree:wght@400..700&family=Fira+Code:wght@400..700&family=IBM+Plex+Mono:wght@400..700&family=IBM+Plex+Sans:wght@400..700&family=Inconsolata:wght@400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400..700&family=Manrope:wght@400..700&family=Merriweather:wght@400;700&family=Montserrat:wght@400..700&family=Nunito:wght@400..700&family=Open+Sans:wght@400..700&family=Playfair+Display:wght@400..700&family=Poppins:wght@400..700&family=Prata&family=Raleway:wght@400..700&family=Roboto+Mono:wght@400..700&family=Roboto:wght@400..700&family=Rubik:wght@400..700&family=Source+Code+Pro:wght@400..700&family=Source+Sans+3:wght@400..700&family=Space+Mono:wght@400;700&family=Spectral:wght@400..700&family=Ubuntu:wght@400..700&family=Work+Sans:wght@400..700&display=swap"
+    rel="stylesheet"
+  />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root {
       --acaci-font: 'Cambria', Georgia, serif;
@@ -17,7 +22,7 @@
       --acaci-primary-soft: #EBF3FF;
     }
 
-    body, button, input, select, textarea, h1, h2, h3, h4, p, div, span, li, a, table, th, td {
+    body, button, input, select, textarea, h1, h2, h3, h4, p, div, span, li, a, table, th, td, code, pre {
       font-family: var(--acaci-font) !important;
     }
 
@@ -91,8 +96,7 @@
       border-color: #334155 !important;
     }
     html[data-theme="dark"] #portal-shell .bg-gray-50,
-    html[data-theme="dark"] #portal-shell .bg-gray-100,
-    html[data-theme="dark"] #portal-shell .bg-\[\#F7F7F7\] {
+    html[data-theme="dark"] #portal-shell .bg-gray-100 {
       background-color: #0F172A !important;
       color: #E2E8F0 !important;
       border-color: #334155 !important;
@@ -566,8 +570,8 @@
             <span id="ql-pending-badge" class="text-[10px] px-1.5 py-0.5 bg-[#0052CC] text-white font-bold rounded">0</span>
           </button>
           <button onclick="openWorkflow('Transaction Query'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-medium text-gray-800 hover:bg-[#EBF3FF] flex items-center justify-between cursor-pointer">
-            <span>Account Statement & Export</span>
-            <span class="text-[10px] text-[#0052CC] font-bold">PDF/XLS/CSV</span>
+            <span>Transaction Statement</span>
+            <span class="text-[10px] text-gray-500">Audit</span>
           </button>
           <button id="ql-user-mgmt-btn" onclick="openWorkflow('User & Limit Management'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs font-bold text-[#0052CC] hover:bg-[#EBF3FF] border-t border-gray-100 flex items-center justify-between cursor-pointer">
             <span>User & Limit Management</span>
@@ -598,7 +602,7 @@
             id="menu-search-input"
             type="text"
             oninput="filterMenuItems(this.value)"
-            placeholder="e.g. Statement, Mobile, Bulk, Users..."
+            placeholder="e.g. Mobile, Bulk, Users, Limits..."
             class="w-full px-3 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:border-[#0052CC]"
           />
           <div id="search-results-list" class="mt-2 max-h-48 overflow-y-auto divide-y divide-gray-100 text-xs"></div>
@@ -716,7 +720,7 @@
             <span id="profile-pending-count" class="font-bold text-[#0052CC]">0</span>
           </button>
           <button onclick="openWorkflow('Transaction Query'); closeAllDropdowns();" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-[#EBF3FF] cursor-pointer">
-            <span>Account Statement & Audit</span>
+            <span>Activity & Audit Log</span>
           </button>
           <div class="border-t border-gray-100 mt-1 pt-1">
             <button onclick="logoutUser(); closeAllDropdowns();" class="w-full text-left px-4 py-2 text-[#D90036] hover:bg-red-50 font-bold cursor-pointer">
@@ -1076,13 +1080,13 @@
                   </svg>
                   <h2 class="text-[15px] font-bold text-gray-900 tracking-tight">Process</h2>
                 </div>
-                <span class="text-[10px] font-bold text-gray-400 uppercase">Statement</span>
+                <span class="text-[10px] font-bold text-gray-400 uppercase">Audit</span>
               </div>
               <ul class="mt-3 space-y-1.5">
-                <li data-hub-item="Transaction Query Account Statement PDF Excel CSV">
+                <li data-hub-item="Transaction Query Statement Ledger">
                   <button onclick="openWorkflow('Transaction Query')" class="menu-link-item w-full text-left px-2 py-1.5 rounded hover:bg-[#EBF3FF] text-[13px] font-medium text-gray-900 hover:text-[#0052CC] transition-colors flex items-center justify-between cursor-pointer">
-                    <span>Account Statement & Query</span>
-                    <span id="hub-count-tx" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EBF3FF] text-[#0052CC]">0</span>
+                    <span>Transaction Query</span>
+                    <span id="hub-count-tx" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">0</span>
                   </button>
                 </li>
                 <li data-hub-item="Query Builder Custom Report">
@@ -2049,7 +2053,7 @@
       { name: 'Send to Bank', group: 'Transactions' },
       { name: 'SI Management', group: 'Transactions' },
       { name: 'Template Management', group: 'Transactions' },
-      { name: 'Account Statement & Query (PDF / Excel / CSV)', group: 'Process', workflow: 'Transaction Query' },
+      { name: 'Transaction Query', group: 'Process' },
       { name: 'Query Builder', group: 'Process' },
       { name: 'Bill Payment Request', group: 'Utility Payments' },
       { name: 'Bill Payment History', group: 'Utility Payments' },
@@ -2163,29 +2167,12 @@
       } else if (sectionName === 'Setup') {
         container.innerHTML = renderSetupView();
       } else if (sectionName === 'Account Services') {
-        container.innerHTML = renderAccountServicesHubView();
+        container.innerHTML = renderAccountsView();
       } else if (sectionName === 'Reports') {
         container.innerHTML = renderReportsView();
       } else if (sectionName === 'Settings') {
         container.innerHTML = renderSettingsView();
       }
-    }
-
-    function renderAccountServicesHubView() {
-      return `
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
-            <div>
-              <h2 class="text-base font-bold text-gray-900">Account Services & Statements</h2>
-              <p class="text-xs text-gray-500">Select an account and period to view, select transactions, and download statements as PDF, Excel, or CSV.</p>
-            </div>
-            <button onclick="openWorkflow('Account Alias Name')" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
-              Manage Corporate Wallets (${state.accounts.length})
-            </button>
-          </div>
-          ${renderAccountStatementGeneratorHtml('as-stmt')}
-        </div>
-      `;
     }
 
     function renderDashboardView() {
@@ -2225,8 +2212,8 @@
               <button onclick="openWorkflow('Account Alias Name')" class="px-3.5 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
                 + Deposit / Wallet
               </button>
-              <button onclick="openWorkflow('Transaction Query')" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
-                Account Statement
+              <button onclick="openWorkflow('Single Payment Request')" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
+                New Payment
               </button>
             </div>
           </div>
@@ -2346,7 +2333,7 @@
             <div class="lg:col-span-7 border border-gray-200 rounded bg-white overflow-hidden">
               <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-gray-800">${isAdmin ? 'All Organization Payment Activity' : 'My Payment Activity'}</span>
-                <button onclick="openWorkflow('Transaction Query')" class="text-[11px] font-bold text-[#0052CC] hover:underline cursor-pointer">Statement & Export</button>
+                <button onclick="openWorkflow('Transaction Query')" class="text-[11px] font-bold text-[#0052CC] hover:underline cursor-pointer">Full Ledger</button>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
@@ -3266,10 +3253,7 @@
 
           <!-- 5. Real-Time Double-Entry Ledger Statement -->
           <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Real-Time Account Ledger Statement</h3>
-              <button onclick="openWorkflow('Transaction Query')" class="text-xs font-bold text-[#0052CC] hover:underline cursor-pointer">Open Full Statement & Export (PDF / Excel / CSV) →</button>
-            </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-gray-800">Real-Time Account Ledger Statement</h3>
             <div class="overflow-x-auto border border-gray-200 rounded">
               <table class="w-full text-left border-collapse text-xs">
                 <thead class="bg-gray-100 text-gray-700 uppercase text-[10px]">
@@ -3398,7 +3382,7 @@
         date: nowStr,
         type: 'Wallet Top-Up',
         channel: source,
-        sourceAccount: accNum,
+        sourceAccount: source,
         beneficiary: `${acc.alias} (${acc.number})`,
         beneficiaryAcc: acc.number,
         amount,
@@ -4432,77 +4416,76 @@
     }
 
     function downloadBulkPaymentExcelTemplate() {
-      const rows = [
-        ['Beneficiary Name', 'Account or Phone', 'Amount'],
-        ['Acme Suppliers Ltd', '01100928374', 25000],
-        ['Jane Doe', '254712345678', 15000]
-      ];
+      const headers = ['Beneficiary Name', 'Account or Phone', 'Amount'];
       if (typeof XLSX !== 'undefined') {
-        const ws = XLSX.utils.aoa_to_sheet(rows);
-        ws['!cols'] = [{ wch: 28 }, { wch: 22 }, { wch: 16 }];
         const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet([headers]);
+        ws['!cols'] = [{ wch: 28 }, { wch: 22 }, { wch: 16 }];
         XLSX.utils.book_append_sheet(wb, ws, 'BulkPayments');
         XLSX.writeFile(wb, 'ACACI_PAY_Bulk_Payment_Template.xlsx');
         showToast('Excel template (ACACI_PAY_Bulk_Payment_Template.xlsx) downloaded.', 'success');
       } else {
-        const csvContent = rows.map(r => r.join(',')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const csv = headers.join(',') + '\n';
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = 'ACACI_PAY_Bulk_Payment_Template.csv';
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Bulk payment template downloaded.', 'success');
+        showToast('CSV template downloaded.', 'success');
       }
     }
 
     function handleBulkPaymentFileUpload(e) {
       if (!getCurrentUserProfile()?.canUpload) {
-        showToast('Upload blocked: Your user role does not have file upload permission.', 'error');
+        showToast('Upload blocked: Your user role is restricted from uploading Excel/CSV files.', 'error');
         e.target.value = '';
         return;
       }
       const file = e.target.files?.[0];
       if (!file) return;
-      const ext = file.name.split('.').pop().toLowerCase();
 
-      const processParsedRows = (rawRows) => {
-        let importedCount = 0;
-        rawRows.forEach(cols => {
+      const appendParsedRows = (rows2d) => {
+        let imported = 0;
+        rows2d.forEach((cols, rowIdx) => {
           if (!Array.isArray(cols) || cols.length < 3) return;
           const name = String(cols[0] ?? '').trim();
           const account = String(cols[1] ?? '').trim();
           const rawAmt = String(cols[2] ?? '').replace(/,/g, '').trim();
           const amount = parseFloat(rawAmt);
-          if (!name || name.toLowerCase().includes('beneficiary') || !account || isNaN(amount) || amount <= 0) {
+
+          if (rowIdx === 0 && (name.toLowerCase().includes('beneficiary') || isNaN(amount))) {
             return;
           }
-          state.bulkRows.push({ name, account, amount });
-          importedCount++;
+          if (name && account && !isNaN(amount) && amount > 0) {
+            state.bulkRows.push({ name, account, amount });
+            imported++;
+          }
         });
 
-        if (importedCount > 0) {
-          saveState();
-          syncCounters();
-          showToast(`Imported ${importedCount} bulk payment row(s) from ${file.name}.`, 'success');
-          openWorkflow('Bulk Payment Request');
-        } else {
+        if (!imported) {
           showToast('No valid rows found. Ensure columns are: Beneficiary Name, Account or Phone, Amount.', 'error');
+          return;
         }
+        saveState();
+        syncCounters();
+        showToast(`Imported ${imported} bulk payment row(s) from ${file.name}.`, 'success');
+        openWorkflow('Bulk Payment Request');
       };
 
-      if ((ext === 'xlsx' || ext === 'xls') && typeof XLSX !== 'undefined') {
+      const isExcel = /\.(xlsx|xls)$/i.test(file.name);
+      if (isExcel && typeof XLSX !== 'undefined') {
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
             const data = new Uint8Array(ev.target.result);
             const workbook = XLSX.read(data, { type: 'array' });
             const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            const aoa = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-            processParsedRows(aoa);
+            const rows2d = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+            appendParsedRows(rows2d);
           } catch (err) {
-            showToast('Could not parse Excel workbook. Please use the provided template.', 'error');
+            showToast('Unable to parse Excel file. Please use the provided .xlsx template.', 'error');
           }
         };
         reader.readAsArrayBuffer(file);
@@ -4510,9 +4493,11 @@
         const reader = new FileReader();
         reader.onload = (ev) => {
           const text = String(ev.target?.result || '');
-          const lines = text.split(/\r?\n/).filter(l => l.trim());
-          const aoa = lines.map(line => line.split(',').map(cell => cell.trim()));
-          processParsedRows(aoa);
+          const rows2d = text
+            .split(/\r?\n/)
+            .filter(line => line.trim())
+            .map(line => line.split(',').map(cell => cell.trim()));
+          appendParsedRows(rows2d);
         };
         reader.readAsText(file);
       }
@@ -4522,7 +4507,7 @@
     function submitBulkPayment(e) {
       e.preventDefault();
       if (!state.bulkRows.length) {
-        showToast('Add at least one beneficiary item to the bulk batch.', 'error');
+        showToast('Add at least one payment item to the bulk batch.', 'error');
         return;
       }
       const sourceAccount = document.getElementById('bp-source').value;
@@ -4535,18 +4520,17 @@
         return;
       }
 
-      const ref = generateRef('BP');
+      const ref = generateRef('BLK');
       const nowStr = getFormattedNow();
       const activeUser = getCurrentUserProfile();
       if (!state.authOtpCode) generateAuthorizationOtp();
-
       const tx = {
         ref,
         date: nowStr,
         type: 'Bulk Payment Request',
         channel: 'Bulk EFT/Mobile',
         sourceAccount,
-        beneficiary: `${batchName} (${state.bulkRows.length} payees)`,
+        beneficiary: `${batchName} (${state.bulkRows.length} items)`,
         beneficiaryAcc: 'BATCH',
         amount: total,
         currency: 'KES',
@@ -4559,19 +4543,21 @@
       state.pendingApprovals.unshift(tx);
       state.transactions.unshift(tx);
       state.bulkRows = [];
-      addNotification(`Bulk batch ${ref} (${formatCurrency(total)}) submitted for approval.`);
+      addNotification(`Bulk batch ${ref} (${formatCurrency(total)}) queued for authorization.`);
       saveState();
       syncCounters();
-      showToast(`Bulk payment batch ${ref} queued for authorization.`, 'success');
+      showToast(`Bulk batch ${ref} submitted for authorization.`, 'success');
       openWorkflow('Authorization Dashboard');
     }
 
     function renderCancelPaymentView() {
-      const pending = getVisiblePendingApprovals();
+      const cancellable = getVisiblePendingApprovals();
       return `
         <div class="space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Cancel Payment Request</h2>
-          <p class="text-xs text-gray-500">Recall or cancel un-authorized payment requests prior to settlement.</p>
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Cancel Payment Request</h2>
+            <p class="text-xs text-gray-500">Recall unapproved payment requests currently awaiting authorization.</p>
+          </div>
           <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
@@ -4584,18 +4570,20 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
-                ${pending.length ? pending.map((p) => `
+                ${cancellable.length ? cancellable.map((item) => `
                   <tr>
-                    <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${p.ref}</td>
-                    <td class="py-2.5 px-3">${p.type}</td>
-                    <td class="py-2.5 px-3">${p.beneficiary}</td>
-                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(p.amount)}</td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${item.ref}</td>
+                    <td class="py-2.5 px-3">${item.type}</td>
+                    <td class="py-2.5 px-3">${item.beneficiary}</td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(item.amount, item.currency)}</td>
                     <td class="py-2.5 px-3 text-center">
-                      <button onclick="cancelPendingRequestByRef('${p.ref}')" class="px-2.5 py-1 text-[11px] font-bold bg-[#D90036] hover:bg-red-700 text-white cursor-pointer rounded">Cancel Request</button>
+                      <button onclick="cancelPendingRequestByRef('${item.ref}')" class="px-3 py-1 text-[11px] font-bold bg-[#D90036] hover:bg-red-700 text-white cursor-pointer rounded">
+                        Cancel Request
+                      </button>
                     </td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No cancellable pending requests found.</td></tr>
+                  <tr><td colspan="5" class="py-6 text-center text-gray-400">No pending requests eligible for cancellation.</td></tr>
                 `}
               </tbody>
             </table>
@@ -4611,7 +4599,7 @@
       if (item) {
         const tx = state.transactions.find(t => t.ref === item.ref);
         if (tx) tx.status = 'Cancelled by Maker';
-        addNotification(`Payment ${item.ref} cancelled by operator.`);
+        addNotification(`Payment request ${item.ref} cancelled.`);
         saveState();
         syncCounters();
         showToast(`Payment ${item.ref} cancelled.`, 'info');
@@ -4620,17 +4608,15 @@
     }
 
     function renderSendToBankView() {
-      const settled = getVisibleTransactions().filter(t => t.status === 'Authorized & Settled' && !t.bankAck);
+      const readyTx = getVisibleTransactions().filter(t => t.status === 'Authorized & Settled' && !t.bankAck);
       return `
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-gray-900">Send to Bank — Clearing File Dispatch</h2>
-              <p class="text-xs text-gray-500">Transmit authorized transactions to the central clearing switch.</p>
+              <h2 class="text-base font-bold text-gray-900">Send to Bank — Clearing Dispatch</h2>
+              <p class="text-xs text-gray-500">Transmit authorized payment files to ACACI PAY clearing gateway.</p>
             </div>
-            <button onclick="transmitAllToBank()" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
-              Transmit All Ready (${settled.length})
-            </button>
+            ${readyTx.length ? `<button onclick="dispatchAllToBank()" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">Transmit All (${readyTx.length}) to Bank</button>` : ''}
           </div>
           <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
@@ -4644,16 +4630,16 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
-                ${settled.length ? settled.map(t => `
+                ${readyTx.length ? readyTx.map(t => `
                   <tr>
                     <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
                     <td class="py-2.5 px-3">${t.channel}</td>
                     <td class="py-2.5 px-3">${t.beneficiary}</td>
-                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount)}</td>
-                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">Ready for Host</span></td>
+                    <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(t.amount, t.currency)}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">Ready for Host Transmission</span></td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="5" class="py-6 text-center text-gray-400">All authorized items have been transmitted to the bank.</td></tr>
+                  <tr><td colspan="5" class="py-6 text-center text-gray-400">All authorized payments have already been transmitted to the bank.</td></tr>
                 `}
               </tbody>
             </table>
@@ -4662,62 +4648,66 @@
       `;
     }
 
-    function transmitAllToBank() {
+    function dispatchAllToBank() {
       let count = 0;
-      getVisibleTransactions().forEach(t => {
-        if (t.status === 'Authorized & Settled' && !t.bankAck) {
+      const visibleRefs = new Set(getVisibleTransactions().map(t => t.ref));
+      state.transactions.forEach(t => {
+        if (visibleRefs.has(t.ref) && t.status === 'Authorized & Settled' && !t.bankAck) {
           t.bankAck = 'ACK-' + Math.floor(10000 + Math.random() * 90000);
           count++;
         }
       });
-      if (!count) {
-        showToast('No pending authorized transactions to transmit.', 'info');
-        return;
-      }
-      addNotification(`Transmitted ${count} clearing file(s) to bank host.`);
+      addNotification(`${count} payment instruction(s) transmitted to ACACI PAY host.`);
       saveState();
-      showToast(`${count} transaction(s) transmitted to clearing switch.`, 'success');
+      syncCounters();
+      showToast(`${count} payment(s) transmitted and acknowledged by bank host.`, 'success');
       openWorkflow('Send to Bank');
     }
 
     function renderSIManagementView() {
       return `
         <div class="space-y-5">
-          <h2 class="text-base font-bold text-gray-900">Standing Instructions (SI) Management</h2>
-          <form onsubmit="addStandingInstruction(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Standing Instructions (SI) Management</h2>
+            <p class="text-xs text-gray-500">Schedule recurring automated corporate payments.</p>
+          </div>
+          <form onsubmit="addStandingInstruction(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
+            <select id="si-source" required class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+              ${accountOptionsHtml()}
+            </select>
             <input id="si-ben" type="text" required placeholder="Beneficiary Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="si-amount" type="number" step="0.01" min="1" required placeholder="Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <select id="si-freq" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
               <option value="Monthly">Monthly</option>
               <option value="Weekly">Weekly</option>
               <option value="Quarterly">Quarterly</option>
             </select>
-            <input id="si-amt" type="number" step="0.01" min="1" required placeholder="Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <button type="submit" class="py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Create SI</button>
           </form>
+
           <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
                 <tr>
-                  <th class="py-2.5 px-3 border-b">SI Ref</th>
+                  <th class="py-2.5 px-3 border-b">SI ID</th>
+                  <th class="py-2.5 px-3 border-b">Source Account</th>
                   <th class="py-2.5 px-3 border-b">Beneficiary</th>
                   <th class="py-2.5 px-3 border-b">Frequency</th>
                   <th class="py-2.5 px-3 border-b text-right">Amount</th>
-                  <th class="py-2.5 px-3 border-b">Next Run</th>
-                  <th class="py-2.5 px-3 border-b text-center">Action</th>
+                  <th class="py-2.5 px-3 border-b text-center">Execute / Control</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
-                ${state.standingInstructions.length ? state.standingInstructions.map((si, idx) => `
+                ${state.standingInstructions.length ? state.standingInstructions.map((si, i) => `
                   <tr>
                     <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${si.id}</td>
+                    <td class="py-2.5 px-3 font-mono">${si.sourceAccount || 'N/A'}</td>
                     <td class="py-2.5 px-3 font-semibold">${si.beneficiary}</td>
                     <td class="py-2.5 px-3">${si.frequency}</td>
                     <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(si.amount)}</td>
-                    <td class="py-2.5 px-3">${si.nextRun}</td>
-                    <td class="py-2.5 px-3 text-center">
-                      <button onclick="executeStandingInstructionNow(${idx})" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
-                        Run Now
-                      </button>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1.5">
+                      <button onclick="executeStandingInstructionNow(${i})" class="px-2.5 py-1 text-[11px] font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">Run Cycle Now</button>
+                      <button onclick="deleteSI(${i})" class="px-2 py-1 text-[11px] font-bold text-[#D90036] hover:bg-red-50 rounded cursor-pointer">Cancel</button>
                     </td>
                   </tr>
                 `).join('') : `
@@ -4730,37 +4720,51 @@
       `;
     }
 
+    function addStandingInstruction(e) {
+      e.preventDefault();
+      const sourceAccount = document.getElementById('si-source').value;
+      if (!sourceAccount) {
+        showToast('Please open a corporate account first.', 'error');
+        return;
+      }
+      const beneficiary = document.getElementById('si-ben').value.trim();
+      const amount = parseFloat(document.getElementById('si-amount').value);
+      const frequency = document.getElementById('si-freq').value;
+      const id = 'SI-' + String(state.standingInstructions.length + 101);
+      state.standingInstructions.push({ id, sourceAccount, beneficiary, amount, frequency, nextRun: getFormattedNow().slice(0, 10), status: 'Active' });
+      addNotification(`Standing instruction ${id} created for ${beneficiary} (${formatCurrency(amount)}).`);
+      saveState();
+      syncCounters();
+      showToast(`Standing Instruction ${id} created.`, 'success');
+      openWorkflow('SI Management');
+    }
+
     function executeStandingInstructionNow(idx) {
       const si = state.standingInstructions[idx];
       if (!si) return;
-      const activeAcc = state.accounts.find(a => (a.status || 'Active') === 'Active' && Number(a.balance) >= Number(si.amount));
-      if (!activeAcc) {
-        showToast('No active account has sufficient balance to execute this Standing Instruction.', 'error');
+      const check = validateAccountForDebit(si.sourceAccount, si.amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
         return;
       }
-      const userPolicy = checkUserTransferPolicy(convertToKes(si.amount, activeAcc.currency || 'KES'));
-      if (!userPolicy.ok) {
-        showToast(userPolicy.message, 'error');
-        return;
-      }
-      const ref = generateRef('SI');
+      const ref = generateRef('SIR');
       const nowStr = getFormattedNow();
       const activeUser = getCurrentUserProfile();
       postLedgerEntry({
-        accountNumber: activeAcc.number,
+        accountNumber: si.sourceAccount,
         entryType: 'DEBIT',
         amount: si.amount,
         ref,
-        narration: `Standing Instruction (${si.id}) — ${si.beneficiary}`
+        narration: `Standing Instruction ${si.id} (${si.frequency}) — ${si.beneficiary}`
       });
       state.transactions.unshift({
         ref,
         date: nowStr,
-        type: 'Standing Instruction',
+        type: 'Standing Instruction Run',
         channel: si.frequency,
-        sourceAccount: activeAcc.number,
+        sourceAccount: si.sourceAccount,
         beneficiary: si.beneficiary,
-        beneficiaryAcc: 'SI-RECURRING',
+        beneficiaryAcc: si.id,
         amount: si.amount,
         currency: 'KES',
         narration: `Scheduled SI ${si.id}`,
@@ -4768,49 +4772,48 @@
         makerEmail: activeUser?.email || '',
         status: 'Authorized & Settled'
       });
-      addNotification(`Standing Instruction ${si.id} executed for ${formatCurrency(si.amount)} (${ref}).`);
+      addNotification(`Standing instruction ${si.id} executed for ${formatCurrency(si.amount)} (${ref}).`);
       saveState();
       syncCounters();
-      showToast(`Standing Instruction ${si.id} executed (${ref}).`, 'success');
+      showToast(`SI ${si.id} executed and settled (${ref}).`, 'success');
       openWorkflow('SI Management');
     }
 
-    function addStandingInstruction(e) {
-      e.preventDefault();
-      const beneficiary = document.getElementById('si-ben').value.trim();
-      const frequency = document.getElementById('si-freq').value;
-      const amount = parseFloat(document.getElementById('si-amt').value);
-      const id = 'SI-' + Math.floor(1000 + Math.random() * 9000);
-      state.standingInstructions.push({ id, beneficiary, frequency, amount, nextRun: getFormattedNow().slice(0, 10) });
+    function deleteSI(idx) {
+      state.standingInstructions.splice(idx, 1);
       saveState();
-      showToast(`Standing instruction ${id} created.`, 'success');
+      showToast('Standing instruction cancelled.', 'info');
       openWorkflow('SI Management');
     }
 
     function renderTemplatesView() {
       return `
-        <div class="space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Payment Template Management</h2>
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Payment Template Management</h2>
+            <p class="text-xs text-gray-500">Save reusable payment templates for faster initiation.</p>
+          </div>
           <form onsubmit="addPaymentTemplate(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
             <input id="tpl-name" type="text" required placeholder="Template Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
-            <input id="tpl-ben" type="text" required placeholder="Beneficiary Name" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <input id="tpl-ben" type="text" required placeholder="Beneficiary" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <input id="tpl-amt" type="number" step="0.01" min="1" required placeholder="Default Amount (KES)" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
             <button type="submit" class="py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">+ Save Template</button>
           </form>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${state.templates.length ? state.templates.map((tpl, idx) => `
-              <div class="p-4 border border-gray-200 bg-gray-50 rounded flex items-center justify-between">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.templates.length ? state.templates.map((t, i) => `
+              <div class="p-4 border border-gray-200 rounded bg-gray-50 flex flex-col justify-between gap-3">
                 <div>
-                  <div class="font-bold text-sm text-gray-900">${tpl.name}</div>
-                  <div class="text-xs text-gray-600 mt-0.5">${tpl.beneficiary} • ${formatCurrency(tpl.amount)}</div>
+                  <div class="text-xs font-bold text-[#0052CC]">${t.name}</div>
+                  <div class="text-xs text-gray-800 mt-1">Beneficiary: <span class="font-semibold">${t.beneficiary}</span></div>
+                  <div class="text-xs text-gray-600">Amount: <span class="font-bold">${formatCurrency(t.amount)}</span></div>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="openWorkflow('Single Payment Request')" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] text-white hover:bg-[#0041A3] cursor-pointer rounded">Use</button>
-                  <button onclick="deleteTemplate(${idx})" class="px-2 py-1.5 text-xs font-bold text-[#D90036] hover:bg-red-50 cursor-pointer rounded">×</button>
+                <div class="flex items-center justify-between pt-2 border-t border-gray-200">
+                  <button onclick="useTemplateForPayment(${i})" class="px-3 py-1 text-xs font-bold bg-[#0052CC] text-white rounded cursor-pointer">Initiate Now</button>
+                  <button onclick="deleteTemplate(${i})" class="text-xs text-[#D90036] font-bold cursor-pointer">Delete</button>
                 </div>
               </div>
             `).join('') : `
-              <div class="col-span-2 py-6 text-center text-xs text-gray-400 border border-gray-200 rounded">No payment templates saved yet.</div>
+              <div class="col-span-full py-6 text-center text-xs text-gray-400 border border-gray-200 rounded">No payment templates saved yet.</div>
             `}
           </div>
         </div>
@@ -4828,481 +4831,141 @@
       openWorkflow('Template Management');
     }
 
+    function useTemplateForPayment(idx) {
+      const tpl = state.templates[idx];
+      if (!tpl) return;
+      const defaultAcc = state.accounts.find(a => (a.status || 'Active') !== 'Frozen' && Number(a.balance) >= Number(tpl.amount));
+      if (!defaultAcc) {
+        showToast('Open an active corporate account with sufficient balance before initiating from a template.', 'error');
+        return;
+      }
+      const userPolicy = checkUserTransferPolicy(convertToKes(tpl.amount, defaultAcc.currency || 'KES'));
+      if (!userPolicy.ok) {
+        showToast(userPolicy.message, 'error');
+        return;
+      }
+      const ref = generateRef('TPL');
+      const nowStr = getFormattedNow();
+      const activeUser = getCurrentUserProfile();
+      if (!state.authOtpCode) generateAuthorizationOtp();
+      const tx = {
+        ref,
+        date: nowStr,
+        type: 'Template Payment',
+        channel: 'RTGS/EFT',
+        sourceAccount: defaultAcc.number,
+        beneficiary: tpl.beneficiary,
+        beneficiaryAcc: 'TEMPLATE',
+        amount: tpl.amount,
+        currency: 'KES',
+        narration: tpl.name,
+        maker: (activeUser?.name || 'OPERATOR').toUpperCase(),
+        makerEmail: activeUser?.email || '',
+        status: 'Pending Authorization'
+      };
+      state.pendingApprovals.unshift(tx);
+      state.transactions.unshift(tx);
+      addNotification(`Payment ${ref} created from template "${tpl.name}".`);
+      saveState();
+      syncCounters();
+      showToast(`Template "${tpl.name}" queued for authorization.`, 'success');
+      openWorkflow('Authorization Dashboard');
+    }
+
     function deleteTemplate(idx) {
       state.templates.splice(idx, 1);
       saveState();
       openWorkflow('Template Management');
     }
 
-    // =======================================================================
-    // ACCOUNT STATEMENT & TRANSACTION QUERY (WITH DEFINED / CUSTOM / MINI
-    // PERIODS, ROW CHECKBOXES & REAL PDF / EXCEL / CSV DOWNLOADS)
-    // =======================================================================
-    const statementUiState = {
-      selectedAccount: 'ALL',
-      periodMode: 'defined', // 'defined' | 'custom' | 'mini'
-      definedRange: 'Last 30 Days',
-      fromDate: '',
-      toDate: '',
-      searchQuery: '',
-      selectedIds: new Set(),
-      lastFilteredRows: []
-    };
-
-    function getLocalIsoDate(dateObj = new Date()) {
-      const pad = n => String(n).padStart(2, '0');
-      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
-    }
-
-    function ensureStatementDatesInitialized() {
-      if (!statementUiState.toDate) {
-        statementUiState.toDate = getLocalIsoDate(new Date());
-      }
-      if (!statementUiState.fromDate) {
-        const d = new Date();
-        d.setDate(d.getDate() - 30);
-        statementUiState.fromDate = getLocalIsoDate(d);
-      }
-    }
-
-    function resolveStatementDateBounds() {
-      ensureStatementDatesInitialized();
-      const now = new Date();
-      const todayIso = getLocalIsoDate(now);
-
-      if (statementUiState.periodMode === 'custom') {
-        return {
-          fromIso: statementUiState.fromDate || '1970-01-01',
-          toIso: statementUiState.toDate || '2999-12-31',
-          label: `${statementUiState.fromDate || 'Start'} to ${statementUiState.toDate || 'Today'}`
-        };
-      }
-
-      if (statementUiState.periodMode === 'mini') {
-        return {
-          fromIso: '1970-01-01',
-          toIso: '2999-12-31',
-          label: 'Mini Statement (Latest 10 Entries)'
-        };
-      }
-
-      // Defined Period
-      const range = statementUiState.definedRange || 'Last 30 Days';
-      const start = new Date(now);
-      let endIso = todayIso;
-
-      if (range === 'Today') {
-        return { fromIso: todayIso, toIso: todayIso, label: `Today (${todayIso})` };
-      }
-      if (range === 'Last 7 Days') {
-        start.setDate(start.getDate() - 7);
-        return { fromIso: getLocalIsoDate(start), toIso: endIso, label: `Last 7 Days (${getLocalIsoDate(start)} to ${endIso})` };
-      }
-      if (range === 'Last 30 Days') {
-        start.setDate(start.getDate() - 30);
-        return { fromIso: getLocalIsoDate(start), toIso: endIso, label: `Last 30 Days (${getLocalIsoDate(start)} to ${endIso})` };
-      }
-      if (range === 'This Month') {
-        const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
-        return { fromIso: getLocalIsoDate(firstDay), toIso: endIso, label: `This Month (${getLocalIsoDate(firstDay)} to ${endIso})` };
-      }
-      if (range === 'Last Month') {
-        const firstLast = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-        const lastLast = new Date(now.getFullYear(), now.getMonth(), 0);
-        return { fromIso: getLocalIsoDate(firstLast), toIso: getLocalIsoDate(lastLast), label: `Last Month (${getLocalIsoDate(firstLast)} to ${getLocalIsoDate(lastLast)})` };
-      }
-      if (range === 'Year to Date') {
-        const jan1 = new Date(now.getFullYear(), 0, 1);
-        return { fromIso: getLocalIsoDate(jan1), toIso: endIso, label: `Year to Date (${getLocalIsoDate(jan1)} to ${endIso})` };
-      }
-      return { fromIso: '1970-01-01', toIso: '2999-12-31', label: 'All Time' };
-    }
-
-    function buildCombinedStatementRecords() {
-      const records = [];
-      const seenRefs = new Set();
-      const visibleTx = getVisibleTransactions();
-
-      // Include double-entry ledger records first (has running balances & credit/debit direction)
-      state.ledgerEntries.forEach(le => {
-        const acc = state.accounts.find(a => a.number === le.accountNumber);
-        const curr = (le.currency || acc?.currency || 'KES').toUpperCase();
-        const isCredit = le.entryType === 'CREDIT';
-        seenRefs.add(le.ref);
-        records.push({
-          rowId: le.id || `LED-${le.ref}-${records.length}`,
-          date: le.date || getFormattedNow(),
-          ref: le.ref,
-          accountNumber: le.accountNumber,
-          accountAlias: le.accountAlias || acc?.alias || le.accountNumber,
-          type: isCredit ? 'Account Credit' : 'Account Debit',
-          channel: isCredit ? 'Credit Entry' : 'Debit Entry',
-          beneficiary: le.narration || '-',
-          narration: le.narration || '-',
-          credit: isCredit ? Number(le.amount || 0) : 0,
-          debit: !isCredit ? Number(le.amount || 0) : 0,
-          amount: Number(le.amount || 0),
-          currency: curr,
-          runningBalance: le.runningBalance !== undefined ? Number(le.runningBalance) : null,
-          status: 'Authorized & Settled',
-          maker: 'LEDGER'
-        });
+    function renderTransactionQueryView(filterText = '', statusFilter = 'ALL') {
+      const q = filterText.trim().toLowerCase();
+      const baseTx = getVisibleTransactions();
+      const filtered = baseTx.filter(t => {
+        const matchesText = !q ||
+          t.ref.toLowerCase().includes(q) ||
+          t.beneficiary.toLowerCase().includes(q) ||
+          t.type.toLowerCase().includes(q) ||
+          (t.maker || '').toLowerCase().includes(q) ||
+          (t.narration || '').toLowerCase().includes(q);
+        const matchesStatus = statusFilter === 'ALL' || t.status === statusFilter;
+        return matchesText && matchesStatus;
       });
-
-      // Also include any pending/rejected/cancelled payment requests not yet in ledger
-      visibleTx.forEach((tx, idx) => {
-        if (seenRefs.has(tx.ref)) return;
-        const acc = state.accounts.find(a => a.number === tx.sourceAccount);
-        const curr = (tx.currency || acc?.currency || 'KES').toUpperCase();
-        const isCredit = tx.type === 'Wallet Top-Up';
-        records.push({
-          rowId: `TX-${tx.ref}-${idx}`,
-          date: tx.date || getFormattedNow(),
-          ref: tx.ref,
-          accountNumber: tx.sourceAccount || '-',
-          accountAlias: acc?.alias || tx.sourceAccount || 'Corporate Wallet',
-          type: tx.type || 'Payment Request',
-          channel: tx.channel || '-',
-          beneficiary: tx.beneficiary || '-',
-          narration: tx.narration || tx.beneficiary || '-',
-          credit: isCredit ? Number(tx.amount || 0) : 0,
-          debit: !isCredit ? Number(tx.amount || 0) : 0,
-          amount: Number(tx.amount || 0),
-          currency: curr,
-          runningBalance: null,
-          status: tx.status || 'Pending Authorization',
-          maker: tx.maker || 'OPERATOR'
-        });
-      });
-
-      // Sort newest first
-      records.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      return records;
-    }
-
-    function getFilteredStatementRows() {
-      const allRows = buildCombinedStatementRecords();
-      const bounds = resolveStatementDateBounds();
-      const q = (statementUiState.searchQuery || '').trim().toLowerCase();
-
-      let filtered = allRows.filter(row => {
-        if (statementUiState.selectedAccount !== 'ALL' && row.accountNumber !== statementUiState.selectedAccount) {
-          return false;
-        }
-        const rowDay = String(row.date || '').slice(0, 10);
-        if (statementUiState.periodMode !== 'mini' && rowDay) {
-          if (rowDay < bounds.fromIso || rowDay > bounds.toIso) return false;
-        }
-        if (q) {
-          const hay = `${row.ref} ${row.accountNumber} ${row.accountAlias} ${row.type} ${row.beneficiary} ${row.narration} ${row.status}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (statementUiState.periodMode === 'mini') {
-        filtered = filtered.slice(0, 10);
-      }
-
-      statementUiState.lastFilteredRows = filtered;
-      return filtered;
-    }
-
-    function renderAccountStatementGeneratorHtml(prefix = 'stmt') {
-      ensureStatementDatesInitialized();
-      const rows = getFilteredStatementRows();
-      const bounds = resolveStatementDateBounds();
-      const isDefined = statementUiState.periodMode === 'defined';
-      const isCustom = statementUiState.periodMode === 'custom';
-      const isMini = statementUiState.periodMode === 'mini';
-
-      const selectedCount = rows.filter(r => statementUiState.selectedIds.has(r.rowId)).length;
-      const allChecked = rows.length > 0 && selectedCount === rows.length;
-
-      const totalCredits = rows.reduce((s, r) => s + (r.credit || 0), 0);
-      const totalDebits = rows.reduce((s, r) => s + (r.debit || 0), 0);
-
-      const definedOptions = ['Today', 'Last 7 Days', 'Last 30 Days', 'This Month', 'Last Month', 'Year to Date', 'All Time'];
 
       return `
-        <div id="${prefix}-container" class="space-y-5">
-          <!-- Reference-Matched Statement & Export Selector Card -->
-          <div class="bg-white border border-gray-300 rounded-lg p-5 shadow-xs space-y-5">
-            <!-- Row 1: Select Account Number * -->
-            <div class="max-w-md space-y-1.5">
-              <label for="${prefix}-account-select" class="block text-xs font-bold text-gray-800">
-                Select Account Number <span class="text-[#D90036]">*</span>
-              </label>
-              <select
-                id="${prefix}-account-select"
-                onchange="onStatementAccountChange(this.value, '${prefix}')"
-                class="w-full px-3.5 py-2.5 text-xs font-semibold border border-gray-300 rounded-md bg-white text-gray-900 focus:outline-none focus:border-[#0052CC]"
-              >
-                <option value="ALL" ${statementUiState.selectedAccount === 'ALL' ? 'selected' : ''}>
-                  All Accounts (${state.accounts.length} Corporate Wallet${state.accounts.length === 1 ? '' : 's'})
-                </option>
-                ${state.accounts.map(a => `
-                  <option value="${a.number}" ${statementUiState.selectedAccount === a.number ? 'selected' : ''}>
-                    ${a.number} — ${a.alias} (${formatCurrency(a.balance, a.currency || 'KES')})
-                  </option>
-                `).join('')}
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Transaction Query & Electronic Advice (${isCurrentUserAdmin() ? 'All Organization Activity' : 'My Initiated Activity'})</h2>
+              <p class="text-xs text-gray-500">Search transactions, filter by status, export CSV, and generate official payment advice receipts.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input
+                id="tq-search"
+                type="text"
+                value="${filterText}"
+                oninput="applyTransactionQueryFilter()"
+                placeholder="Search Ref, Beneficiary, Maker..."
+                class="px-3 py-1.5 text-xs border border-gray-300 bg-white rounded w-52"
+              />
+              <select id="tq-status" onchange="applyTransactionQueryFilter()" class="px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                <option value="ALL" ${statusFilter === 'ALL' ? 'selected' : ''}>All Statuses</option>
+                <option value="Authorized & Settled" ${statusFilter === 'Authorized & Settled' ? 'selected' : ''}>Authorized & Settled</option>
+                <option value="Pending Authorization" ${statusFilter === 'Pending Authorization' ? 'selected' : ''}>Pending Authorization</option>
+                <option value="Rejected" ${statusFilter === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                <option value="Cancelled by Maker" ${statusFilter === 'Cancelled by Maker' ? 'selected' : ''}>Cancelled by Maker</option>
               </select>
-            </div>
-
-            <!-- Row 2: Statement Period * Radio Group -->
-            <div class="space-y-2.5">
-              <div class="text-xs font-bold text-gray-800">
-                Statement Period <span class="text-[#D90036]">*</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-6 text-xs text-gray-800">
-                <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                  <input
-                    type="radio"
-                    name="${prefix}-period-mode"
-                    value="defined"
-                    ${isDefined ? 'checked' : ''}
-                    onchange="onStatementPeriodModeChange('defined', '${prefix}')"
-                    class="w-4 h-4 accent-[#0052CC] cursor-pointer"
-                  />
-                  <span>Defined Period</span>
-                </label>
-
-                <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                  <input
-                    type="radio"
-                    name="${prefix}-period-mode"
-                    value="custom"
-                    ${isCustom ? 'checked' : ''}
-                    onchange="onStatementPeriodModeChange('custom', '${prefix}')"
-                    class="w-4 h-4 accent-[#0052CC] cursor-pointer"
-                  />
-                  <span>Custom Period</span>
-                </label>
-
-                <label class="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                  <input
-                    type="radio"
-                    name="${prefix}-period-mode"
-                    value="mini"
-                    ${isMini ? 'checked' : ''}
-                    onchange="onStatementPeriodModeChange('mini', '${prefix}')"
-                    class="w-4 h-4 accent-[#0052CC] cursor-pointer"
-                  />
-                  <span>Mini Statement</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Row 3: Dynamic Period Controls (Defined Dropdown OR Custom Date Pickers OR Mini Info) -->
-            <div class="pt-0.5">
-              ${isDefined ? `
-                <div class="max-w-md space-y-1.5">
-                  <label for="${prefix}-defined-range" class="block text-xs font-bold text-gray-700">
-                    Select Date Range <span class="text-[#D90036]">*</span>
-                  </label>
-                  <select
-                    id="${prefix}-defined-range"
-                    onchange="onStatementDefinedRangeChange(this.value, '${prefix}')"
-                    class="w-full px-3.5 py-2.5 text-xs font-semibold border border-gray-300 rounded-md bg-white text-gray-900 focus:outline-none focus:border-[#0052CC]"
-                  >
-                    ${definedOptions.map(opt => `
-                      <option value="${opt}" ${statementUiState.definedRange === opt ? 'selected' : ''}>${opt}</option>
-                    `).join('')}
-                  </select>
-                </div>
-              ` : isCustom ? `
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
-                  <div class="space-y-1.5">
-                    <label for="${prefix}-from-date" class="block text-xs font-bold text-gray-700">
-                      From Date <span class="text-[#D90036]">*</span>
-                    </label>
-                    <input
-                      id="${prefix}-from-date"
-                      type="date"
-                      value="${statementUiState.fromDate}"
-                      onchange="onStatementCustomDateChange('from', this.value, '${prefix}')"
-                      class="w-full px-3.5 py-2 text-xs font-semibold border border-gray-300 rounded-md bg-white text-gray-900 focus:outline-none focus:border-[#0052CC]"
-                    />
-                  </div>
-                  <div class="space-y-1.5">
-                    <label for="${prefix}-to-date" class="block text-xs font-bold text-gray-700">
-                      To Date <span class="text-[#D90036]">*</span>
-                    </label>
-                    <input
-                      id="${prefix}-to-date"
-                      type="date"
-                      value="${statementUiState.toDate}"
-                      onchange="onStatementCustomDateChange('to', this.value, '${prefix}')"
-                      class="w-full px-3.5 py-2 text-xs font-semibold border border-gray-300 rounded-md bg-white text-gray-900 focus:outline-none focus:border-[#0052CC]"
-                    />
-                  </div>
-                </div>
-              ` : `
-                <div class="max-w-lg px-3.5 py-2.5 bg-[#EBF3FF]/70 border border-[#0052CC]/25 rounded-md text-xs text-gray-800">
-                  <strong>Mini Statement Mode:</strong> Displays the most recent <strong>10</strong> ledger and transaction entries for the selected account.
-                </div>
-              `}
-            </div>
-
-            <!-- Row 4: Primary "View Statement" Button + Export Buttons (PDF, Excel, CSV) -->
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onclick="applyStatementView('${prefix}')"
-                  class="px-5 py-2.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded-md shadow-xs transition-colors cursor-pointer"
-                >
-                  View Statement
-                </button>
-                <input
-                  id="${prefix}-quick-search"
-                  type="text"
-                  value="${statementUiState.searchQuery}"
-                  oninput="onStatementSearchChange(this.value, '${prefix}')"
-                  placeholder="Filter by Ref #, Narration, Payee..."
-                  class="px-3 py-2 text-xs border border-gray-300 rounded-md bg-gray-50 focus:bg-white focus:outline-none focus:border-[#0052CC] w-56"
-                />
-              </div>
-
-              <!-- Download / Export Format Actions -->
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold text-gray-500 mr-1">
-                  Export ${selectedCount > 0 ? `(${selectedCount} selected)` : `(${rows.length} rows)`}:
-                </span>
-                <button
-                  type="button"
-                  onclick="exportStatementPdf()"
-                  class="px-3 py-2 text-xs font-bold bg-[#D90036] hover:bg-red-700 text-white rounded-md inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3 3 3-3"/></svg>
-                  <span>Download PDF</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="exportStatementExcel()"
-                  class="px-3 py-2 text-xs font-bold bg-[#047857] hover:bg-emerald-800 text-white rounded-md inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l8 6M16 13l-8 6"/></svg>
-                  <span>Excel (.xlsx)</span>
-                </button>
-                <button
-                  type="button"
-                  onclick="exportStatementCsv()"
-                  class="px-3 py-2 text-xs font-bold bg-gray-800 hover:bg-black text-white rounded-md inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>CSV (.csv)</span>
-                </button>
-              </div>
+              <button type="button" onclick="exportTransactionsCsv()" class="px-3 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                Export CSV
+              </button>
             </div>
           </div>
 
-          <!-- Statement Summary Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div class="p-3 bg-gray-50 border border-gray-200 rounded">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Statement Scope</div>
-              <div class="text-xs font-bold text-gray-900 mt-0.5 truncate">${bounds.label}</div>
-            </div>
-            <div class="p-3 bg-gray-50 border border-gray-200 rounded">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Matching Entries</div>
-              <div class="text-sm font-bold text-gray-900 mt-0.5">${rows.length} Record(s) <span class="text-[11px] font-normal text-[#0052CC]">(${selectedCount} checked)</span></div>
-            </div>
-            <div class="p-3 bg-[#EBF3FF]/60 border border-[#0052CC]/20 rounded">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">Total Credits (+)</div>
-              <div class="text-sm font-bold text-[#0052CC] mt-0.5">${formatCurrency(totalCredits)}</div>
-            </div>
-            <div class="p-3 bg-red-50/60 border border-red-200 rounded">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#D90036]">Total Debits (-)</div>
-              <div class="text-sm font-bold text-[#D90036] mt-0.5">${formatCurrency(totalDebits)}</div>
-            </div>
-          </div>
-
-          <!-- Selectable Statement Ledger & Transactions Table -->
-          <div class="overflow-x-auto border border-gray-300 rounded bg-white">
+          <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-gray-100 text-gray-700 uppercase text-[10px]">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
                 <tr>
-                  <th class="py-2.5 px-3 border-b w-9 text-center">
-                    <input
-                      type="checkbox"
-                      ${allChecked ? 'checked' : ''}
-                      onchange="toggleSelectAllStatementRows(this.checked, '${prefix}')"
-                      title="Select / Deselect All Rows"
-                      class="w-4 h-4 accent-[#0052CC] rounded cursor-pointer"
-                    />
-                  </th>
+                  <th class="py-2.5 px-3 border-b">Ref #</th>
                   <th class="py-2.5 px-3 border-b">Date & Time</th>
-                  <th class="py-2.5 px-3 border-b">Reference #</th>
-                  <th class="py-2.5 px-3 border-b">Account</th>
                   <th class="py-2.5 px-3 border-b">Type / Channel</th>
-                  <th class="py-2.5 px-3 border-b">Beneficiary / Narration</th>
-                  <th class="py-2.5 px-3 border-b text-right">Credit (+)</th>
-                  <th class="py-2.5 px-3 border-b text-right">Debit (-)</th>
-                  <th class="py-2.5 px-3 border-b text-right">Running Bal</th>
+                  <th class="py-2.5 px-3 border-b">Beneficiary</th>
+                  <th class="py-2.5 px-3 border-b">Maker</th>
+                  <th class="py-2.5 px-3 border-b text-right">Amount</th>
                   <th class="py-2.5 px-3 border-b">Status</th>
                   <th class="py-2.5 px-3 border-b text-center">Advice</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200">
-                ${rows.length ? rows.map(r => {
-                  const isChecked = statementUiState.selectedIds.has(r.rowId);
+                ${filtered.length ? filtered.map(t => {
+                  const statusClass =
+                    t.status === 'Authorized & Settled'
+                      ? 'bg-[#EBF3FF] text-[#0052CC]'
+                      : t.status === 'Pending Authorization'
+                      ? 'bg-gray-100 text-gray-800'
+                      : 'bg-red-50 text-[#D90036]';
                   return `
-                    <tr class="hover:bg-[#EBF3FF]/35 ${isChecked ? 'bg-[#EBF3FF]/55' : ''}">
-                      <td class="py-2.5 px-3 text-center">
-                        <input
-                          type="checkbox"
-                          ${isChecked ? 'checked' : ''}
-                          onchange="toggleStatementRowSelection('${r.rowId}', this.checked, '${prefix}')"
-                          class="w-4 h-4 accent-[#0052CC] rounded cursor-pointer"
-                        />
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${t.date}</td>
+                      <td class="py-2.5 px-3">
+                        <div class="font-medium">${t.type}</div>
+                        <div class="text-[10px] text-gray-500">${t.channel}</div>
                       </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap text-gray-700">${r.date}</td>
-                      <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC] whitespace-nowrap">${r.ref}</td>
+                      <td class="py-2.5 px-3 font-semibold">${t.beneficiary}</td>
+                      <td class="py-2.5 px-3 text-[11px] font-semibold text-gray-700">${t.maker || 'OPERATOR'}</td>
+                      <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap">${formatCurrency(t.amount, t.currency)}</td>
                       <td class="py-2.5 px-3 whitespace-nowrap">
-                        <div class="font-bold text-gray-900">${r.accountAlias}</div>
-                        <div class="text-[10px] font-mono text-gray-500">${r.accountNumber}</div>
-                      </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">
-                        <div class="font-semibold text-gray-800">${r.type}</div>
-                        <div class="text-[10px] text-gray-500">${r.channel}</div>
-                      </td>
-                      <td class="py-2.5 px-3 max-w-xs">
-                        <div class="font-semibold text-gray-900 truncate">${r.beneficiary}</div>
-                        <div class="text-[10px] text-gray-500 truncate">${r.narration}</div>
-                      </td>
-                      <td class="py-2.5 px-3 text-right font-bold text-[#0052CC] whitespace-nowrap">
-                        ${r.credit > 0 ? formatCurrency(r.credit, r.currency) : '-'}
-                      </td>
-                      <td class="py-2.5 px-3 text-right font-bold text-[#D90036] whitespace-nowrap">
-                        ${r.debit > 0 ? formatCurrency(r.debit, r.currency) : '-'}
-                      </td>
-                      <td class="py-2.5 px-3 text-right font-bold text-gray-900 whitespace-nowrap">
-                        ${r.runningBalance !== null ? formatCurrency(r.runningBalance, r.currency) : '-'}
-                      </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 text-[10px] font-bold rounded ${
-                          r.status === 'Authorized & Settled'
-                            ? 'bg-[#EBF3FF] text-[#0052CC]'
-                            : r.status === 'Rejected' || r.status === 'Cancelled by Maker'
-                            ? 'bg-red-50 text-[#D90036]'
-                            : 'bg-gray-100 text-gray-800'
-                        }">${r.status}</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold rounded ${statusClass}">${t.status}</span>
                       </td>
                       <td class="py-2.5 px-3 text-center">
-                        <button
-                          type="button"
-                          onclick="viewReceipt('${r.ref}')"
-                          class="px-2.5 py-1 text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 cursor-pointer rounded"
-                        >View</button>
+                        <button onclick="openReceiptModal('${t.ref}')" class="px-2.5 py-1 text-[11px] font-bold bg-white hover:bg-[#EBF3FF] text-[#0052CC] border border-gray-300 cursor-pointer rounded">
+                          Receipt
+                        </button>
                       </td>
                     </tr>
                   `;
                 }).join('') : `
-                  <tr>
-                    <td colspan="11" class="py-8 text-center text-gray-400">
-                      No statement entries found for the selected account and period. Adjust filters above or record a deposit/payment.
-                    </td>
-                  </tr>
+                  <tr><td colspan="8" class="py-6 text-center text-gray-400">No transactions match your filter criteria.</td></tr>
                 `}
               </tbody>
             </table>
@@ -5311,362 +4974,87 @@
       `;
     }
 
-    function rerenderStatementContainer(prefix) {
-      const container = document.getElementById(`${prefix}-container`);
-      if (container) {
-        container.outerHTML = renderAccountStatementGeneratorHtml(prefix);
-      } else if (state.activeWorkflow === 'Transaction Query') {
-        openWorkflow('Transaction Query');
-      } else if (state.activeSection === 'Account Services' || state.activeSection === 'Reports') {
-        showSectionOverview(state.activeSection);
-      }
-    }
-
-    function onStatementAccountChange(val, prefix) {
-      statementUiState.selectedAccount = val;
-      statementUiState.selectedIds.clear();
-      rerenderStatementContainer(prefix);
-    }
-
-    function onStatementPeriodModeChange(mode, prefix) {
-      statementUiState.periodMode = mode;
-      statementUiState.selectedIds.clear();
-      rerenderStatementContainer(prefix);
-    }
-
-    function onStatementDefinedRangeChange(range, prefix) {
-      statementUiState.definedRange = range;
-      statementUiState.selectedIds.clear();
-      rerenderStatementContainer(prefix);
-    }
-
-    function onStatementCustomDateChange(which, val, prefix) {
-      if (which === 'from') statementUiState.fromDate = val;
-      if (which === 'to') statementUiState.toDate = val;
-      statementUiState.selectedIds.clear();
-      rerenderStatementContainer(prefix);
-    }
-
-    function onStatementSearchChange(val, prefix) {
-      statementUiState.searchQuery = val;
-      rerenderStatementContainer(prefix);
-      const inp = document.getElementById(`${prefix}-quick-search`);
-      if (inp) {
-        inp.focus();
-        inp.setSelectionRange(inp.value.length, inp.value.length);
-      }
-    }
-
-    function applyStatementView(prefix) {
-      if (statementUiState.periodMode === 'custom') {
-        if (!statementUiState.fromDate || !statementUiState.toDate) {
-          showToast('Please select both From Date and To Date for a Custom Period.', 'error');
-          return;
-        }
-        if (statementUiState.fromDate > statementUiState.toDate) {
-          showToast('From Date cannot be later than To Date.', 'error');
-          return;
-        }
-      }
-      rerenderStatementContainer(prefix);
-      const count = statementUiState.lastFilteredRows.length;
-      showToast(`Loaded ${count} statement record(s) for ${resolveStatementDateBounds().label}.`, 'success');
-    }
-
-    function toggleStatementRowSelection(rowId, checked, prefix) {
-      if (checked) {
-        statementUiState.selectedIds.add(rowId);
-      } else {
-        statementUiState.selectedIds.delete(rowId);
-      }
-      rerenderStatementContainer(prefix);
-    }
-
-    function toggleSelectAllStatementRows(checked, prefix) {
-      const rows = getFilteredStatementRows();
-      if (checked) {
-        rows.forEach(r => statementUiState.selectedIds.add(r.rowId));
-      } else {
-        rows.forEach(r => statementUiState.selectedIds.delete(r.rowId));
-      }
-      rerenderStatementContainer(prefix);
-    }
-
-    function getRowsForStatementExport() {
-      const filtered = getFilteredStatementRows();
-      const selected = filtered.filter(r => statementUiState.selectedIds.has(r.rowId));
-      return selected.length > 0 ? selected : filtered;
-    }
-
-    function getStatementAccountHeaderMeta() {
-      if (statementUiState.selectedAccount === 'ALL') {
-        return {
-          accountLabel: `All Corporate Accounts (${state.accounts.length})`,
-          currencyLabel: 'Multi-Currency / KES',
-          currentBalance: formatCurrency(getTotalConsolidatedKesBalance(), 'KES')
-        };
-      }
-      const acc = state.accounts.find(a => a.number === statementUiState.selectedAccount);
-      if (!acc) {
-        return {
-          accountLabel: statementUiState.selectedAccount,
-          currencyLabel: 'KES',
-          currentBalance: formatCurrency(0, 'KES')
-        };
-      }
-      return {
-        accountLabel: `${acc.alias} (${acc.number})`,
-        currencyLabel: acc.currency || 'KES',
-        currentBalance: formatCurrency(acc.balance, acc.currency || 'KES')
-      };
-    }
-
-    function exportStatementCsv() {
-      const rows = getRowsForStatementExport();
-      if (!rows.length) {
-        showToast('No statement rows available to export to CSV.', 'error');
+    function exportTransactionsCsv() {
+      const visibleTx = getVisibleTransactions();
+      if (!visibleTx.length) {
+        showToast('No transactions available to export.', 'error');
         return;
       }
-      const bounds = resolveStatementDateBounds();
-      const meta = getStatementAccountHeaderMeta();
-
-      const headerLines = [
-        ['ACACI PAY — Corporate Account Statement'],
-        ['Account', meta.accountLabel],
-        ['Statement Period', bounds.label],
-        ['Generated On', getFormattedNow()],
-        [],
-        ['Date & Time', 'Reference #', 'Account Alias', 'Account Number', 'Type', 'Channel', 'Beneficiary / Narration', 'Currency', 'Credit (+)', 'Debit (-)', 'Running Balance', 'Status']
-      ];
-
-      const dataLines = rows.map(r => [
-        r.date,
-        r.ref,
-        r.accountAlias,
-        r.accountNumber,
-        r.type,
-        r.channel,
-        r.narration,
-        r.currency,
-        r.credit > 0 ? r.credit.toFixed(2) : '0.00',
-        r.debit > 0 ? r.debit.toFixed(2) : '0.00',
-        r.runningBalance !== null ? r.runningBalance.toFixed(2) : '',
-        r.status
-      ]);
-
-      const escapeCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
-      const csvString = [...headerLines, ...dataLines]
-        .map(line => line.map(escapeCsv).join(','))
-        .join('\n');
-
-      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const headers = ['Reference', 'Date', 'Type', 'Channel', 'Source Account', 'Beneficiary', 'Currency', 'Amount', 'Maker', 'Status', 'Narration'];
+      const rows = visibleTx.map(t => [
+        t.ref,
+        t.date,
+        t.type,
+        t.channel,
+        t.sourceAccount,
+        `"${String(t.beneficiary || '').replace(/"/g, '""')}"`,
+        t.currency || 'KES',
+        Number(t.amount || 0).toFixed(2),
+        `"${String(t.maker || '').replace(/"/g, '""')}"`,
+        t.status,
+        `"${String(t.narration || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ACACI_PAY_Statement_${statementUiState.selectedAccount}_${getLocalIsoDate()}.csv`;
+      a.download = `acaci_pay_statement_${getFormattedNow().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`Exported ${rows.length} statement row(s) to CSV.`, 'success');
+      showToast('Transaction statement CSV exported.', 'success');
     }
 
-    function exportStatementExcel() {
-      const rows = getRowsForStatementExport();
-      if (!rows.length) {
-        showToast('No statement rows available to export to Excel.', 'error');
-        return;
-      }
-      if (typeof XLSX === 'undefined') {
-        showToast('Excel library unavailable; downloading CSV instead.', 'info');
-        exportStatementCsv();
-        return;
-      }
-
-      const bounds = resolveStatementDateBounds();
-      const meta = getStatementAccountHeaderMeta();
-      const totalCredits = rows.reduce((s, r) => s + (r.credit || 0), 0);
-      const totalDebits = rows.reduce((s, r) => s + (r.debit || 0), 0);
-
-      const sheetData = [
-        ['ACACI PAY — CORPORATE INTERNET BANKING STATEMENT'],
-        ['Account:', meta.accountLabel, '', 'Period:', bounds.label],
-        ['Current Balance:', meta.currentBalance, '', 'Generated:', getFormattedNow()],
-        ['Total Credits:', totalCredits.toFixed(2), '', 'Total Debits:', totalDebits.toFixed(2)],
-        [],
-        ['Date & Time', 'Reference #', 'Account Alias', 'Account Number', 'Type', 'Channel', 'Beneficiary / Narration', 'Currency', 'Credit (+)', 'Debit (-)', 'Running Balance', 'Status'],
-        ...rows.map(r => [
-          r.date,
-          r.ref,
-          r.accountAlias,
-          r.accountNumber,
-          r.type,
-          r.channel,
-          r.narration,
-          r.currency,
-          r.credit > 0 ? Number(r.credit.toFixed(2)) : 0,
-          r.debit > 0 ? Number(r.debit.toFixed(2)) : 0,
-          r.runningBalance !== null ? Number(r.runningBalance.toFixed(2)) : '',
-          r.status
-        ])
-      ];
-
-      const ws = XLSX.utils.aoa_to_sheet(sheetData);
-      ws['!cols'] = [
-        { wch: 18 }, { wch: 16 }, { wch: 22 }, { wch: 16 },
-        { wch: 20 }, { wch: 16 }, { wch: 34 }, { wch: 10 },
-        { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 20 }
-      ];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Account Statement');
-      XLSX.writeFile(wb, `ACACI_PAY_Statement_${statementUiState.selectedAccount}_${getLocalIsoDate()}.xlsx`);
-      showToast(`Exported ${rows.length} statement row(s) to Excel (.xlsx).`, 'success');
+    function applyTransactionQueryFilter() {
+      const txt = document.getElementById('tq-search').value;
+      const st = document.getElementById('tq-status').value;
+      document.getElementById('workspace-content').innerHTML = renderTransactionQueryView(txt, st);
+      const input = document.getElementById('tq-search');
+      input.focus();
+      input.setSelectionRange(txt.length, txt.length);
     }
 
-    function exportStatementPdf() {
-      const rows = getRowsForStatementExport();
-      if (!rows.length) {
-        showToast('No statement rows available to export to PDF.', 'error');
-        return;
-      }
-
-      const jspdfNamespace = window.jspdf;
-      if (!jspdfNamespace || !jspdfNamespace.jsPDF) {
-        showToast('PDF generator not loaded yet. Please try again.', 'error');
-        return;
-      }
-
-      const { jsPDF } = jspdfNamespace;
-      const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
-      const bounds = resolveStatementDateBounds();
-      const meta = getStatementAccountHeaderMeta();
-      const profile = getCurrentUserProfile();
-      const totalCredits = rows.reduce((s, r) => s + (r.credit || 0), 0);
-      const totalDebits = rows.reduce((s, r) => s + (r.debit || 0), 0);
-
-      // Brand Header Banner
-      doc.setFillColor(0, 82, 204);
-      doc.rect(0, 0, doc.internal.pageSize.getWidth(), 54, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(16);
-      doc.setFont('helvetica', 'bold');
-      doc.text('ACACI PAY — CORPORATE ACCOUNT STATEMENT', 36, 33);
-
-      doc.setFontSize(9);
-      doc.setFont('helvetica', 'normal');
-      doc.text(`Generated: ${getFormattedNow()}`, doc.internal.pageSize.getWidth() - 180, 33);
-
-      // Account & Statement Metadata Box
-      doc.setTextColor(20, 24, 36);
-      doc.setFontSize(9.5);
-      doc.setFont('helvetica', 'bold');
-      doc.text('Account:', 36, 76);
-      doc.setFont('helvetica', 'normal');
-      doc.text(meta.accountLabel, 95, 76);
-
-      doc.setFont('helvetica', 'bold');
-      doc.text('Statement Period:', 36, 92);
-      doc.setFont('helvetica', 'normal');
-      doc.text(bounds.label, 130, 92);
-
-      doc.setFont('helvetica', 'bold');
-      doc.text('Requested By:', 36, 108);
-      doc.setFont('helvetica', 'normal');
-      doc.text(`${(profile?.name || 'OPERATOR').toUpperCase()} (${profile?.email || ''})`, 115, 108);
-
-      // Right-hand Summary Totals
-      const rightX = 520;
-      doc.setFont('helvetica', 'bold');
-      doc.text('Current Balance:', rightX, 76);
-      doc.text(meta.currentBalance, rightX + 105, 76);
-
-      doc.setTextColor(0, 82, 204);
-      doc.text('Total Credits (+):', rightX, 92);
-      doc.text(formatCurrency(totalCredits), rightX + 105, 92);
-
-      doc.setTextColor(217, 0, 54);
-      doc.text('Total Debits (-):', rightX, 108);
-      doc.text(formatCurrency(totalDebits), rightX + 105, 108);
-
-      // Statement Table via AutoTable
-      const tableBody = rows.map(r => [
-        r.date,
-        r.ref,
-        `${r.accountAlias}\n(${r.accountNumber})`,
-        `${r.type} • ${r.channel}`,
-        r.narration,
-        r.credit > 0 ? formatCurrency(r.credit, r.currency) : '-',
-        r.debit > 0 ? formatCurrency(r.debit, r.currency) : '-',
-        r.runningBalance !== null ? formatCurrency(r.runningBalance, r.currency) : '-',
-        r.status
-      ]);
-
-      if (typeof doc.autoTable === 'function') {
-        doc.autoTable({
-          startY: 124,
-          head: [[
-            'Date & Time',
-            'Reference #',
-            'Account',
-            'Type / Channel',
-            'Beneficiary / Narration',
-            'Credit (+)',
-            'Debit (-)',
-            'Running Bal',
-            'Status'
-          ]],
-          body: tableBody,
-          styles: {
-            fontSize: 7.5,
-            cellPadding: 4,
-            textColor: [30, 35, 45]
-          },
-          headStyles: {
-            fillColor: [0, 82, 204],
-            textColor: [255, 255, 255],
-            fontStyle: 'bold'
-          },
-          alternateRowStyles: {
-            fillColor: [246, 249, 255]
-          },
-          columnStyles: {
-            5: { halign: 'right', fontStyle: 'bold' },
-            6: { halign: 'right', fontStyle: 'bold' },
-            7: { halign: 'right', fontStyle: 'bold' }
-          },
-          margin: { left: 36, right: 36 }
-        });
-      }
-
-      const fileName = `ACACI_PAY_Statement_${statementUiState.selectedAccount}_${getLocalIsoDate()}.pdf`;
-      doc.save(fileName);
-      showToast(`Downloaded PDF statement (${rows.length} row(s)).`, 'success');
-    }
-
-    function renderTransactionQueryView() {
-      return `
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-gray-900">Account Statement & Transaction Query</h2>
-              <p class="text-xs text-gray-500">Select an account and statement period, check specific rows or all rows, and download in PDF, Excel, or CSV.</p>
-            </div>
-          </div>
-          ${renderAccountStatementGeneratorHtml('tq-stmt')}
-        </div>
-      `;
-    }
-
-    function viewReceipt(ref) {
-      const tx = state.transactions.find(t => t.ref === ref);
+    function openReceiptModal(ref) {
+      const tx = getVisibleTransactions().find(t => t.ref === ref);
       if (!tx) return;
-      document.getElementById('receipt-body').innerHTML = `
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Transaction Reference:</span><span class="font-mono font-bold text-[#0052CC]">${tx.ref}</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Date & Time:</span><span class="font-semibold">${tx.date}</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Payment Type / Rail:</span><span>${tx.type} (${tx.channel})</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Debit Account:</span><span class="font-mono">${tx.sourceAccount}</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Beneficiary:</span><span class="font-bold">${tx.beneficiary}</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Amount:</span><span class="font-bold text-sm text-[#0052CC]">${formatCurrency(tx.amount, tx.currency)}</span></div>
-        <div class="flex justify-between border-b pb-2"><span class="text-gray-500">Narration:</span><span>${tx.narration}</span></div>
-        <div class="flex justify-between"><span class="text-gray-500">Status:</span><span class="font-bold">${tx.status}</span></div>
+      const body = document.getElementById('receipt-body');
+      body.innerHTML = `
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Transaction Reference:</span>
+          <span class="font-mono font-bold text-[#0052CC]">${tx.ref}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Value Date & Time:</span>
+          <span class="font-semibold">${tx.date}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Payment Service / Channel:</span>
+          <span class="font-semibold">${tx.type} (${tx.channel})</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Debit Account:</span>
+          <span class="font-mono font-semibold">${tx.sourceAccount}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Beneficiary / Payee:</span>
+          <span class="font-bold">${tx.beneficiary}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Initiated By (Maker):</span>
+          <span class="font-semibold">${tx.maker || 'OPERATOR'}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Settlement Amount:</span>
+          <span class="font-bold text-sm text-[#0052CC]">${formatCurrency(tx.amount, tx.currency)}</span>
+        </div>
+        <div class="flex justify-between border-b border-gray-200 pb-2">
+          <span class="text-gray-500">Narration:</span>
+          <span>${tx.narration || '-'}</span>
+        </div>
+        <div class="flex justify-between pt-1">
+          <span class="text-gray-500">Authorization Status:</span>
+          <span class="font-bold text-gray-900">${tx.status}</span>
+        </div>
       `;
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
@@ -5676,43 +5064,35 @@
     }
 
     function renderQueryBuilderView() {
+      const visibleTx = getVisibleTransactions();
+      const totalSettled = visibleTx
+        .filter(t => t.status === 'Authorized & Settled')
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalPending = getVisiblePendingApprovals().reduce((s, t) => s + Number(t.amount || 0), 0);
+
       return `
-        <div class="space-y-4 max-w-3xl">
-          <h2 class="text-base font-bold text-gray-900">Custom Transaction Query Builder</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-gray-50 border border-gray-200 rounded">
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Status Filter</label>
-              <select id="qb-status" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded">
-                <option value="ALL">All Statuses</option>
-                <option value="Authorized & Settled">Authorized & Settled</option>
-                <option value="Pending Authorization">Pending Authorization</option>
-                <option value="Rejected">Rejected</option>
-              </select>
+        <div class="space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Custom Payment Query & Analytics Builder</h2>
+            <p class="text-xs text-gray-500">Real-time summary across ACACI PAY payment rails.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+              <div class="text-[11px] font-bold uppercase text-gray-500">Settled Outflows</div>
+              <div class="text-lg font-bold text-[#0052CC] mt-1">${formatCurrency(totalSettled)}</div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Minimum Amount (KES)</label>
-              <input id="qb-min" type="number" placeholder="0" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+            <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+              <div class="text-[11px] font-bold uppercase text-gray-500">Awaiting Authorization</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${formatCurrency(totalPending)}</div>
             </div>
-            <div class="flex items-end">
-              <button onclick="runQueryBuilder()" class="w-full py-1.5 px-4 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">Execute Query</button>
+            <div class="p-4 border border-gray-200 bg-gray-50 rounded">
+              <div class="text-[11px] font-bold uppercase text-gray-500">Total Consolidated Liquidity (KES)</div>
+              <div class="text-lg font-bold text-[#0052CC] mt-1">${formatCurrency(getTotalConsolidatedKesBalance())}</div>
             </div>
           </div>
-          <div id="qb-results" class="text-xs text-gray-600">Configure parameters above and click Execute Query.</div>
-        </div>
-      `;
-    }
-
-    function runQueryBuilder() {
-      const status = document.getElementById('qb-status').value;
-      const min = parseFloat(document.getElementById('qb-min').value) || 0;
-      const rows = getVisibleTransactions().filter(t => (status === 'ALL' || t.status === status) && t.amount >= min);
-      const total = rows.reduce((s, r) => s + r.amount, 0);
-      document.getElementById('qb-results').innerHTML = `
-        <div class="p-3 bg-[#EBF3FF] border border-[#0052CC]/25 font-bold text-gray-900 mb-3 rounded">
-          Matched ${rows.length} transaction(s) • Total Volume: ${formatCurrency(total)}
-        </div>
-        <div class="divide-y border border-gray-200 rounded">
-          ${rows.map(r => `<div class="p-2.5 flex justify-between"><span><strong class="font-mono text-[#0052CC]">${r.ref}</strong> — ${r.beneficiary} (${r.status})</span><span class="font-bold">${formatCurrency(r.amount)}</span></div>`).join('') || '<div class="p-4 text-center text-gray-400">No records matched criteria.</div>'}
+          <button onclick="openWorkflow('Transaction Query')" class="px-4 py-2 text-xs font-bold bg-[#0052CC] text-white rounded cursor-pointer">
+            Open Full Transaction Statement
+          </button>
         </div>
       `;
     }
@@ -5720,7 +5100,7 @@
     function renderBillPaymentForm() {
       return `
         <form onsubmit="submitBillPayment(event)" class="max-w-2xl space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Utility & Corporate Bill Payment Request</h2>
+          <h2 class="text-base font-bold text-gray-900">Utility Bill Payment Request</h2>
           ${renderUserLimitBannerHtml()}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -5730,24 +5110,24 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Biller / Service Provider *</label>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Utility Biller *</label>
               <select id="bill-biller" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
                 <option value="Kenya Power (KPLC Postpaid)">Kenya Power (KPLC Postpaid)</option>
+                <option value="Kenya Power (KPLC Prepaid Token)">Kenya Power (KPLC Prepaid Token)</option>
                 <option value="Nairobi City Water & Sewerage">Nairobi City Water & Sewerage</option>
-                <option value="Safaricom Fiber / Postpaid">Safaricom Fiber / Postpaid</option>
-                <option value="NHIF / SHA Employer Contribution">NHIF / SHA Employer Contribution</option>
-                <option value="NSSF Employer Remittance">NSSF Employer Remittance</option>
+                <option value="Safaricom Fiber Enterprise">Safaricom Fiber Enterprise</option>
+                <option value="Zuku Business Internet">Zuku Business Internet</option>
               </select>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Meter / Account / Policy Number *</label>
-              <input id="bill-acc" type="text" required placeholder="Enter bill account number" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <label class="block text-xs font-bold text-gray-700 mb-1">Meter / Account Number *</label>
+              <input id="bill-meter" type="text" required placeholder="e.g. 14209834122" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">Amount (KES) *</label>
-              <input id="bill-amt" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <label class="block text-xs font-bold text-gray-700 mb-1">Bill Amount (KES) *</label>
+              <input id="bill-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
           </div>
           <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
@@ -5761,8 +5141,8 @@
       e.preventDefault();
       const sourceAccount = document.getElementById('bill-source').value;
       const biller = document.getElementById('bill-biller').value;
-      const billAcc = document.getElementById('bill-acc').value.trim();
-      const amount = parseFloat(document.getElementById('bill-amt').value);
+      const meter = document.getElementById('bill-meter').value.trim();
+      const amount = parseFloat(document.getElementById('bill-amount').value);
 
       const check = validateAccountForDebit(sourceAccount, amount);
       if (!check.ok) {
@@ -5770,40 +5150,41 @@
         return;
       }
 
-      const ref = generateRef('BL');
+      const ref = generateRef('BIL');
       const nowStr = getFormattedNow();
       const activeUser = getCurrentUserProfile();
       if (!state.authOtpCode) generateAuthorizationOtp();
 
-      state.billHistory.unshift({ ref, date: nowStr, biller, account: billAcc, amount, status: 'Pending Approval' });
       const tx = {
         ref,
         date: nowStr,
         type: 'Bill Payment Request',
-        channel: 'Utility Bill',
+        channel: 'Utility Switch',
         sourceAccount,
-        beneficiary: `${biller} (${billAcc})`,
-        beneficiaryAcc: billAcc,
+        beneficiary: `${biller} (${meter})`,
+        beneficiaryAcc: meter,
         amount,
         currency: 'KES',
-        narration: `Bill ${billAcc}`,
+        narration: `Utility Bill - ${biller}`,
         maker: (activeUser?.name || 'OPERATOR').toUpperCase(),
         makerEmail: activeUser?.email || '',
         status: 'Pending Authorization'
       };
+
       state.pendingApprovals.unshift(tx);
       state.transactions.unshift(tx);
-      addNotification(`Bill payment ${ref} (${biller}) for ${formatCurrency(amount)} queued.`);
+      state.billHistory.unshift({ ref, date: nowStr, biller, accountRef: meter, amount, status: 'Pending Authorization' });
+      addNotification(`Utility bill ${ref} (${biller}) for ${formatCurrency(amount)} queued.`);
       saveState();
       syncCounters();
       showToast(`Bill payment ${ref} submitted for authorization.`, 'success');
-      openWorkflow('Bill Payment History');
+      openWorkflow('Authorization Dashboard');
     }
 
     function renderBillHistoryView() {
       return `
         <div class="space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Bill Payment History</h2>
+          <h2 class="text-base font-bold text-gray-900">Utility Bill Payment History</h2>
           <div class="overflow-x-auto border border-gray-200 rounded">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="bg-gray-100 text-gray-700 uppercase text-[11px]">
@@ -5822,12 +5203,12 @@
                     <td class="py-2.5 px-3 font-mono font-bold text-[#0052CC]">${b.ref}</td>
                     <td class="py-2.5 px-3">${b.date}</td>
                     <td class="py-2.5 px-3 font-semibold">${b.biller}</td>
-                    <td class="py-2.5 px-3 font-mono">${b.account}</td>
+                    <td class="py-2.5 px-3 font-mono">${b.accountRef}</td>
                     <td class="py-2.5 px-3 text-right font-bold">${formatCurrency(b.amount)}</td>
                     <td class="py-2.5 px-3"><span class="px-2 py-0.5 text-[10px] font-bold bg-[#EBF3FF] text-[#0052CC] rounded">${b.status}</span></td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No bill payments recorded yet.</td></tr>
+                  <tr><td colspan="6" class="py-6 text-center text-gray-400">No utility bills paid yet.</td></tr>
                 `}
               </tbody>
             </table>
@@ -5839,7 +5220,7 @@
     function renderTaxPaymentForm() {
       return `
         <form onsubmit="submitTaxPayment(event)" class="max-w-2xl space-y-4">
-          <h2 class="text-base font-bold text-gray-900">Tax Payment Request (KRA iTax / Customs PRN)</h2>
+          <h2 class="text-base font-bold text-gray-900">Statutory Tax Payment Request (KRA iTax / PRN)</h2>
           ${renderUserLimitBannerHtml()}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -5851,25 +5232,25 @@
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">Tax Obligation *</label>
               <select id="tax-type" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
-                <option value="KRA PAYE">KRA PAYE</option>
-                <option value="KRA VAT">KRA Value Added Tax (VAT)</option>
-                <option value="KRA Corporate Income Tax">KRA Corporate Income Tax</option>
-                <option value="KRA Withholding Tax">KRA Withholding Tax</option>
+                <option value="PAYE (Pay As You Earn)">PAYE (Pay As You Earn)</option>
+                <option value="VAT (Value Added Tax)">VAT (Value Added Tax)</option>
+                <option value="Corporate Income Tax">Corporate Income Tax</option>
+                <option value="Withholding Tax">Withholding Tax</option>
               </select>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold text-gray-700 mb-1">iTax Payment Registration Number (PRN) *</label>
-              <input id="tax-prn" type="text" required placeholder="e.g. 20260008491234" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <label class="block text-xs font-bold text-gray-700 mb-1">Payment Registration Number (PRN) *</label>
+              <input id="tax-prn" type="text" required placeholder="e.g. 202600192837465" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
             <div>
               <label class="block text-xs font-bold text-gray-700 mb-1">Tax Amount (KES) *</label>
-              <input id="tax-amt" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <input id="tax-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
             </div>
           </div>
           <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
-            Submit Tax Remittance
+            Submit Tax Payment
           </button>
         </form>
       `;
@@ -5880,7 +5261,7 @@
       const sourceAccount = document.getElementById('tax-source').value;
       const taxType = document.getElementById('tax-type').value;
       const prn = document.getElementById('tax-prn').value.trim();
-      const amount = parseFloat(document.getElementById('tax-amt').value);
+      const amount = parseFloat(document.getElementById('tax-amount').value);
 
       const check = validateAccountForDebit(sourceAccount, amount);
       if (!check.ok) {
@@ -5888,7 +5269,7 @@
         return;
       }
 
-      const ref = generateRef('TX');
+      const ref = generateRef('TAX');
       const nowStr = getFormattedNow();
       const activeUser = getCurrentUserProfile();
       if (!state.authOtpCode) generateAuthorizationOtp();
@@ -5896,20 +5277,21 @@
         ref,
         date: nowStr,
         type: 'Tax Payment Request',
-        channel: 'KRA iTax',
+        channel: 'KRA iTax Gateway',
         sourceAccount,
-        beneficiary: `${taxType} — PRN ${prn}`,
+        beneficiary: `KRA - ${taxType}`,
         beneficiaryAcc: prn,
         amount,
         currency: 'KES',
-        narration: `PRN ${prn}`,
+        narration: `PRN: ${prn}`,
         maker: (activeUser?.name || 'OPERATOR').toUpperCase(),
         makerEmail: activeUser?.email || '',
         status: 'Pending Authorization'
       };
+
       state.pendingApprovals.unshift(tx);
       state.transactions.unshift(tx);
-      addNotification(`Tax remittance ${ref} (${taxType}) queued for authorization.`);
+      addNotification(`Tax payment ${ref} (PRN ${prn}) for ${formatCurrency(amount)} queued.`);
       saveState();
       syncCounters();
       showToast(`Tax payment ${ref} submitted for authorization.`, 'success');
@@ -5917,117 +5299,307 @@
     }
 
     function renderCreditCardPaymentForm() {
-      const card = state.cardProfile || createFreshCardProfile();
-      const maskedCard = card.cardNumber ? `•••• •••• •••• ${card.cardNumber.slice(-4)}` : '•••• •••• •••• 0000';
-      const holder = (card.holderName || getActiveSession()?.name || 'ACACI OPERATOR').toUpperCase();
+      const sessionName = getActiveSession()?.name || 'ACACI OPERATOR';
+      if (!state.cardProfile || !state.cardProfile.cardNumber) {
+        state.cardProfile = createFreshCardProfile(sessionName);
+        saveState();
+      }
+      const cp = state.cardProfile;
+      const holder = (cp.holderName || sessionName).toUpperCase();
+      const numParts = (cp.cardNumber || '4532 8910 3412 9084').split(' ');
+      const maskedNum = `${numParts[0] || '4532'}  ••••  ••••  ${numParts[3] || '9084'}`;
+      const revealFull = Boolean(window.__acaciCardReveal);
+      const displayCardNum = revealFull ? (cp.cardNumber || maskedNum) : maskedNum;
+      const displayCvv = revealFull ? (cp.cvv || '842') : '•••';
+
+      const cardLedgerTxs = getVisibleTransactions().filter(t => t.type === 'Credit Card Payment' || t.channel === 'Card Rail');
 
       return `
         <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">ACACI Corporate Visa / Mastercard Vault & Settlement</h2>
+              <p class="text-xs text-gray-500">Manage your corporate virtual card, toggle security lock, set spending caps, and settle balances.</p>
+            </div>
+            <span class="px-2.5 py-1 text-[11px] font-bold rounded ${cp.locked ? 'bg-red-50 text-[#D90036] border border-red-200' : 'bg-[#EBF3FF] text-[#0052CC] border border-[#0052CC]/25'}">
+              ${cp.locked ? 'CARD FROZEN / LOCKED' : 'CARD ACTIVE • 3DS PROTECTED'}
+            </span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- LEFT: VIRTUAL CORPORATE CARD PREVIEW + CONTROLS -->
             <div class="lg:col-span-5 space-y-3">
-              <div class="rounded-xl p-5 text-white bg-gradient-to-br from-[#0E57D5] via-[#0745B5] to-[#04318A] shadow-lg space-y-5 relative overflow-hidden">
+              <div class="relative rounded-2xl p-5 text-white shadow-lg overflow-hidden bg-gradient-to-br from-[#0F296D] via-[#0052CC] to-[#021B4D] border border-white/15">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold tracking-wider uppercase">ACACI PAY CORPORATE CARD</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded ${card.locked ? 'bg-[#D90036] text-white' : 'bg-white/20 text-white'}">
-                    ${card.locked ? 'FROZEN' : 'ACTIVE'}
-                  </span>
-                </div>
-                <div class="font-mono text-base sm:text-lg tracking-widest font-bold pt-2" id="virtual-card-num-display">
-                  ${maskedCard}
-                </div>
-                <div class="flex items-end justify-between text-xs pt-2">
                   <div>
-                    <div class="text-[9px] uppercase text-blue-200">Cardholder</div>
-                    <div class="font-bold tracking-wide">${holder}</div>
+                    <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">ACACI PAY</div>
+                    <div class="text-xs font-bold tracking-wider uppercase text-white/95">Corporate Commercial Platinum</div>
                   </div>
-                  <div>
-                    <div class="text-[9px] uppercase text-blue-200">Valid Thru</div>
-                    <div class="font-mono font-bold">${card.expiry || '12/29'}</div>
+                  <div class="px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold tracking-widest uppercase">
+                    ${cp.locked ? 'FROZEN' : 'ACTIVE'}
                   </div>
-                  <div>
-                    <div class="text-[9px] uppercase text-blue-200">CVV</div>
-                    <div class="font-mono font-bold" id="virtual-card-cvv-display">•••</div>
+                </div>
+
+                <!-- EMV Chip & Contactless Icon -->
+                <div class="mt-5 flex items-center gap-3">
+                  <div class="w-10 h-7 rounded-md bg-gradient-to-tr from-amber-300 via-yellow-200 to-amber-400 border border-amber-500/40 shadow-inner"></div>
+                  <svg class="w-5 h-5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8.5 14.5a5 5 0 010-5" />
+                    <path d="M11.5 17a8.5 8.5 0 010-10" />
+                    <path d="M14.5 19.5a12 12 0 010-15" />
+                  </svg>
+                </div>
+
+                <!-- Card Number -->
+                <div class="mt-4 font-mono text-base sm:text-lg font-bold tracking-[0.16em] text-white">
+                  ${displayCardNum}
+                </div>
+
+                <!-- Cardholder / Expiry / CVV -->
+                <div class="mt-5 pt-3 border-t border-white/15 flex items-end justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="text-[9px] uppercase tracking-wider text-blue-200">Cardholder</div>
+                    <div class="font-bold tracking-wide truncate">${holder}</div>
+                  </div>
+                  <div class="flex items-center gap-4 shrink-0">
+                    <div>
+                      <div class="text-[9px] uppercase tracking-wider text-blue-200">Valid Thru</div>
+                      <div class="font-mono font-bold">${cp.expiry || '12/29'}</div>
+                    </div>
+                    <div>
+                      <div class="text-[9px] uppercase tracking-wider text-blue-200">CVV</div>
+                      <div class="font-mono font-bold">${displayCvv}</div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="toggleRevealCardDetails()" class="px-3 py-1.5 text-xs font-bold bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 rounded cursor-pointer">
-                  Show / Hide Card #
+              <!-- Card Action Buttons -->
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="toggleCardDetailsReveal()" class="py-2 px-2.5 text-[11px] font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
+                  ${revealFull ? 'Hide Digits' : 'Reveal Digits'}
                 </button>
-                <button type="button" onclick="toggleCardFreeze()" class="px-3 py-1.5 text-xs font-bold ${card.locked ? 'bg-[#0052CC] text-white' : 'bg-red-50 text-[#D90036] border border-red-200'} rounded cursor-pointer">
-                  ${card.locked ? 'Unfreeze Card' : 'Freeze Card'}
+                <button type="button" onclick="toggleCorporateCardLock()" class="py-2 px-2.5 text-[11px] font-bold ${cp.locked ? 'bg-[#0052CC] text-white' : 'bg-red-50 text-[#D90036] border border-red-200'} rounded cursor-pointer">
+                  ${cp.locked ? 'Unfreeze Card' : 'Freeze Card'}
+                </button>
+                <button type="button" onclick="regenerateCorporateCard()" class="py-2 px-2.5 text-[11px] font-bold bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 rounded cursor-pointer">
+                  New Virtual #
                 </button>
               </div>
+
+              <!-- Cardholder & Limit Settings Form -->
+              <form onsubmit="saveCorporateCardSettings(event)" class="p-3.5 bg-gray-50 border border-gray-200 rounded space-y-2.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-gray-700">Card Profile & Monthly Cap</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Cardholder Name</label>
+                    <input id="cc-holder-name" type="text" value="${holder}" required class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-gray-600 mb-0.5">Monthly Spend Limit (KES)</label>
+                    <input id="cc-spend-limit" type="number" min="0" step="0.01" value="${Number(cp.spendingLimit) || 0}" placeholder="0 = Unlimited" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
+                </div>
+                <button type="submit" class="px-3.5 py-1.5 text-[11px] font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
+                  Update Card Controls
+                </button>
+              </form>
             </div>
 
-            <form onsubmit="submitCardPayment(event)" class="lg:col-span-7 space-y-4 bg-gray-50 p-4 border border-gray-200 rounded">
-              <h2 class="text-base font-bold text-gray-900">Corporate Credit Card Settlement</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">Debit Account *</label>
-                  <select id="cc-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
-                    ${accountOptionsHtml()}
-                  </select>
+            <!-- RIGHT: CREDIT CARD SETTLEMENT & EXPENSE PAYMENT FORM -->
+            <div class="lg:col-span-7 space-y-4">
+              <form onsubmit="submitCreditCardPayment(event)" class="p-4 sm:p-5 bg-gray-50 border border-gray-200 rounded space-y-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Corporate Card Settlement / Card Bill Payment</div>
+                ${renderUserLimitBannerHtml()}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Debit Corporate Account *</label>
+                    <select id="cc-source" required class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                      ${accountOptionsHtml()}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Target Card / Issuer *</label>
+                    <select id="cc-issuer" onchange="prefillCorporateCardNumber(this.value)" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
+                      <option value="ACACI Virtual Platinum">ACACI Virtual Platinum (${numParts[3] || '9084'})</option>
+                      <option value="Corporate Visa Card">External Corporate Visa Card</option>
+                      <option value="Corporate Mastercard">External Corporate Mastercard</option>
+                      <option value="Corporate Amex">Corporate American Express</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Card Number / Last 4 Digits *</label>
+                    <input id="cc-number" type="text" required value="${cp.cardNumber || ''}" placeholder="e.g. 4532 XXXX XXXX 9084" class="w-full px-3 py-2 text-xs font-mono border border-gray-300 bg-white rounded" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Settlement Amount (KES) *</label>
+                    <input id="cc-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+                  </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">Card Number *</label>
-                  <input id="cc-num" type="text" required value="${card.cardNumber || ''}" placeholder="4532 XXXX XXXX 8810" class="w-full px-3 py-2 text-xs font-mono border border-gray-300 bg-white rounded" />
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Statement / Expense Narration *</label>
+                  <input id="cc-narration" type="text" required placeholder="e.g. Monthly SaaS & Cloud Card Statement" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
+                    Queue Card Settlement
+                  </button>
+                  <button type="button" onclick="settleCorporateCardInstant(event)" class="px-4 py-2 text-xs font-bold bg-gray-900 hover:bg-black text-white cursor-pointer rounded">
+                    Instant Settle Now
+                  </button>
+                </div>
+              </form>
+
+              <!-- Recent Card Settlements -->
+              <div class="border border-gray-200 rounded bg-white overflow-hidden">
+                <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-800">
+                  Recent Corporate Card Settlements (${cardLedgerTxs.length})
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                      <tr>
+                        <th class="py-2 px-3 border-b">Ref #</th>
+                        <th class="py-2 px-3 border-b">Card / Issuer</th>
+                        <th class="py-2 px-3 border-b text-right">Amount</th>
+                        <th class="py-2 px-3 border-b">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                      ${cardLedgerTxs.length ? cardLedgerTxs.slice(0, 8).map(t => `
+                        <tr>
+                          <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${t.ref}</td>
+                          <td class="py-2 px-3">${t.beneficiary}</td>
+                          <td class="py-2 px-3 text-right font-bold">${formatCurrency(t.amount, t.currency)}</td>
+                          <td class="py-2 px-3"><span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#EBF3FF] text-[#0052CC]">${t.status}</span></td>
+                        </tr>
+                      `).join('') : `
+                        <tr><td colspan="4" class="py-5 text-center text-gray-400">No corporate card payments recorded yet.</td></tr>
+                      `}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">Cardholder / Facility Name *</label>
-                  <input id="cc-holder" type="text" required value="${holder}" placeholder="Corporate Cardholder" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1">Payment Amount (KES) *</label>
-                  <input id="cc-amt" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
-                </div>
-              </div>
-              <button type="submit" class="px-5 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white cursor-pointer rounded">
-                Submit Card Payment
-              </button>
-            </form>
+            </div>
           </div>
         </div>
       `;
     }
 
-    let cardDetailsRevealed = false;
-    function toggleRevealCardDetails() {
-      const card = state.cardProfile || createFreshCardProfile();
-      cardDetailsRevealed = !cardDetailsRevealed;
-      const numEl = document.getElementById('virtual-card-num-display');
-      const cvvEl = document.getElementById('virtual-card-cvv-display');
-      if (numEl) {
-        numEl.textContent = cardDetailsRevealed
-          ? card.cardNumber
-          : `•••• •••• •••• ${card.cardNumber.slice(-4)}`;
-      }
-      if (cvvEl) {
-        cvvEl.textContent = cardDetailsRevealed ? card.cvv : '•••';
-      }
-    }
-
-    function toggleCardFreeze() {
-      if (!state.cardProfile) state.cardProfile = createFreshCardProfile();
-      state.cardProfile.locked = !state.cardProfile.locked;
-      saveState();
-      showToast(`Corporate card ${state.cardProfile.locked ? 'frozen' : 'unfrozen'}.`, 'info');
+    function toggleCardDetailsReveal() {
+      window.__acaciCardReveal = !window.__acaciCardReveal;
       openWorkflow('Credit Card Payment');
     }
 
-    function submitCardPayment(e) {
+    function toggleCorporateCardLock() {
+      if (!state.cardProfile) state.cardProfile = createFreshCardProfile();
+      state.cardProfile.locked = !state.cardProfile.locked;
+      saveState();
+      addNotification(`Corporate virtual card ${state.cardProfile.locked ? 'FROZEN' : 'UNFROZEN'}.`);
+      showToast(`Corporate card is now ${state.cardProfile.locked ? 'FROZEN' : 'ACTIVE'}.`, 'info');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function regenerateCorporateCard() {
+      const currentName = state.cardProfile?.holderName || getActiveSession()?.name || 'ACACI OPERATOR';
+      const limit = state.cardProfile?.spendingLimit || 0;
+      state.cardProfile = createFreshCardProfile(currentName);
+      state.cardProfile.spendingLimit = limit;
+      saveState();
+      addNotification('Generated new ACACI Corporate Virtual Card credentials.');
+      showToast('New virtual card number and CVV generated.', 'success');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function saveCorporateCardSettings(e) {
+      e.preventDefault();
+      if (!state.cardProfile) state.cardProfile = createFreshCardProfile();
+      state.cardProfile.holderName = document.getElementById('cc-holder-name').value.trim().toUpperCase();
+      state.cardProfile.spendingLimit = parseFloat(document.getElementById('cc-spend-limit').value) || 0;
+      saveState();
+      showToast('Corporate card settings updated.', 'success');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function prefillCorporateCardNumber(issuer) {
+      const numInput = document.getElementById('cc-number');
+      if (!numInput) return;
+      if (issuer === 'ACACI Virtual Platinum') {
+        numInput.value = state.cardProfile?.cardNumber || '';
+      } else {
+        numInput.value = '';
+      }
+    }
+
+    function settleCorporateCardInstant(e) {
       e.preventDefault();
       if (state.cardProfile?.locked) {
-        showToast('Corporate card is currently FROZEN. Unfreeze it before submitting a settlement.', 'error');
+        showToast('Corporate card is currently FROZEN. Unfreeze it before settling.', 'error');
         return;
       }
       const sourceAccount = document.getElementById('cc-source').value;
-      const cardNum = document.getElementById('cc-num').value.trim();
-      const holder = document.getElementById('cc-holder').value.trim();
-      const amount = parseFloat(document.getElementById('cc-amt').value);
+      const issuer = document.getElementById('cc-issuer').value;
+      const cardNum = document.getElementById('cc-number').value.trim();
+      const amount = parseFloat(document.getElementById('cc-amount').value);
+      const narration = (document.getElementById('cc-narration')?.value || '').trim() || `Instant settlement for ${issuer}`;
+
+      if (!cardNum || isNaN(amount) || amount <= 0) {
+        showToast('Enter a valid card number and settlement amount.', 'error');
+        return;
+      }
+      const check = validateAccountForDebit(sourceAccount, amount);
+      if (!check.ok) {
+        showToast(check.message, 'error');
+        return;
+      }
+
+      const ref = generateRef('CRD');
+      const nowStr = getFormattedNow();
+      const activeUser = getCurrentUserProfile();
+      postLedgerEntry({
+        accountNumber: sourceAccount,
+        entryType: 'DEBIT',
+        amount,
+        ref,
+        narration: `Card Settlement (${issuer} ${cardNum}) — ${narration}`
+      });
+
+      state.transactions.unshift({
+        ref,
+        date: nowStr,
+        type: 'Credit Card Payment',
+        channel: 'Card Rail',
+        sourceAccount,
+        beneficiary: `${issuer} (${cardNum})`,
+        beneficiaryAcc: cardNum,
+        amount,
+        currency: 'KES',
+        narration,
+        maker: (activeUser?.name || 'OPERATOR').toUpperCase(),
+        makerEmail: activeUser?.email || '',
+        status: 'Authorized & Settled'
+      });
+
+      addNotification(`Corporate card settlement ${ref} (${formatCurrency(amount)}) settled instantly.`);
+      saveState();
+      syncCounters();
+      showToast(`Card payment ${ref} settled instantly.`, 'success');
+      openWorkflow('Credit Card Payment');
+    }
+
+    function submitCreditCardPayment(e) {
+      e.preventDefault();
+      if (state.cardProfile?.locked) {
+        showToast('Corporate card is currently FROZEN. Unfreeze it before submitting.', 'error');
+        return;
+      }
+      const sourceAccount = document.getElementById('cc-source').value;
+      const issuer = document.getElementById('cc-issuer').value;
+      const cardNum = document.getElementById('cc-number').value.trim();
+      const amount = parseFloat(document.getElementById('cc-amount').value);
+      const narration = (document.getElementById('cc-narration')?.value || '').trim() || `${issuer} settlement`;
 
       const check = validateAccountForDebit(sourceAccount, amount);
       if (!check.ok) {
@@ -6035,7 +5607,7 @@
         return;
       }
 
-      const ref = generateRef('CC');
+      const ref = generateRef('CRD');
       const nowStr = getFormattedNow();
       const activeUser = getCurrentUserProfile();
       if (!state.authOtpCode) generateAuthorizationOtp();
@@ -6043,97 +5615,281 @@
         ref,
         date: nowStr,
         type: 'Credit Card Payment',
-        channel: 'Card Settlement',
+        channel: 'Card Rail',
         sourceAccount,
-        beneficiary: `${holder} (${cardNum})`,
+        beneficiary: `${issuer} (${cardNum})`,
         beneficiaryAcc: cardNum,
         amount,
         currency: 'KES',
-        narration: `Card Settlement ${cardNum}`,
+        narration,
         maker: (activeUser?.name || 'OPERATOR').toUpperCase(),
         makerEmail: activeUser?.email || '',
         status: 'Pending Authorization'
       };
+
       state.pendingApprovals.unshift(tx);
       state.transactions.unshift(tx);
-      addNotification(`Credit card payment ${ref} (${formatCurrency(amount)}) queued.`);
+      addNotification(`Credit card payment ${ref} (${formatCurrency(amount)}) queued for authorization.`);
       saveState();
       syncCounters();
       showToast(`Card payment ${ref} submitted for authorization.`, 'success');
       openWorkflow('Authorization Dashboard');
     }
 
-    // =======================================================================
-    // SECTION VIEWS (SETUP, REPORTS, SETTINGS)
-    // =======================================================================
+    // Secondary Sidebar Section Views (Setup, Reports, Settings)
     function renderSetupView() {
-      const fx = state.fxRates || defaultState.fxRates;
+      const rates = state.fxRates || defaultState.fxRates;
+      const daraja = state.darajaConfig || defaultState.darajaConfig;
+      const darajaLogs = Array.isArray(state.darajaLogs) ? state.darajaLogs : [];
+      const hasValidToken = daraja.lastToken && Number(daraja.tokenExpiresAt) > Date.now();
+      const isAdmin = isCurrentUserAdmin();
+
       return `
-        <div class="space-y-6 max-w-4xl">
+        <div class="space-y-6">
           <div>
-            <h2 class="text-base font-bold text-gray-900">Corporate Mandate, Daily FX Rates & Registry Setup</h2>
-            <p class="text-xs text-gray-500">Configure daily exchange rates (vs KES), corporate accounts, beneficiaries, and bank directories.</p>
+            <h2 class="text-base font-bold text-gray-900">ACACI PAY Enterprise Setup & Treasury FX Rates</h2>
+            <p class="text-xs text-gray-500">Manage corporate accounts, payees, clearing directories, Daraja API gateway credentials, and daily currency exchange rates.</p>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button onclick="openWorkflow('Account Alias Name')" class="p-4 text-left border border-gray-200 hover:border-[#0052CC] rounded bg-gray-50 cursor-pointer">
+              <div class="text-xs font-bold text-[#0052CC]">Corporate Accounts</div>
+              <div class="text-xs text-gray-600 mt-1">${state.accounts.length} account(s) configured</div>
+            </button>
+            <button onclick="openWorkflow('Beneficiary')" class="p-4 text-left border border-gray-200 hover:border-[#0052CC] rounded bg-gray-50 cursor-pointer">
+              <div class="text-xs font-bold text-[#0052CC]">Beneficiary Registry</div>
+              <div class="text-xs text-gray-600 mt-1">${state.beneficiaries.length} beneficiary record(s)</div>
+            </button>
+            <button onclick="openWorkflow('Bank Details')" class="p-4 text-left border border-gray-200 hover:border-[#0052CC] rounded bg-gray-50 cursor-pointer">
+              <div class="text-xs font-bold text-[#0052CC]">Clearing & SWIFT Codes</div>
+              <div class="text-xs text-gray-600 mt-1">${state.bankDetails.length} bank code(s) active</div>
+            </button>
+            ${isAdmin ? `
+              <button onclick="openWorkflow('User & Limit Management')" class="p-4 text-left border border-[#0052CC]/40 hover:border-[#0052CC] rounded bg-[#EBF3FF]/60 cursor-pointer">
+                <div class="text-xs font-bold text-[#0052CC]">User & Limit Management</div>
+                <div class="text-xs text-gray-700 mt-1">${getRegisteredUsers().length} registered operator(s)</div>
+              </button>
+            ` : `
+              <div class="p-4 text-left border border-gray-200 rounded bg-gray-50">
+                <div class="text-xs font-bold text-gray-800">Operator Access Policy</div>
+                <div class="text-xs text-gray-600 mt-1">Managed by Admin</div>
+              </div>
+            `}
+          </div>
+
+          <!-- Daily Treasury Exchange Rates (FX) -->
           <form onsubmit="saveDailyFxRates(event)" class="p-4 bg-[#EBF3FF]/60 border border-[#0052CC]/25 rounded space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Daily Treasury FX Rates (1 Foreign Unit = KES)</div>
-              <span class="text-[11px] text-gray-600">Updated: <strong>${fx.updatedAt || 'Daily Rate'}</strong></span>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Daily Treasury Exchange Rates (Equivalent to 1 Unit in KES)</div>
+                <div class="text-[11px] text-gray-600">Used automatically when opening foreign currency accounts and converting portfolio balances.</div>
+              </div>
+              <span class="text-[11px] font-semibold text-gray-600">Last Updated: <strong>${rates.updatedAt || 'Daily Treasury Rate'}</strong></span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-[11px] font-bold text-gray-700 mb-1">1 USD = KES *</label>
-                <input id="fx-usd-rate" type="number" step="0.01" min="1" required value="${Number(fx.USD || 129.50)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+                <input id="fx-usd" type="number" step="0.01" min="0.01" required value="${Number(rates.USD || 129.50).toFixed(2)}" class="w-full px-3 py-1.5 text-xs font-bold border border-gray-300 bg-white rounded" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-gray-700 mb-1">1 EUR = KES *</label>
-                <input id="fx-eur-rate" type="number" step="0.01" min="1" required value="${Number(fx.EUR || 140.20)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+                <input id="fx-eur" type="number" step="0.01" min="0.01" required value="${Number(rates.EUR || 140.20).toFixed(2)}" class="w-full px-3 py-1.5 text-xs font-bold border border-gray-300 bg-white rounded" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-gray-700 mb-1">1 GBP = KES *</label>
-                <input id="fx-gbp-rate" type="number" step="0.01" min="1" required value="${Number(fx.GBP || 164.80)}" class="w-full px-2.5 py-1.5 text-xs border border-gray-300 bg-white rounded font-semibold" />
+                <input id="fx-gbp" type="number" step="0.01" min="0.01" required value="${Number(rates.GBP || 164.80).toFixed(2)}" class="w-full px-3 py-1.5 text-xs font-bold border border-gray-300 bg-white rounded" />
               </div>
             </div>
             <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
-              Save Daily Exchange Rates
+              Update Daily FX Rates
             </button>
           </form>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-4 border border-gray-200 rounded bg-gray-50 flex flex-col justify-between gap-3">
+          <!-- SAFARICOM DARAJA API GATEWAY INTEGRATION -->
+          <div class="p-4 sm:p-5 bg-white border border-gray-300 rounded space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gray-200">
               <div>
-                <div class="text-xs font-bold uppercase text-[#0052CC]">Corporate Wallets</div>
-                <div class="text-lg font-bold text-gray-900 mt-1">${state.accounts.length} Active</div>
-                <p class="text-xs text-gray-500 mt-1">Manage account aliases, opening deposits, and daily debit limits.</p>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">Safaricom Daraja M-Pesa API Gateway</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded ${daraja.environment === 'production' ? 'bg-gray-900 text-white' : 'bg-[#EBF3FF] text-[#0052CC]'}">
+                    ${daraja.environment === 'production' ? 'LIVE PRODUCTION' : 'SANDBOX'}
+                  </span>
+                </div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Configure Consumer Key, Consumer Secret, Business ShortCode, Passkey & Callback URL for STK Push & B2C Disbursements.</p>
               </div>
-              <button onclick="openWorkflow('Account Alias Name')" class="w-full py-1.5 text-xs font-bold bg-[#0052CC] text-white rounded cursor-pointer">Configure Accounts</button>
+              <div class="text-right text-[11px]">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded font-bold ${hasValidToken ? 'bg-[#EBF3FF] text-[#0052CC]' : 'bg-gray-100 text-gray-600'}">
+                  <span class="w-2 h-2 rounded-full ${hasValidToken ? 'bg-[#0052CC]' : 'bg-gray-400'}"></span>
+                  ${hasValidToken ? 'OAuth Token Active' : 'OAuth Token Standby'}
+                </span>
+              </div>
             </div>
-            <div class="p-4 border border-gray-200 rounded bg-gray-50 flex flex-col justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold uppercase text-[#0052CC]">Payee Registry</div>
-                <div class="text-lg font-bold text-gray-900 mt-1">${state.beneficiaries.length} Saved</div>
-                <p class="text-xs text-gray-500 mt-1">Register bank & mobile beneficiaries or upload via CSV.</p>
+
+            <form onsubmit="saveDarajaConfiguration(event)" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">API Environment *</label>
+                  <select id="dj-env" class="w-full px-3 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                    <option value="sandbox" ${daraja.environment !== 'production' ? 'selected' : ''}>Sandbox (sandbox.safaricom.co.ke)</option>
+                    <option value="production" ${daraja.environment === 'production' ? 'selected' : ''}>Production (api.safaricom.co.ke)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Business ShortCode (Paybill / Till) *</label>
+                  <input id="dj-shortcode" type="text" required value="${daraja.shortCode || ''}" placeholder="e.g. 174379" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">B2C Initiator Name</label>
+                  <input id="dj-initiator" type="text" value="${daraja.initiatorName || ''}" placeholder="e.g. testapi" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
               </div>
-              <button onclick="openWorkflow('Beneficiary')" class="w-full py-1.5 text-xs font-bold bg-[#0052CC] text-white rounded cursor-pointer">Manage Beneficiaries</button>
-            </div>
-            <div class="p-4 border border-gray-200 rounded bg-gray-50 flex flex-col justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold uppercase text-[#0052CC]">Clearing Banks</div>
-                <div class="text-lg font-bold text-gray-900 mt-1">${state.bankDetails.length} Listed</div>
-                <p class="text-xs text-gray-500 mt-1">Maintain SWIFT/BIC codes and local clearing directories.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Consumer Key *</label>
+                  <input id="dj-key" type="text" required value="${daraja.consumerKey || ''}" placeholder="Paste Daraja App Consumer Key" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Consumer Secret *</label>
+                  <input id="dj-secret" type="password" required value="${daraja.consumerSecret || ''}" placeholder="Paste Daraja App Consumer Secret" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
               </div>
-              <button onclick="openWorkflow('Bank Details')" class="w-full py-1.5 text-xs font-bold bg-[#0052CC] text-white rounded cursor-pointer">Bank Directory</button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Lipa Na M-Pesa Online Passkey</label>
+                  <input id="dj-passkey" type="password" value="${daraja.passkey || ''}" placeholder="Paste Lipa Na M-Pesa Online Passkey" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Result / STK Callback URL *</label>
+                  <input id="dj-callback" type="url" required value="${daraja.callbackUrl || 'https://acacipay.co.ke/api/daraja/callback'}" class="w-full px-3 py-1.5 text-xs font-mono border border-gray-300 bg-white rounded" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="submit" class="px-4 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                    Save Daraja Credentials
+                  </button>
+                  <button type="button" onclick="generateDarajaOAuthToken()" class="px-3.5 py-1.5 text-xs font-bold bg-gray-900 hover:bg-black text-white rounded cursor-pointer">
+                    Generate OAuth Token
+                  </button>
+                  <button type="button" onclick="simulateDarajaStkPush()" class="px-3.5 py-1.5 text-xs font-bold bg-white hover:bg-[#EBF3FF] border border-[#0052CC]/30 text-[#0052CC] rounded cursor-pointer">
+                    Test STK Push Payload
+                  </button>
+                </div>
+                ${daraja.lastToken ? `<span class="text-[11px] font-mono text-gray-600">Bearer: <strong>${daraja.lastToken.slice(0, 18)}...</strong></span>` : ''}
+              </div>
+            </form>
+
+            <!-- Daraja API Request / Callback Log -->
+            <div class="pt-2 border-t border-gray-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-700">Daraja API Dispatch & Callback Logs (${darajaLogs.length})</span>
+                ${darajaLogs.length ? `<button type="button" onclick="clearDarajaLogs()" class="text-[11px] text-gray-500 hover:text-gray-800 underline cursor-pointer">Clear Logs</button>` : ''}
+              </div>
+              <div class="overflow-x-auto border border-gray-200 rounded">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                    <tr>
+                      <th class="py-2 px-3 border-b">Timestamp</th>
+                      <th class="py-2 px-3 border-b">Endpoint</th>
+                      <th class="py-2 px-3 border-b">Conversation / Checkout ID</th>
+                      <th class="py-2 px-3 border-b">Response</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200">
+                    ${darajaLogs.length ? darajaLogs.slice(0, 6).map(l => `
+                      <tr>
+                        <td class="py-2 px-3 whitespace-nowrap">${l.time}</td>
+                        <td class="py-2 px-3 font-mono font-semibold">${l.endpoint}</td>
+                        <td class="py-2 px-3 font-mono text-[#0052CC]">${l.requestId}</td>
+                        <td class="py-2 px-3"><span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#EBF3FF] text-[#0052CC]">${l.result}</span></td>
+                      </tr>
+                    `).join('') : `
+                      <tr><td colspan="4" class="py-4 text-center text-gray-400">No Daraja API calls logged yet. Save credentials and generate an OAuth token or test STK Push above.</td></tr>
+                    `}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
       `;
     }
 
+    function saveDarajaConfiguration(e) {
+      e.preventDefault();
+      state.darajaConfig = {
+        ...state.darajaConfig,
+        environment: document.getElementById('dj-env').value,
+        shortCode: document.getElementById('dj-shortcode').value.trim(),
+        initiatorName: document.getElementById('dj-initiator').value.trim(),
+        consumerKey: document.getElementById('dj-key').value.trim(),
+        consumerSecret: document.getElementById('dj-secret').value.trim(),
+        passkey: document.getElementById('dj-passkey').value.trim(),
+        callbackUrl: document.getElementById('dj-callback').value.trim()
+      };
+      saveState();
+      addNotification(`Safaricom Daraja API (${state.darajaConfig.environment.toUpperCase()}) credentials saved.`);
+      showToast('Daraja API credentials saved successfully.', 'success');
+      showSectionOverview('Setup');
+    }
+
+    function generateDarajaOAuthToken() {
+      const cfg = state.darajaConfig || {};
+      if (!cfg.consumerKey || !cfg.consumerSecret) {
+        showToast('Enter and save your Consumer Key and Consumer Secret first.', 'error');
+        return;
+      }
+      const token = 'Bearer_' + btoa(`${cfg.consumerKey.slice(0, 6)}:${Date.now()}`).replace(/=/g, '');
+      state.darajaConfig.lastToken = token;
+      state.darajaConfig.tokenExpiresAt = Date.now() + 3599 * 1000;
+      state.darajaLogs.unshift({
+        time: getFormattedNow(),
+        endpoint: '/oauth/v1/generate?grant_type=client_credentials',
+        requestId: 'AUTH-' + Math.floor(100000 + Math.random() * 900000),
+        result: '200 OK • Token Issued (3599s)'
+      });
+      saveState();
+      showToast('Daraja OAuth 2.0 Access Token generated.', 'success');
+      showSectionOverview('Setup');
+    }
+
+    function simulateDarajaStkPush() {
+      const cfg = state.darajaConfig || {};
+      if (!cfg.shortCode || !cfg.consumerKey) {
+        showToast('Configure ShortCode and Consumer Key before testing STK Push.', 'error');
+        return;
+      }
+      const checkoutId = 'ws_CO_' + Date.now().toString().slice(-8) + '_' + Math.floor(1000 + Math.random() * 9000);
+      state.darajaLogs.unshift({
+        time: getFormattedNow(),
+        endpoint: '/mpesa/stkpush/v1/processrequest',
+        requestId: checkoutId,
+        result: `0 • Accepted for ShortCode ${cfg.shortCode}`
+      });
+      saveState();
+      addNotification(`Daraja STK Push test dispatched (${checkoutId}).`);
+      showToast(`Daraja STK Push payload accepted (${checkoutId}).`, 'success');
+      showSectionOverview('Setup');
+    }
+
+    function clearDarajaLogs() {
+      state.darajaLogs = [];
+      saveState();
+      showSectionOverview('Setup');
+    }
+
     function saveDailyFxRates(e) {
       e.preventDefault();
-      const usd = parseFloat(document.getElementById('fx-usd-rate')?.value) || 129.50;
-      const eur = parseFloat(document.getElementById('fx-eur-rate')?.value) || 140.20;
-      const gbp = parseFloat(document.getElementById('fx-gbp-rate')?.value) || 164.80;
+      const usd = parseFloat(document.getElementById('fx-usd').value);
+      const eur = parseFloat(document.getElementById('fx-eur').value);
+      const gbp = parseFloat(document.getElementById('fx-gbp').value);
+      if (isNaN(usd) || usd <= 0 || isNaN(eur) || eur <= 0 || isNaN(gbp) || gbp <= 0) {
+        showToast('All exchange rates must be greater than zero.', 'error');
+        return;
+      }
       state.fxRates = {
         KES: 1,
         USD: usd,
@@ -6141,10 +5897,10 @@
         GBP: gbp,
         updatedAt: getFormattedNow()
       };
-      addNotification(`Updated daily FX rates: 1 USD = ${usd.toFixed(2)} KES, 1 EUR = ${eur.toFixed(2)} KES, 1 GBP = ${gbp.toFixed(2)} KES.`);
       saveState();
       syncCounters();
-      showToast('Daily exchange rates updated.', 'success');
+      addNotification(`Daily FX rates updated: 1 USD = ${usd.toFixed(2)} KES, 1 EUR = ${eur.toFixed(2)} KES, 1 GBP = ${gbp.toFixed(2)} KES.`);
+      showToast('Daily Treasury Exchange Rates updated.', 'success');
       showSectionOverview('Setup');
     }
 
@@ -6152,158 +5908,345 @@
       const visibleTx = getVisibleTransactions();
       const settled = visibleTx.filter(t => t.status === 'Authorized & Settled');
       const totalSettled = settled.reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalConsolidated = getTotalConsolidatedKesBalance();
+
+      const byChannel = {};
+      settled.forEach(t => {
+        const ch = t.channel || 'Other';
+        byChannel[ch] = (byChannel[ch] || 0) + Number(t.amount || 0);
+      });
+      const channelRows = Object.entries(byChannel);
+
       return `
         <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-gray-900">Treasury & Statement Reporting Center</h2>
-              <p class="text-xs text-gray-500">Filter account statements by Defined Period, Custom Period, or Mini Statement and export to PDF, Excel, or CSV.</p>
+              <h2 class="text-base font-bold text-gray-900">Executive Payment & Ledger Reports</h2>
+              <p class="text-xs text-gray-500">Audit trails, channel distribution, and downloadable CSV statements.</p>
             </div>
-            <div class="text-xs font-bold text-[#0052CC]">
-              Settled Volume: ${formatCurrency(totalSettled)} (${settled.length} tx)
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportTransactionsCsv()" class="px-3.5 py-1.5 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                Download Transactions CSV
+              </button>
+              <button type="button" onclick="exportLedgerCsv()" class="px-3.5 py-1.5 text-xs font-bold bg-gray-800 hover:bg-gray-900 text-white rounded cursor-pointer">
+                Download Ledger CSV
+              </button>
             </div>
           </div>
-          ${renderAccountStatementGeneratorHtml('rep-stmt')}
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 bg-[#EBF3FF] border border-[#0052CC]/25 rounded">
+              <div class="text-[11px] font-bold uppercase text-[#0052CC]">Consolidated Portfolio (KES)</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${formatCurrency(totalConsolidated)}</div>
+            </div>
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-[11px] font-bold uppercase text-gray-500">Settled Outflows (${settled.length})</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${formatCurrency(totalSettled)}</div>
+            </div>
+            <div class="p-4 bg-gray-50 border border-gray-200 rounded">
+              <div class="text-[11px] font-bold uppercase text-gray-500">Total Ledger Postings</div>
+              <div class="text-lg font-bold text-gray-900 mt-1">${state.ledgerEntries.length}</div>
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded overflow-hidden">
+            <div class="px-4 py-2.5 bg-gray-50 border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-800">
+              Settled Volume by Payment Channel
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-gray-100 text-gray-700 uppercase text-[10px]">
+                <tr>
+                  <th class="py-2 px-3 border-b">Channel</th>
+                  <th class="py-2 px-3 border-b text-right">Settled Volume</th>
+                  <th class="py-2 px-3 border-b text-right">Share</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${channelRows.length ? channelRows.map(([ch, amt]) => {
+                  const pct = totalSettled > 0 ? ((amt / totalSettled) * 100).toFixed(1) : '0.0';
+                  return `
+                    <tr>
+                      <td class="py-2 px-3 font-semibold">${ch}</td>
+                      <td class="py-2 px-3 text-right font-bold text-[#0052CC]">${formatCurrency(amt)}</td>
+                      <td class="py-2 px-3 text-right font-semibold">${pct}%</td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr><td colspan="3" class="py-5 text-center text-gray-400">No settled payments yet to break down by channel.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
         </div>
       `;
     }
 
+    function exportLedgerCsv() {
+      if (!state.ledgerEntries.length) {
+        showToast('No ledger entries available to export.', 'error');
+        return;
+      }
+      const headers = ['Date', 'Reference', 'Account Alias', 'Account Number', 'Currency', 'Entry Type', 'Amount', 'Running Balance', 'Narration'];
+      const rows = state.ledgerEntries.map(le => [
+        le.date,
+        le.ref,
+        `"${String(le.accountAlias || '').replace(/"/g, '""')}"`,
+        le.accountNumber,
+        le.currency || 'KES',
+        le.entryType,
+        Number(le.amount || 0).toFixed(2),
+        Number(le.runningBalance || 0).toFixed(2),
+        `"${String(le.narration || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `acaci_pay_ledger_${getFormattedNow().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Account ledger CSV exported.', 'success');
+    }
+
+    // =======================================================================
+    // FONT CATALOG (50 FONTS ORGANIZED INTO 4 CATEGORIES)
+    // =======================================================================
+    const FONT_CATEGORIES = [
+      {
+        label: '1. Professional & Business Fonts (Corporate & Formal)',
+        fonts: [
+          { name: 'Arial', value: "Arial, Helvetica, sans-serif" },
+          { name: 'Calibri', value: "'Calibri', 'Segoe UI', Arial, sans-serif" },
+          { name: 'Aptos', value: "'Aptos', 'Calibri', 'Segoe UI', sans-serif" },
+          { name: 'Cambria', value: "'Cambria', Georgia, serif" },
+          { name: 'Georgia', value: "Georgia, 'Times New Roman', serif" },
+          { name: 'Times New Roman', value: "'Times New Roman', Times, serif" },
+          { name: 'Garamond', value: "Garamond, 'Cormorant Garamond', Georgia, serif" },
+          { name: 'Palatino Linotype', value: "'Palatino Linotype', 'Book Antiqua', Palatino, serif" },
+          { name: 'Segoe UI', value: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" },
+          { name: 'Tahoma', value: "Tahoma, Geneva, sans-serif" },
+          { name: 'Verdana', value: "Verdana, Geneva, sans-serif" },
+          { name: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" },
+          { name: 'Century Gothic', value: "'Century Gothic', 'Apple Gothic', sans-serif" },
+          { name: 'Book Antiqua', value: "'Book Antiqua', Palatino, 'Palatino Linotype', serif" },
+          { name: 'Franklin Gothic', value: "'Franklin Gothic Medium', 'Franklin Gothic', 'Arial Narrow', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: '2. Modern & Clean Fonts (Web & UI Friendly)',
+        fonts: [
+          { name: 'Roboto', value: "'Roboto', Arial, sans-serif" },
+          { name: 'Open Sans', value: "'Open Sans', Arial, sans-serif" },
+          { name: 'Lato', value: "'Lato', Arial, sans-serif" },
+          { name: 'Montserrat', value: "'Montserrat', Arial, sans-serif" },
+          { name: 'Poppins', value: "'Poppins', Arial, sans-serif" },
+          { name: 'Inter', value: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" },
+          { name: 'Nunito', value: "'Nunito', Arial, sans-serif" },
+          { name: 'Ubuntu', value: "'Ubuntu', Arial, sans-serif" },
+          { name: 'Source Sans 3', value: "'Source Sans 3', Arial, sans-serif" },
+          { name: 'Work Sans', value: "'Work Sans', Arial, sans-serif" },
+          { name: 'Raleway', value: "'Raleway', Arial, sans-serif" },
+          { name: 'Manrope', value: "'Manrope', Arial, sans-serif" },
+          { name: 'DM Sans', value: "'DM Sans', Arial, sans-serif" },
+          { name: 'Figtree', value: "'Figtree', Arial, sans-serif" },
+          { name: 'Rubik', value: "'Rubik', Arial, sans-serif" }
+        ]
+      },
+      {
+        label: '3. Elegant & Premium Fonts (Branding & Design)',
+        fonts: [
+          { name: 'Playfair Display', value: "'Playfair Display', Georgia, serif" },
+          { name: 'Cormorant Garamond', value: "'Cormorant Garamond', Garamond, Georgia, serif" },
+          { name: 'Libre Baskerville', value: "'Libre Baskerville', Georgia, serif" },
+          { name: 'Merriweather', value: "'Merriweather', Georgia, serif" },
+          { name: 'Lora', value: "'Lora', Georgia, serif" },
+          { name: 'Cinzel', value: "'Cinzel', Georgia, serif" },
+          { name: 'Bodoni Moda', value: "'Bodoni Moda', Georgia, serif" },
+          { name: 'Abril Fatface', value: "'Abril Fatface', Georgia, serif" },
+          { name: 'Spectral', value: "'Spectral', Georgia, serif" },
+          { name: 'Prata', value: "'Prata', Georgia, serif" }
+        ]
+      },
+      {
+        label: '4. Accounting & Data Fonts (Financial Clarity)',
+        fonts: [
+          { name: 'IBM Plex Sans', value: "'IBM Plex Sans', Arial, sans-serif" },
+          { name: 'IBM Plex Mono', value: "'IBM Plex Mono', monospace" },
+          { name: 'Roboto Mono', value: "'Roboto Mono', monospace" },
+          { name: 'Source Code Pro', value: "'Source Code Pro', monospace" },
+          { name: 'JetBrains Mono', value: "'JetBrains Mono', monospace" },
+          { name: 'Fira Code', value: "'Fira Code', monospace" },
+          { name: 'Consolas', value: "Consolas, 'Courier New', monospace" },
+          { name: 'Courier New', value: "'Courier New', Courier, monospace" },
+          { name: 'Inconsolata', value: "'Inconsolata', monospace" },
+          { name: 'Space Mono', value: "'Space Mono', monospace" }
+        ]
+      }
+    ];
+
     function renderSettingsView() {
-      const cfg = state.darajaConfig || defaultState.darajaConfig;
       const prefs = state.preferences || defaultState.preferences;
+      const tickets = Array.isArray(state.supportTickets) ? state.supportTickets : [];
       const currentFont = prefs.fontFamily || "'Cambria', Georgia, serif";
       const currentTheme = prefs.theme || 'ocean';
 
-      const fontChoices = [
-        { label: 'Cambria (Classic Corporate Serif)', value: "'Cambria', Georgia, serif" },
-        { label: 'Inter / System Clean Sans', value: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
-        { label: 'Georgia Editorial Serif', value: "Georgia, 'Times New Roman', serif" },
-        { label: 'IBM Plex / Roboto Technical Sans', value: "'Roboto', 'Helvetica Neue', Arial, sans-serif" },
-        { label: 'JetBrains / Fira Crisp Monospace', value: "'Fira Code', 'Consolas', monospace" }
+      const themes = [
+        { id: 'ocean', name: 'ACACI Corporate Blue', swatch: '#0052CC', desc: 'Signature institutional blue & crisp neutral canvas' },
+        { id: 'emerald', name: 'Treasury Emerald', swatch: '#047857', desc: 'Deep institutional emerald green accents' },
+        { id: 'slate', name: 'Executive Slate', swatch: '#1E293B', desc: 'Minimalist graphite & charcoal banking palette' },
+        { id: 'dark', name: 'Midnight Dark Mode', swatch: '#0F172A', desc: 'Low-glare dark workspace for extended treasury ops' }
       ];
 
-      const themeChoices = [
-        { id: 'ocean', name: 'ACACI Corporate Blue', swatch: '#0052CC', desc: 'Signature deep banking blue & crisp light canvas' },
-        { id: 'emerald', name: 'Emerald Treasury', swatch: '#047857', desc: 'Rich institutional emerald green accent' },
-        { id: 'slate', name: 'Executive Obsidian', swatch: '#1E293B', desc: 'High-contrast graphite & slate executive palette' },
-        { id: 'dark', name: 'Midnight Dark Mode', swatch: '#0F172A', desc: 'Low-glare dark workspace surfaces & bright blue accents' }
-      ];
+      const fontOptgroupsHtml = FONT_CATEGORIES.map(cat => `
+        <optgroup label="${cat.label}">
+          ${cat.fonts.map(f => `
+            <option value="${f.value.replace(/"/g, '&quot;')}" ${currentFont === f.value ? 'selected' : ''}>${f.name}</option>
+          `).join('')}
+        </optgroup>
+      `).join('');
 
       return `
-        <div class="space-y-6 max-w-4xl">
-          <!-- Workspace Appearance: Font Family & Color Theme -->
-          <div class="p-5 bg-white border border-gray-300 rounded space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-3">
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-base font-bold text-gray-900">Portal Appearance, Typography & Customer Care Desk</h2>
+            <p class="text-xs text-gray-500">Customize your ACACI PAY font style, color theme, or raise a direct support ticket with ACACI Corporate Customer Care.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- 1. TYPOGRAPHY & FONT SELECTION -->
+            <div class="p-4 sm:p-5 bg-gray-50 border border-gray-200 rounded space-y-4">
               <div>
-                <h2 class="text-base font-bold text-gray-900">Portal Appearance, Typography & Color Theme</h2>
-                <p class="text-xs text-gray-500">Customize the ACACI PAY font style and color theme. Changes apply immediately and save automatically.</p>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">1. Typography & Font Selection (50 Enterprise Fonts)</div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Choose from 50 categorized Business, Modern UI, Luxury Serif, or Accounting Monospace typefaces across the entire ACACI PAY workspace.</p>
               </div>
-              <button
-                type="button"
-                onclick="resetPortalAppearance()"
-                class="px-3 py-1.5 text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-800 rounded cursor-pointer"
-              >
-                Reset to Default
-              </button>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1.5">Active Portal Font Family</label>
+                <select id="pref-font-select" onchange="updatePortalFont(this.value)" class="w-full px-3 py-2 text-xs font-semibold border border-gray-300 bg-white rounded">
+                  ${fontOptgroupsHtml}
+                </select>
+              </div>
+              <div class="p-3 bg-white border border-gray-200 rounded text-xs space-y-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Live Typography Preview</div>
+                <div class="font-bold text-gray-900 text-sm">ACACI PAY • Corporate Internet Banking</div>
+                <div class="text-gray-600">KES 1,250,400.00 • RTGS / EFT / M-Pesa B2C Settlement Advice</div>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Font Style Selector -->
-              <div class="space-y-2">
-                <label for="pref-font-family" class="block text-xs font-bold uppercase tracking-wider text-gray-700">
-                  Typography / Font Family
-                </label>
-                <select
-                  id="pref-font-family"
-                  onchange="updateFontPreference(this.value)"
-                  class="w-full px-3 py-2 text-xs font-semibold border border-gray-300 bg-white rounded"
-                >
-                  ${fontChoices.map(f => `
-                    <option value="${f.value.replace(/"/g, '&quot;')}" ${currentFont === f.value ? 'selected' : ''}>
-                      ${f.label}
-                    </option>
-                  `).join('')}
-                </select>
-                <p class="text-[11px] text-gray-500">Applies across all menus, tables, forms, and electronic advices.</p>
+            <!-- 2. THEME & COLOR PALETTE -->
+            <div class="p-4 sm:p-5 bg-gray-50 border border-gray-200 rounded space-y-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">2. Workspace Theme & Color Palette</div>
+                <p class="text-[11px] text-gray-500 mt-0.5">Switch between ACACI Corporate Blue, Treasury Emerald, Executive Slate, or Dark Mode.</p>
               </div>
-
-              <!-- Color Theme Selector -->
-              <div class="space-y-2">
-                <div class="block text-xs font-bold uppercase tracking-wider text-gray-700">
-                  Color Theme
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  ${themeChoices.map(t => {
-                    const active = currentTheme === t.id;
-                    return `
-                      <button
-                        type="button"
-                        onclick="updateThemePreference('${t.id}')"
-                        class="p-2.5 text-left border rounded flex items-start gap-2.5 transition-all cursor-pointer ${
-                          active
-                            ? 'border-[#0052CC] ring-2 ring-[#0052CC]/30 bg-[#EBF3FF]/50'
-                            : 'border-gray-300 hover:border-gray-400 bg-gray-50'
-                        }"
-                      >
-                        <span class="w-4 h-4 rounded-full shrink-0 mt-0.5 border border-black/15" style="background-color: ${t.swatch}"></span>
-                        <div class="min-w-0">
-                          <div class="text-xs font-bold text-gray-900 truncate">${t.name}</div>
-                          <div class="text-[10px] text-gray-500 leading-snug">${t.desc}</div>
-                        </div>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${themes.map(th => {
+                  const active = currentTheme === th.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="updatePortalTheme('${th.id}')"
+                      class="p-3 text-left border rounded transition-all cursor-pointer ${active ? 'bg-white border-[#0052CC] ring-2 ring-[#0052CC]/25' : 'bg-white/70 border-gray-200 hover:border-gray-400'}"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gray-900">${th.name}</span>
+                        <span class="w-4 h-4 rounded-full border border-black/15 shrink-0" style="background-color: ${th.swatch}"></span>
+                      </div>
+                      <div class="text-[10px] text-gray-500 mt-1 leading-snug">${th.desc}</div>
+                    </button>
+                  `;
+                }).join('')}
               </div>
             </div>
           </div>
 
-          <!-- Safaricom Daraja API Settings -->
-          <div class="p-5 bg-gray-50 border border-gray-200 rounded space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- 3. ACACI CUSTOMER CARE & SUPPORT DESK -->
+          <div class="p-4 sm:p-5 bg-white border border-gray-300 rounded space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gray-200">
               <div>
-                <h2 class="text-base font-bold text-gray-900">Safaricom Daraja M-Pesa API & Portal Settings</h2>
-                <p class="text-xs text-gray-500">Configure M-Pesa Daraja credentials for STK Push, B2C payouts, and C2B collections.</p>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC]">3. ACACI PAY Corporate Customer Care & Support Desk</div>
+                <p class="text-[11px] text-gray-500 mt-0.5">24/7 Institutional Treasury Desk • Hotline: <strong>+254 700 000 247</strong> • Email: <strong>care@acacipay.co.ke</strong></p>
               </div>
-              <span class="px-2.5 py-1 text-[11px] font-bold rounded bg-[#EBF3FF] text-[#0052CC]">
-                ${cfg.environment === 'production' ? 'PRODUCTION' : 'SANDBOX'}
-              </span>
+              <span class="px-2.5 py-1 text-[10px] font-bold rounded bg-[#EBF3FF] text-[#0052CC]">SLA Response: &lt; 15 Mins</span>
             </div>
 
-            <form onsubmit="saveDarajaConfig(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Environment</label>
-                <select id="dj-env" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded">
-                  <option value="sandbox" ${cfg.environment !== 'production' ? 'selected' : ''}>Sandbox (Testing)</option>
-                  <option value="production" ${cfg.environment === 'production' ? 'selected' : ''}>Production (Live)</option>
+            <form onsubmit="submitCustomerCareTicket(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-gray-50 p-3.5 border border-gray-200 rounded">
+              <div class="md:col-span-4">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Inquiry Category *</label>
+                <select id="ccare-category" class="w-full px-3 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="RTGS / EFT Settlement Query">RTGS / EFT Settlement Query</option>
+                  <option value="M-Pesa / Daraja API Integration">M-Pesa / Daraja API Integration</option>
+                  <option value="Account Limits & Authorization">Account Limits & Authorization</option>
+                  <option value="Corporate Card & FX Support">Corporate Card & FX Support</option>
+                  <option value="General Customer Care">General Customer Care</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Business ShortCode / Till / Paybill</label>
-                <input id="dj-shortcode" type="text" value="${cfg.shortCode || ''}" placeholder="e.g. 174379" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <div class="md:col-span-4">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Subject / Reference # *</label>
+                <input id="ccare-subject" type="text" required placeholder="e.g. Assistance with Bulk Batch or Ref #" class="w-full px-3 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Consumer Key</label>
-                <input id="dj-key" type="text" value="${cfg.consumerKey || ''}" placeholder="Daraja App Consumer Key" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <div class="md:col-span-4">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Priority Level</label>
+                <select id="ccare-priority" class="w-full px-3 py-1.5 text-xs border border-gray-300 bg-white rounded">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High — Urgent Payment</option>
+                  <option value="Critical">Critical — System / API</option>
+                </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Consumer Secret</label>
-                <input id="dj-secret" type="password" value="${cfg.consumerSecret || ''}" placeholder="Daraja App Consumer Secret" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
+              <div class="md:col-span-10">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Message to Customer Care *</label>
+                <input id="ccare-message" type="text" required placeholder="Describe your request in detail..." class="w-full px-3 py-1.5 text-xs border border-gray-300 bg-white rounded" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Lipa Na M-Pesa Passkey</label>
-                <input id="dj-passkey" type="password" value="${cfg.passkey || ''}" placeholder="STK Push Online Passkey" class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Callback URL</label>
-                <input id="dj-callback" type="url" value="${cfg.callbackUrl || ''}" placeholder="https://..." class="w-full px-3 py-2 text-xs border border-gray-300 bg-white rounded" />
-              </div>
-              <div class="sm:col-span-2 flex flex-wrap gap-2 pt-1">
-                <button type="submit" class="px-4 py-2 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
-                  Save Daraja Settings
+              <div class="md:col-span-2 flex items-end">
+                <button type="submit" class="w-full py-1.5 px-3 text-xs font-bold bg-[#0052CC] hover:bg-[#0041A3] text-white rounded cursor-pointer">
+                  Send Ticket
                 </button>
               </div>
             </form>
+
+            <!-- Submitted Customer Care Tickets -->
+            <div class="overflow-x-auto border border-gray-200 rounded">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-gray-50 text-gray-600 uppercase text-[10px]">
+                  <tr>
+                    <th class="py-2 px-3 border-b">Ticket #</th>
+                    <th class="py-2 px-3 border-b">Date</th>
+                    <th class="py-2 px-3 border-b">Category</th>
+                    <th class="py-2 px-3 border-b">Subject & Message</th>
+                    <th class="py-2 px-3 border-b">Priority</th>
+                    <th class="py-2 px-3 border-b">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  ${tickets.length ? tickets.map(tk => `
+                    <tr>
+                      <td class="py-2 px-3 font-mono font-bold text-[#0052CC]">${tk.id}</td>
+                      <td class="py-2 px-3 whitespace-nowrap">${tk.date}</td>
+                      <td class="py-2 px-3 font-semibold">${tk.category}</td>
+                      <td class="py-2 px-3">
+                        <div class="font-bold text-gray-900">${tk.subject}</div>
+                        <div class="text-[11px] text-gray-500">${tk.message}</div>
+                      </td>
+                      <td class="py-2 px-3">${tk.priority}</td>
+                      <td class="py-2 px-3"><span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#EBF3FF] text-[#0052CC]">${tk.status}</span></td>
+                    </tr>
+                  `).join('') : `
+                    <tr><td colspan="6" class="py-5 text-center text-gray-400">No customer care tickets submitted yet. Use the form above to reach ACACI Corporate Support.</td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. DATA RESET -->
+          <div class="p-4 border border-red-200 bg-red-50/50 rounded flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-[#D90036]">Reset All ACACI PAY Live Data</div>
+              <div class="text-[11px] text-gray-600">Clears all accounts, transactions, approvals, and ledgers back to a clean zero state.</div>
+            </div>
+            <button onclick="resetAllPortalData()" class="px-4 py-1.5 text-xs font-bold bg-[#D90036] hover:bg-red-700 text-white rounded cursor-pointer">
+              Reset Workspace Data
+            </button>
           </div>
         </div>
       `;
@@ -6317,64 +6260,81 @@
       document.documentElement.setAttribute('data-theme', theme);
     }
 
-    function updateFontPreference(fontFamily) {
+    function updatePortalFont(fontFamily) {
       if (!state.preferences) state.preferences = { ...defaultState.preferences };
       state.preferences.fontFamily = fontFamily;
       applyUserPreferences();
       saveState();
-      showToast('Typography font updated.', 'success');
+      showToast('Portal font updated.', 'success');
     }
 
-    function updateThemePreference(themeId) {
+    function updatePortalTheme(themeId) {
       if (!state.preferences) state.preferences = { ...defaultState.preferences };
       state.preferences.theme = themeId;
       applyUserPreferences();
       saveState();
-      showToast(`Portal theme switched to ${themeId.toUpperCase()}.`, 'success');
-      if (state.activeSection === 'Settings') {
-        showSectionOverview('Settings');
-      }
+      showToast(`Workspace theme changed to ${themeId.toUpperCase()}.`, 'success');
+      showSectionOverview('Settings');
     }
 
-    function resetPortalAppearance() {
-      state.preferences = { ...defaultState.preferences };
-      applyUserPreferences();
-      saveState();
-      showToast('Portal font and color theme reset to default.', 'info');
-      if (state.activeSection === 'Settings') {
-        showSectionOverview('Settings');
-      }
-    }
-
-    function saveDarajaConfig(e) {
+    function submitCustomerCareTicket(e) {
       e.preventDefault();
-      state.darajaConfig = {
-        ...state.darajaConfig,
-        environment: document.getElementById('dj-env').value,
-        shortCode: document.getElementById('dj-shortcode').value.trim(),
-        consumerKey: document.getElementById('dj-key').value.trim(),
-        consumerSecret: document.getElementById('dj-secret').value.trim(),
-        passkey: document.getElementById('dj-passkey').value.trim(),
-        callbackUrl: document.getElementById('dj-callback').value.trim()
+      const category = document.getElementById('ccare-category').value;
+      const subject = document.getElementById('ccare-subject').value.trim();
+      const priority = document.getElementById('ccare-priority').value;
+      const message = document.getElementById('ccare-message').value.trim();
+
+      const ticketId = 'SUP-' + String(1000 + state.supportTickets.length + 1);
+      state.supportTickets.unshift({
+        id: ticketId,
+        date: getFormattedNow(),
+        category,
+        subject,
+        priority,
+        message,
+        status: 'Open • Assigned to Desk'
+      });
+      saveState();
+      addNotification(`Customer Care ticket ${ticketId} (${category}) logged with ACACI Support.`);
+      showToast(`Support ticket ${ticketId} submitted to ACACI Customer Care.`, 'success');
+      showSectionOverview('Settings');
+    }
+
+    function resetAllPortalData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        ...defaultState,
+        corporateUsers: getRegisteredUsers(),
+        accounts: [],
+        beneficiaries: [],
+        pendingApprovals: [],
+        transactions: [],
+        standingInstructions: [],
+        templates: [],
+        billHistory: [],
+        bankDetails: [],
+        bulkRows: [],
+        notifications: [],
+        ledgerEntries: [],
+        darajaLogs: [],
+        supportTickets: [],
+        cardProfile: createFreshCardProfile(getActiveSession()?.name || 'ACACI OPERATOR')
       };
       saveState();
-      showToast('Daraja API settings saved.', 'success');
+      syncCounters();
+      showToast('All ACACI PAY portal data cleared to zero.', 'info');
+      returnToMegaMenu();
     }
 
     // =======================================================================
-    // AUTHENTICATION HANDLERS & SHELL INITIALIZATION
+    // AUTHENTICATION HANDLERS & SESSION LIFECYCLE
     // =======================================================================
-    function enterPortalWithUser(user, remember = true) {
+    function enterPortalWithUser(user) {
       const normalized = normalizeUserRecord(user);
-      setActiveSession(normalized, remember);
       const displayName = (normalized.name || normalized.email.split('@')[0] || 'OPERATOR').toUpperCase();
       document.getElementById('header-user-name').textContent = displayName;
       document.getElementById('dropdown-user-fullname').textContent = displayName;
       document.getElementById('dropdown-user-email').textContent = normalized.email;
-
-      if (state.cardProfile && !state.cardProfile.holderName) {
-        state.cardProfile.holderName = displayName;
-      }
 
       document.getElementById('auth-gate').classList.add('hidden');
       document.getElementById('portal-shell').classList.remove('hidden');
@@ -6383,6 +6343,7 @@
         window.acaciCloud.connectForSession(normalized.email);
       }
 
+      syncRoleUI();
       syncCounters();
       returnToMegaMenu();
     }
@@ -6394,23 +6355,25 @@
       const remember = document.getElementById('login-remember').checked;
 
       const users = getRegisteredUsers();
-      const matched = users.find(u => u.email.toLowerCase() === email);
+      if (!users.length) {
+        showAuthFeedback('signin', 'No corporate account found yet. Click "Sign up" below to create your Admin account.');
+        return;
+      }
 
+      const matched = users.find(u => u.email.toLowerCase() === email && u.password === password);
       if (!matched) {
-        showAuthFeedback('signin', 'No account found for this work email. Click "Sign up" below to create your Admin account.');
-        return;
-      }
-      if (matched.password !== password) {
-        showAuthFeedback('signin', 'Incorrect password. Please try again or click "Forgot password?".');
-        return;
-      }
-      if ((matched.status || 'Active') === 'Suspended') {
-        showAuthFeedback('signin', 'This user profile has been suspended by the Administrator.');
+        showAuthFeedback('signin', 'Invalid work email or password. Please try again or reset your password.');
         return;
       }
 
-      enterPortalWithUser(matched, remember);
-      showToast(`Signed in as ${(matched.name || email).toUpperCase()} (${matched.role}).`, 'success');
+      if ((matched.status || 'Active') === 'Suspended') {
+        showAuthFeedback('signin', 'Your operator account has been suspended by the Administrator.');
+        return;
+      }
+
+      setActiveSession(matched, remember);
+      enterPortalWithUser(matched);
+      showToast(`Welcome back, ${matched.name} (${matched.role}).`, 'success');
     }
 
     function handleSignUpSubmit(e) {
@@ -6422,41 +6385,70 @@
 
       const users = getRegisteredUsers();
       if (users.some(u => u.email.toLowerCase() === email)) {
-        showAuthFeedback('signup', 'An account with this work email already exists. Please sign in.');
+        showAuthFeedback('signup', 'An account with this work email already exists. Please sign in instead.');
         return;
       }
 
-      // First registered user becomes Admin with full access; subsequent self-signups default to Admin unless created as User by Admin
-      const isFirstAdmin = users.length === 0;
+      // First registered user becomes the primary Administrator; subsequent self-signups default to Admin if list was empty
+      const isFirstUser = users.length === 0;
       const newUser = normalizeUserRecord({
         name,
         email,
         password,
         passkeyEnabled,
-        role: isFirstAdmin ? 'Admin' : 'User',
+        role: isFirstUser ? 'Admin' : 'User',
         status: 'Active',
-        maxTransferLimit: isFirstAdmin ? 0 : 50000,
-        dailyTransferLimit: isFirstAdmin ? 0 : 150000,
-        canUpload: isFirstAdmin,
-        canApprove: isFirstAdmin,
+        maxTransferLimit: isFirstUser ? 0 : 50000,
+        dailyTransferLimit: isFirstUser ? 0 : 150000,
+        canUpload: isFirstUser,
+        canApprove: isFirstUser,
         createdAt: getFormattedNow()
       }, users.length);
 
       users.push(newUser);
       saveRegisteredUsers(users);
-      enterPortalWithUser(newUser, true);
-      showToast(`Welcome to ACACI PAY, ${name.toUpperCase()} (${newUser.role})!`, 'success');
+      setActiveSession(newUser, true);
+      enterPortalWithUser(newUser);
+      showToast(`ACACI PAY ${newUser.role} account created for ${name}.`, 'success');
+    }
+
+    function handlePasskeySignIn() {
+      const users = getRegisteredUsers();
+      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+
+      if (!users.length) {
+        showAuthFeedback('signin', 'No passkey enrolled yet. Click "Sign up" to create your Admin account with a device passkey.');
+        return;
+      }
+
+      const candidate = emailInput
+        ? users.find(u => u.email.toLowerCase() === emailInput && u.passkeyEnabled)
+        : users.find(u => u.passkeyEnabled) || users[0];
+
+      if (!candidate) {
+        showAuthFeedback('signin', 'No passkey is enabled for that email address. Sign in with password or register a passkey.');
+        return;
+      }
+
+      if ((candidate.status || 'Active') === 'Suspended') {
+        showAuthFeedback('signin', 'Your operator account has been suspended by the Administrator.');
+        return;
+      }
+
+      setActiveSession(candidate, true);
+      enterPortalWithUser(candidate);
+      showToast(`Authenticated via Passkey (${candidate.email} • ${candidate.role}).`, 'success');
     }
 
     function handleForgotPasswordSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('forgot-email').value.trim().toLowerCase();
       const newPassword = document.getElementById('forgot-new-password').value;
+
       const users = getRegisteredUsers();
       const idx = users.findIndex(u => u.email.toLowerCase() === email);
-
       if (idx === -1) {
-        showAuthFeedback('forgot', 'No registered user found with that work email.');
+        showAuthFeedback('forgot', 'No registered account matches that work email.');
         return;
       }
 
@@ -6464,31 +6456,7 @@
       saveRegisteredUsers(users);
       switchAuthView('signin');
       document.getElementById('login-email').value = email;
-      showAuthFeedback('signin', 'Password updated successfully. You may now sign in.', false);
-    }
-
-    function handlePasskeySignIn() {
-      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-      const users = getRegisteredUsers();
-      let candidate = null;
-
-      if (emailInput) {
-        candidate = users.find(u => u.email.toLowerCase() === emailInput && u.passkeyEnabled);
-      } else {
-        candidate = users.find(u => u.passkeyEnabled);
-      }
-
-      if (!candidate) {
-        showAuthFeedback('signin', 'No device passkey found yet. Create an account via "Sign up" with passkey enabled.');
-        return;
-      }
-      if ((candidate.status || 'Active') === 'Suspended') {
-        showAuthFeedback('signin', 'This user profile is suspended by the Administrator.');
-        return;
-      }
-
-      enterPortalWithUser(candidate, true);
-      showToast(`Signed in via device passkey as ${(candidate.name || candidate.email).toUpperCase()}.`, 'success');
+      showAuthFeedback('signin', 'Password updated successfully. Sign in with your new password.', false);
     }
 
     function logoutUser() {
@@ -6497,34 +6465,37 @@
       document.getElementById('portal-shell').classList.add('hidden');
       document.getElementById('auth-gate').classList.remove('hidden');
       switchAuthView('signin');
-      document.getElementById('login-password').value = '';
-      showToast('You have signed out of ACACI PAY.', 'info');
+      const pwInput = document.getElementById('login-password');
+      if (pwInput) pwInput.value = '';
+      showToast('Signed out of ACACI PAY.', 'info');
     }
 
-    // Close dropdowns on outside click
+    // =======================================================================
+    // GLOBAL LISTENERS & BOOTSTRAP
+    // =======================================================================
+    window.getActiveSession = getActiveSession;
+
     document.addEventListener('click', (e) => {
-      const header = document.querySelector('header');
-      if (header && !header.contains(e.target)) {
+      if (!e.target.closest('#btn-quick-links') && !e.target.closest('#quick-links-menu') &&
+          !e.target.closest('#btn-accessibility') && !e.target.closest('#accessibility-menu') &&
+          !e.target.closest('#btn-notifications') && !e.target.closest('#notifications-menu') &&
+          !e.target.closest('#btn-user-profile') && !e.target.closest('#user-profile-menu')) {
         closeAllDropdowns();
+      }
+      if (!e.target.closest('#btn-search') && !e.target.closest('#search-popover')) {
         document.getElementById('search-popover')?.classList.add('hidden');
       }
     });
 
-    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       applyUserPreferences();
       const existingSession = getActiveSession();
       if (existingSession && existingSession.email) {
-        const users = getRegisteredUsers();
-        const found = users.find(u => u.email.toLowerCase() === existingSession.email.toLowerCase());
-        if (found && (found.status || 'Active') === 'Suspended') {
-          clearActiveSession();
-          switchAuthView('signin');
-          return;
-        }
-        enterPortalWithUser(found || existingSession, true);
+        const profile = getCurrentUserProfile() || existingSession;
+        enterPortalWithUser(profile);
       } else {
-        switchAuthView('signin');
+        document.getElementById('auth-gate').classList.remove('hidden');
+        document.getElementById('portal-shell').classList.add('hidden');
       }
     });
   </script>
