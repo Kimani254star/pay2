@@ -7,6 +7,9 @@
   const SHARED = ['corporateUsers', 'beneficiaries', 'standingInstructions',
     'templates', 'billHistory', 'bankDetails', 'notifications', 'supportTickets', 'fxRates'];
   const ORG = 'acaci_pay_org', BASE = 'acaci_pay_base';
+  /* read the reset link before Supabase clears it from the address bar */
+  const LINK = new URLSearchParams(location.hash.slice(1));
+  let recovering = LINK.get('type') === 'recovery';
   const make = (o) => window.supabase && window.supabase.createClient(URL_, KEY_, { auth: o });
   const sb = make({ storageKey: 'acaci-pay-auth', persistSession: true, autoRefreshToken: true });
   let org = null, busy = false, timer = null;
@@ -86,7 +89,13 @@
   /* after Supabase accepts the password: find the company, load its data, open the portal */
   async function open(user, keep) {
     const c = window.acaciCompany;
-    const j = c ? await sb.rpc('pay_join_company', { p_password: c.password, p_company: c.name }) : await sb.rpc('pay_join');
+    let j = c ? await sb.rpc('pay_join_company', { p_password: c.password, p_company: c.name }) : await sb.rpc('pay_join');
+    /* after a reset the Books password can differ: let people already linked to a company in with their new password */
+    if (c && j.error && /Wrong company/.test(j.error.message)) {
+      const linked = await sb.rpc('pay_join');
+      if (!linked.error && linked.data.length) j = linked;
+      else j = { error: { message: 'Company name or password does not match Books. On first sign-in, use your Books password (Forgot password can set this login to the same one).' } };
+    }
     window.acaciCompany = null;
     if (!j.error && !j.data.length) throw new Error('Sign in with your company name, email and password.');
     if (j.error) throw new Error(/pay_join|acx_login/.test(j.error.message) ? 'Database not set up yet: run pay_login.sql in Supabase.' : j.error.message);
@@ -152,18 +161,30 @@
   };
   /* the old passkey button let anyone in without any check */
   window.handlePasskeySignIn = () => showAuthFeedback('signin', 'Passkey sign-in is not available yet. Use your email and password.');
+  const el = (id) => document.getElementById(id);
   window.handleForgotPasswordSubmit = async function (e) {
     e.preventDefault();
-    const r = await sb.auth.resetPasswordForEmail(val('forgot-email').trim(), { redirectTo: location.origin + location.pathname });
-    showAuthFeedback('forgot', r.error ? r.error.message : 'Check your email for a password reset link.', !!r.error);
+    if (!sb) return showAuthFeedback('forgot', 'Could not load Supabase. Check your internet connection.');
+    if (recovering) {
+      const u = await sb.auth.updateUser({ password: val('forgot-new-password') });
+      if (u.error) return showAuthFeedback('forgot', u.error.message);
+      recovering = false;
+      await sb.auth.signOut({ scope: 'local' });
+      resetForm(false);
+      switchAuthView('signin');
+      return showAuthFeedback('signin', 'Password updated. Sign in with your new password.', false);
+    }
+    const r = await sb.auth.resetPasswordForEmail(val('forgot-email').trim().toLowerCase(), { redirectTo: location.origin + location.pathname });
+    showAuthFeedback('forgot', r.error ? r.error.message : 'If that email has signed in to ACACI PAY before, a reset link is on its way. Check spam too.', !!r.error);
   };
-  if (sb) sb.auth.onAuthStateChange((event) => {
-    if (event !== 'PASSWORD_RECOVERY') return;
-    setTimeout(async () => {
-      const p = prompt('Enter your new password (at least 6 characters):');
-      if (p) { const r = await sb.auth.updateUser({ password: p }); alert(r.error ? r.error.message : 'Password updated.'); }
-    });
-  });
+  /* the same screen asks for the email first, then (from the emailed link) for the new password */
+  function resetForm(choosing) {
+    el('forgot-email-box').classList.toggle('hidden', choosing);
+    el('forgot-password-box').classList.toggle('hidden', !choosing);
+    el('forgot-email').required = !choosing;
+    el('forgot-new-password').required = choosing;
+    el('forgot-submit').textContent = choosing ? 'Save new password' : 'Send reset link';
+  }
 
   const showGate = window.logoutUser;
   window.logoutUser = async function () {
@@ -207,6 +228,14 @@
   };
 
   window.addEventListener('DOMContentLoaded', async () => {
+    if (recovering || LINK.get('error_description')) {
+      clearActiveSession();
+      showGate();
+      switchAuthView('forgot');
+      resetForm(recovering);
+      if (!recovering) showAuthFeedback('forgot', LINK.get('error_description') + '. Request a new link below.');
+      return;
+    }
     const s = sb && (await sb.auth.getSession()).data.session;
     if (!s) { if (getActiveSession()) { clearActiveSession(); showGate(); } return; }
     try { await open(s.user, !!localStorage.getItem(AUTH_SESSION_KEY)); }

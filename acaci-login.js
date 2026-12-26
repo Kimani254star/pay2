@@ -26,6 +26,8 @@
   document.querySelector('label[for="signup-name"]').textContent = 'Your full name';
   const box = document.createElement('div');
   box.innerHTML = '<label class="block text-xs font-bold text-gray-700 mb-1">Company name</label><input id="signup-company" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded">';
+  const EXTRA = [['phone', 'Phone number'], ['reg', 'Business registration number'], ['kra', 'KRA PIN'], ['address', 'Business address']];
+  box.innerHTML += EXTRA.map(([k, t]) => '<label class="block text-xs font-bold text-gray-700 mb-1 mt-2">' + t + '</label><input id="signup-' + k + '" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded">').join('');
   who.closest('form').prepend(box);
   const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
   window.handleSignUpSubmit = async (e) => {
@@ -37,6 +39,9 @@
     const hash = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + password)));
     const r = await sb.rpc('acx_register_company', { p_company: company, p_name: name, p_email: email, p_hash: hash, p_salt: salt, p_app: 'Pay', p_plan: '', p_billing: 'monthly' });
     if (r.error) return showAuthFeedback('signup', r.error.message);
+    const g = (k) => document.getElementById('signup-' + k).value.trim();
+    const d = await sb.rpc('pay_save_application', { p_company: r.data, p_email: email, p_phone: g('phone'), p_reg: g('reg'), p_kra: g('kra'), p_address: g('address') });
+    if (d.error) showToast('Account created, but the extra details were not saved: ' + d.error.message, 'error');
     localStorage.setItem('acaci_pay_company', company);
     input.value = company;
     mail.value = email;

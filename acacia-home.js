@@ -36,6 +36,6 @@
     var m = e.data && e.data.acx;
     if (box && e.source === box.contentWindow && (m === 'login' || m === 'register')) enter(m === 'register');
   });
-  if (!was && location.hash !== '#signin') show();
+  if (!was && location.hash !== '#signin' && !/type=recovery|error_description/.test(location.hash)) show();
   setInterval(function () { var now = signedIn(); if (now !== was) { was = now; now ? hide() : show(); } }, 1000);
 })(window, document);
