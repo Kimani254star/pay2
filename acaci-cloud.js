@@ -88,6 +88,8 @@
 
   /* after Supabase accepts the password: find the company, load its data, open the portal */
   async function open(user, keep) {
+    await window.acaciMFA();
+    window.acaciTouch();
     const c = window.acaciCompany;
     let j = c ? await sb.rpc('pay_join_company', { p_password: c.password, p_company: c.name }) : await sb.rpc('pay_join');
     /* after a reset the Books password can differ: let people already linked to a company in with their new password */
@@ -166,6 +168,7 @@
     e.preventDefault();
     if (!sb) return showAuthFeedback('forgot', 'Could not load Supabase. Check your internet connection.');
     if (recovering) {
+      try { await window.acaciMFA({ enrol: false }); } catch (err) { return showAuthFeedback('forgot', err.message); }
       const u = await sb.auth.updateUser({ password: val('forgot-new-password') });
       if (u.error) return showAuthFeedback('forgot', u.error.message);
       recovering = false;
@@ -238,6 +241,7 @@
     }
     const s = sb && (await sb.auth.getSession()).data.session;
     if (!s) { if (getActiveSession()) { clearActiveSession(); showGate(); } return; }
+    if (window.acaciIdle()) { await sb.auth.signOut({ scope: 'local' }); clearActiveSession(); showGate(); return; }
     try { await open(s.user, !!localStorage.getItem(AUTH_SESSION_KEY)); }
     catch (err) { status('Offline - saved on this device', false); showAuthFeedback('signin', err.message); }
   });
