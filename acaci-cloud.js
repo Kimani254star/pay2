@@ -79,13 +79,17 @@
     } finally { busy = false; }
   }
   function schedule() { clearTimeout(timer); timer = setTimeout(sync, 700); }
+  window.acaciOpen = open;
   window.acaciBank = { sb, org: () => org };
   window.acaciCloud = { pushState: schedule, connectForSession: () => {} };
 
   /* after Supabase accepts the password: find the company, load its data, open the portal */
   async function open(user, keep) {
-    const j = await sb.rpc('pay_join');
-    if (j.error) throw new Error(/pay_join/.test(j.error.message) ? 'Database not set up yet: run supabase_acacipay.sql in Supabase.' : j.error.message);
+    const c = window.acaciCompany;
+    const j = c ? await sb.rpc('pay_join_company', { p_password: c.password, p_company: c.name }) : await sb.rpc('pay_join');
+    window.acaciCompany = null;
+    if (!j.error && !j.data.length) throw new Error('Sign in with your company name, email and password.');
+    if (j.error) throw new Error(/pay_join|acx_login/.test(j.error.message) ? 'Database not set up yet: run pay_login.sql in Supabase.' : j.error.message);
     const row = j.data[0], before = localStorage.getItem(ORG);
     if (before && before !== row.org) {
       /* another company used this browser: never carry its records across */
